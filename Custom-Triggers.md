@@ -1,51 +1,48 @@
 Custom triggers are an advanced feature that is only intended for users who know Lua. As such, the following page will assume you are familiar with Lua and related programming concepts.
-*For more information on Lua, see [Programming in Lua](https://www.lua.org/pil/)*
+
+*(For more information on Lua, see [Programming in Lua](https://www.lua.org/pil/).)*
 
 ----
 
-Custom triggers are a way for you to trigger a WeakAuras display using *any* arbitrary Lua code. There are two types of custom triggers; "Status" and "Event".
+Custom triggers are a way for you to trigger a WeakAuras display using *any* arbitrary Lua code. There are two types of custom triggers: `Status` and `Event`.
 
-##Status
+### Status
 
-Status type custom triggers are based on the assumption that they will be used to check a value that can always be determined. Status type custom triggers can be set to be checked on certain events, or simply every frame. Either way, the main ways they differ from Event type custom triggers is that they will be "forced" to update at certain times even when their specified events do not occur - e.g., when you close the WeakAuras configuration window.
+Status type custom triggers are based on the assumption that they will be used to check a value that can always be determined. Status type custom triggers can be set to be checked on certain events, or simply every frame. Either way, the main ways they differ from Event type custom triggers is that they will be forced to update at certain times even when their specified events do not occur - e.g., when you close the WeakAuras configuration window.
 
-##Event
+### Event
 
 Event type custom triggers are based on the assumption that they will be used with events that pass relevant information. As such, the main way in which they differ from Status type custom triggers is that they will not be forced to update at time when Status type custom triggers would. Event type custom triggers can be set to hide on a timer, or they can have a custom untrigger.
 
 
-##Trigger State Updater
+### Trigger State Updater
 Trigger State Updater directly modify the structures that contain information about the trigger state. The main benefit to the other two trigger methods is, that it allows for creating multiple displays from your custom trigger function.
 
-
 ----
 
+## Trigger Options
 
-##Trigger Options
+### Check On...
+Only available for Status type custom triggers. When set to `Every Frame`, the trigger will not require any events, but will instead be checked using an OnUpdate script.
 
-###Check On...
-Only available for Status type custom triggers. When set to "Every Frame", the trigger will not require any events, but will instead be checked using an OnUpdate script.
-
-###Event(s)
+#### Event(s)
 A list of events which will cause the custom trigger function to be called (as well as the untrigger function, if the trigger function returns false). Multiple events can be separated by whitespace and/or commas.
 
-###Custom Trigger
+##### Custom Trigger
 The custom trigger field should be an anonymous function which returns true if the trigger should become active. The function will be passed all the arguments that are specified for the event that triggered, starting with the name of the event. If the function returns false, nil, or nothing, the trigger will not automatically become inactive - instead, failure of the trigger function will cause the untrigger function to be called. For trigger state updater triggers, please refer to the section at the bottom.
 
-###Custom Untrigger
-The custom untrigger field, just like the cusom trigger field, should be an anonymouse function, and it will be passed the same arguments as the trigger function. However, it should return true if the trigger should become inactive - i.e., the trigger's display should be hidden. If the untrigger function returns false, nil, or nothing, //no change will be made to the display//. It will remain visible if it is already visible, or it will remain invisible if it is already invisible. Most of the time, for Status type custom triggers, the untrigger function can always return true. However, it can be useful to define a trigger and untrigger in such a way that there is "grey area". See [[Triggers and Untriggers]] for more info.
+#### Custom Untrigger
+The custom untrigger field, just like the cusom trigger field, should be an anonymouse function, and it will be passed the same arguments as the trigger function. However, it should return true if the trigger should become inactive - i.e., the trigger's display should be hidden. If the untrigger function returns false, nil, or nothing, _no change will be made to the display_. It will remain visible if it is already visible, or it will remain invisible if it is already invisible. Most of the time, for Status type custom triggers, the untrigger function can always return true. However, it can be useful to define a trigger and untrigger in such a way that there is grey area. See [[Triggers and Untriggers]] for more info.
 
-###Hide
-Only available for Event type custom triggers. If set to "Timed", the Custom Untrigger field will be hidden, and the custom trigger will simply last for a pre-defined amount of time. If set to "Custom", a Custom Untrigger function can be defined.
+### Hide
+Only available for Event type custom triggers. If set to `Timed`, the `Custom Untrigger` field will be hidden, and the custom trigger will simply last for a pre-defined amount of time. If set to `Custom`, a custom untrigger function can be defined.
 
-##Dynamic Information
-The status and event custom triggers can return dynamic information by implementing the duration, name, icon, stacks, and texture functions. The return values of the name, icon and texture, stacks function is simply the value of that dynamic information. The duration function should for timed progress two values: duration, expirationTime and for static progress, three values: value, total, true.
-
+## Dynamic Information
+The status and event custom triggers can return dynamic information by implementing the duration, name, icon, stacks, and texture functions. The return values of the name, icon and texture, stacks function is simply the value of that dynamic information. The duration function should for timed progress two values: `duration, expirationTime` and for static progress, three values: `value, total, true`.
 
 ----
 
-
-##Custom Trigger Updater
+## Custom Trigger Updater
 For the trigger state updater functions, the first parameter is the states table, which the trigger function should update.
 
 Each entry in the states table will be shown as a separate display. For each individual state, the following properties can be set:
@@ -62,7 +59,7 @@ Progress information can be set by either setting:
 Or by setting:
 - `progressType` to `timed` and
 - `expirationTime` *and* `duration`
-- Note, if you change `expirationTime`, you ned to also set `resort` to true.
+- Note, if you change `expirationTime`, you need to also set `resort` to true.
 - Also if `autoHide` is set to `true`, the display is automatically hidden after `expirationTime`.
 
 A example:
@@ -81,7 +78,7 @@ A example:
                 state.show = true;
                 state.changed = true;
                 state.name = name;
-                state.progressType = 'static';
+                state.progressType = "static";
                 state.value = count;
                 if (maximum == 0) then
                     state.total = math.pow(10, floor(log(count) / log(10)) +1)
