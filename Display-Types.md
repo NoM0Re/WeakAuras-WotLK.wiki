@@ -15,7 +15,6 @@ Textures support both **Scale** and **Rotate** animations.
 * **Mirror**: Mirrors the texture horizontally. If you want to mirror the texture vertically, you can use this with a 180 degree rotation.
 * **Allow Full Rotation**: If you do not enable this option, you will only be able to rotate the texture in increments of 90 degrees. Enabling this option will allow you to rotate the texture to any angle you desire. Unfortunately, some textures are not designed to be rotated in this way, and might show undesirable artifacts around the edges.
 * **Discrete Rotation** or **Rotation**: Controls the rotation of the texture.
-* **[[http://www.wowace.com/addons/weakauras/pages/display-types/#w-default-position-options|Default Position Options]]**
 * [Default Position Options](#default-position-options)
 
 ----
@@ -39,7 +38,7 @@ Progress Textures support **Scale** animations, but cannot be rotated.
 * **Inverse**: Enabling this option will inverse the direction that progress is shown. That is, it will cause the progress to go from empty when an aura is at maximum duration to full when the aura is almost finished.
 * **Alpha**: Controls the overall transparency of the display.
 * **Sticky Duration**: This option is designed to control the behavior of auras that can be //partially// refreshed, such as Chakra. For example, the maximum duration of Chakra is 30 seconds, but using certain spells will increase the duration by 4 second (up to a maximum of 30). If Chakra has, say, 15 seconds left when you refresh it by 4 seconds, WoW will actually tell WeakAuras that the //maximum// duration of the spell changed from 30 seconds to 19 seconds, which would cause the progress of the display to reset to 100%, which is very visually confusing. Enabling this option will make WeakAuras ignore that and keep the maximum duration at 30 seconds.
-* **[[http://www.wowace.com/addons/weakauras/pages/display-types/#w-default-position-options|Default Position Options]]**
+* [Default Position Options](#default-position-options)
 
 ----
 
@@ -65,7 +64,7 @@ Progress Bars support **Scale** animations, but cannot be rotated.
 * **Font**: The font which is used to display text on the bar. Fonts are provided by LibSharedMedia, so if you want a large selection, make sure you have [[http://www.wowace.com/addons/shared-media-additional-fonts/|SharedMediaAdditionalFonts]] installed.
 * **Font Size**: The size of the text on the bar. Unfortunately, WoW does not support font sizes larger than 25.
 * **Sticky Duration**: This option is designed to control the behavior of auras that can be //partially// refreshed, such as Chakra. For example, the maximum duration of Chakra is 30 seconds, but using certain spells will increase the duration by 4 second (up to a maximum of 30). If Chakra has, say, 15 seconds left when you refresh it by 4 seconds, WoW will actually tell WeakAuras that the //maximum// duration of the spell changed from 30 seconds to 19 seconds, which would cause the progress of the display to reset to 100%, which is very visually confusing. Enabling this option will make WeakAuras ignore that and keep the maximum duration at 30 seconds.
-* **[[http://www.wowace.com/addons/weakauras/pages/display-types/#w-default-position-options|Default Position Options]]**
+* [Default Position Options](#default-position-options)
 
 ----
 
@@ -86,7 +85,7 @@ Icons support **Scale** animations, but cannot be rotated.
 * **Size**: The font size of the stack count text. Unfortunately, WoW does not support font sizes larger than 25.
 * **Zoom**: Allows you to "zoom in" on the icon graphic. This can be used to hide an icon's border.
 * **Sticky Duration**: This option is designed to control the behavior of auras that can be //partially// refreshed, such as Chakra. For example, the maximum duration of Chakra is 30 seconds, but using certain spells will increase the duration by 4 second (up to a maximum of 30). If Chakra has, say, 15 seconds left when you refresh it by 4 seconds, WoW will actually tell WeakAuras that the //maximum// duration of the spell changed from 30 seconds to 19 seconds, which would cause the progress of the display to reset to 100%, which is very visually confusing. Enabling this option will make WeakAuras ignore that and keep the maximum duration at 30 seconds.
-* **[[http://www.wowace.com/addons/weakauras/pages/display-types/#w-default-position-options|Default Position Options]]**
+* [Default Position Options](#default-position-options)
 
 Note: many triggers will not specify a stack count, in which case the display's stack count indicator will be hidden.
 
@@ -104,7 +103,7 @@ Texts cannot be scaled or rotated.
 * **Outline**: Controls whether the text will be drawn with an outline.
 * **Font**: The font of the custom message. Fonts are provided by LibSharedMedia, so if you want a large selection, make sure you have [[http://www.wowace.com/addons/shared-media-additional-fonts/|SharedMediaAdditionalFonts]] installed.
 * **Size**: The font size of the custom message. Unfortunately, WoW does not support font sizes larger than 25.
-* **[[http://www.wowace.com/addons/weakauras/pages/display-types/#w-default-position-options|Default Position Options]]**
+* [Default Position Options](#default-position-options)
 
 ----
 
@@ -118,7 +117,7 @@ Timers cannot be scaled or rotated.
 * **Outline**: Controls whether the text will be drawn with an outline.
 * **Font**: The font of the custom message. Fonts are provided by LibSharedMedia, so if you want a large selection, make sure you have [[http://www.wowace.com/addons/shared-media-additional-fonts/|SharedMediaAdditionalFonts]] installed.
 * **Size**: The font size of the custom message. Unfortunately, WoW does not support font sizes larger than 25.
-* **[[http://www.wowace.com/addons/weakauras/pages/display-types/#w-default-position-options|Default Position Options]]**
+* [Default Position Options](#default-position-options)
 
 ----
 
@@ -154,12 +153,12 @@ The Dynamic Group type differs from the normal Group type because it explicitly 
 * **Space**: Controls how far away each successive child is from the child before it.
 * **Stagger**: Allows the Alignment of the group's children to be staggered, creating a stairstep-like appearance.
 * **Animated Expand and Collapse**: Enabling this option causes the group's children to grow and collapse in a smooth, animated fashion. These animations will be played in conjunction with any Start, Main, or Finish animations that are explicitly defined.
-* **[[http://www.wowace.com/addons/weakauras/pages/display-types/#w-default-position-options|Default Position Options]]**, except the self anchor point, height, and width cannot be altered.
+* [Default Position Options](#default-position-options), except the self anchor point, height, and width cannot be altered.
 
 ----
 
-## Default Position Options
-[Default Position Options](#default-position-options)
+## [Default Position Options](#default-position-options)
+
 All display types share roughly the same positioning options. These options can mostly be set using the positioning box that is drawn around a display when it is selected in the WeakAuras configuration window, but they are also available in the Display tab (or Group tab, for groups) so you can set them more precisely if you wish.
 
 #### Default Position Options:
