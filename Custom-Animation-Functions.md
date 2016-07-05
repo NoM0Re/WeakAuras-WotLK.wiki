@@ -6,7 +6,7 @@
 
 WeakAuras allows the user to define custom "paths" for all animation types. For Translation animations, the term "path" is literal; the custom path actually defines what x and y coordinates the display will take. For other animation types, the term "path" simply refers to the manner in which the display's original value is combined with the value specified by the animation to determine a final value, for whatever aspect of the display the animation is meant to alter.
 
-WeakAuras' animation system is based on 4 distinct types of animation: **Alpha**, **Translation**, **Scale**, and **Rotate**. Every display type supports Alpha and Translation animations. Some display types do not support Scale animations (mostly because it is not possible to cleanly apply Scale animations to text). Only Textures support Rotate animations.
+WeakAuras' animation system is based on 5 distinct types of animation: **Alpha**, **Translation**, **Scale**, **Rotate**, and **Color**. Every display type supports Alpha, Translation and Color animations. Some display types do not support Scale animations (mostly because it is not possible to cleanly apply Scale animations to text). Only Textures support Rotate animations.
 
 To define a custom animation function in WeakAuras, you must first change the animation's Type to "Custom Function". This will provide a multi-line editbox in which the Custom Function can be written. The custom function should be an anonymous function. It will be called every frame during the animation to determine what value should be applied to the display. The arguments passed to the function, and values which should be returned by the function, vary by animation type.
 
@@ -99,4 +99,22 @@ The "Normal" Rotate animation path, which simply transitions from one Rotation v
 function(progress, start, delta)
   return start + (progress * delta)
 end
+```
+
+### Color
+Color animations denote a change in color.
+
+Color animations provide 9 arguments:
+* **arg1 - progress**: A value between 0 and 1 which represents how far along the animation is. Main and Finish animations start at 0 and end at 1, while Start animations start at 1 and end at 0.
+* **arg2, arg3, arg4, arg5 - r1 g1 b1 a1**: The Color value that is defined as "normal" for the display. This would be set in the Display tab.
+* **arg6, arg7, arg8, arg9 - r2 g2 b2 a2**: The color value specified for the animation, using the color selector below the Custom Function box.
+
+A Color animation function should return a 4 values:
+* **return1, return2, return3, return4 - r g b a**: The color values that the display should have at the current point in the animation.
+
+The "Color" animation path, which simply transitions from one Color value to another in a linear fashion, looks like this:
+```lua
+return function(progress, r1, g1, b1, a1, r2, g2, b2, a2)
+      return r1 + (progress * (r2 - r1)), g1 + (progress * (g2 - g1)), b1 + (progress * (b2 - b1)), a1 + (progress * (a2 - a1))
+    end
 ```
