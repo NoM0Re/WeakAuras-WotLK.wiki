@@ -6,13 +6,13 @@ WeakAuras is a framework that is intended to give you the power to display all s
 WeakAuras is installed by extracting the WeakAuras package into your Interface/Addons folder. The WeakAuras folder contains core functionality, and the WeakAurasOptions folder contains the configuration UI. Make sure they are both enabled.
 
 WeakAuras is designed to used LibSharedMedia for many textures and fonts, but it is not permitted for those fonts and textures to be directly distributed with WeakAuras. It is recommended that you install both of the following addons:
-* For bar textures, install and enable [[http://www.wowace.com/addons/sharedmedia/|SharedMedia]]
-* For additional fonts, install and enable [[http://www.wowace.com/addons/shared-media-additional-fonts/|SharedMediaAdditionalFonts]]
+* For bar textures, install and enable [SharedMedia](http://www.wowace.com/addons/sharedmedia/)
+* For additional fonts, install and enable [SharedMediaAdditionalFonts](http://www.wowace.com/addons/shared-media-additional-fonts/)
 
-WeakAuras //is// distributed with all of the textures and sound files that are included with PowerAuras. This has been explicitly allowed by the authors of PowerAuras.
+WeakAuras *is* distributed with all of the textures and sound files that are included with PowerAuras. This has been explicitly allowed by the authors of PowerAuras.
 
 ## Getting Started
-The basic building block of WeakAuras is called a "display". WeakAuras does not come with any pre-configured displays. In order to create some, open the configuration UI by typing "**/wa**" or "**/weakauras**". This will display the "New" screen, which prompts you to pick a display type. Different display types have different properties and capabilities, which are briefly explained underneath the names of the display types. If this is your first time using WeakAuras, stick with the simplest display type - Texture. Clicking the button labeled "Texture" will create a new Texture-type display in your displays sidebar.
+The basic building block of WeakAuras is called a "display". WeakAuras does not come with any pre-configured displays. In order to create some, open the configuration UI by typing `/wa` or `/weakauras`. This will display the "New" screen, which prompts you to pick a display type. Different display types have different properties and capabilities, which are briefly explained underneath the names of the display types. If this is your first time using WeakAuras, stick with the simplest display type - Texture. Clicking the button labeled "Texture" will create a new Texture-type display in your displays sidebar.
 
 For more information regarding display types, see [[Display Types]].
 
@@ -48,7 +48,7 @@ The "Load" tab controls at what times your display will even be considered for t
 
 Some of the "Load" options can be set in either Single or Multiple mode. For example, if you have "Player Class" set to "Mage" Single mode, then the display will only be loaded on your Mage characters. Using Multiple mode will allow you to enable both "Mage" and "Priest", so that the display is loaded whenever you're playing a Mage or a Priest, but not any other class.
 
-Other load conditions are tristates. For exampe, the "In Combat" load option switches between "Off", "Green Text" and "Red Text". A red text negates the meaning of the load condition. For this example the display would only be loaded outide of combat.
+Other load conditions are tristates. For example, the "In Combat" load option switches between "Off", "Green Text" and "Red Text". A red text negates the meaning of the load condition. For this example the display would only be loaded outside of combat.
 
 It is useful to make your "Load" settings for each display as specific as possible, for two reasons. First, it will make it easier for you to browse and search your displays, because the configuration window's display sidebar keeps Loaded and Unloaded displays in different sections. Second, WeakAuras does not need to check the triggers of non-loaded displays, which means displays that are not loaded will not use any CPU time. Ensuring displays are not loaded when they're not needed can improve your framerate (especially if you use a large number of displays).
 
