@@ -48,7 +48,7 @@ The "Load" tab controls at what times your display will even be considered for t
 
 Some of the "Load" options can be set in either Single or Multiple mode. For example, if you have "Player Class" set to "Mage" Single mode, then the display will only be loaded on your Mage characters. Using Multiple mode will allow you to enable both "Mage" and "Priest", so that the display is loaded whenever you're playing a Mage or a Priest, but not any other class.
 
-Other load conditions are tristates. For exampe, the "In Combat" load option switches between "Off", "Green Checkmark" and "Red Cross". A red cross negates the meaning of the load condition. For this example the display would only be loaded outide of combat.
+Other load conditions are tristates. For exampe, the "In Combat" load option switches between "Off", "Green Text" and "Red Text". A red text negates the meaning of the load condition. For this example the display would only be loaded outide of combat.
 
 It is useful to make your "Load" settings for each display as specific as possible, for two reasons. First, it will make it easier for you to browse and search your displays, because the configuration window's display sidebar keeps Loaded and Unloaded displays in different sections. Second, WeakAuras does not need to check the triggers of non-loaded displays, which means displays that are not loaded will not use any CPU time. Ensuring displays are not loaded when they're not needed can improve your framerate (especially if you use a large number of displays).
 
