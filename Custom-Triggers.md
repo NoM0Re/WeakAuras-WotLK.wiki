@@ -32,13 +32,13 @@ A list of events which will cause the custom trigger function to be called (as w
 The custom trigger field should be an anonymous function which returns true if the trigger should become active. The function will be passed all the arguments that are specified for the event that triggered, starting with the name of the event. If the function returns false, nil, or nothing, the trigger will not automatically become inactive - instead, failure of the trigger function will cause the untrigger function to be called. For trigger state updater triggers, please refer to the section at the bottom.
 
 #### Custom Untrigger
-The custom untrigger field, just like the cusom trigger field, should be an anonymouse function, and it will be passed the same arguments as the trigger function. However, it should return true if the trigger should become inactive - i.e., the trigger's display should be hidden. If the untrigger function returns false, nil, or nothing, _no change will be made to the display_. It will remain visible if it is already visible, or it will remain invisible if it is already invisible. Most of the time, for Status type custom triggers, the untrigger function can always return true. However, it can be useful to define a trigger and untrigger in such a way that there is grey area. See [[Triggers and Untriggers]] for more info.
+The custom untrigger field, just like the custom trigger field, should be an anonymous function, and will be passed the same arguments as the trigger function. However, it should return true if the trigger should become inactive - i.e., the trigger's display should be hidden. If the untrigger function returns `false`, `nil`, or nothing, _no change will be made to the display_. It will remain visible if it is already visible, or it will remain invisible if it is already invisible. Most of the time, for status type custom triggers, the untrigger function can always return true. However, it can be useful to define a trigger and untrigger in such a way that there is a grey area. See [[Triggers and Untriggers]] for more info.
 
 #### Hide
 Only available for Event type custom triggers. If set to `Timed`, the `Custom Untrigger` field will be hidden, and the custom trigger will simply last for a pre-defined amount of time. If set to `Custom`, a custom untrigger function can be defined.
 
 ### Dynamic Information
-The status and event custom triggers can return dynamic information by implementing the duration, name, icon, stacks, and texture functions. The return values of the name, icon and texture, stacks function is simply the value of that dynamic information. The duration function should for timed progress two values: `duration, expirationTime` and for static progress, three values: `value, total, true`.
+The status and event custom triggers can return dynamic information by implementing the `duration`, `name`, `icon`, `stacks`, and `texture` functions. The return values of the `name`, `icon`,`texture` and `stacks` function is simply the value of that dynamic information. The `duration` function for timed progress should be two values: `duration, expirationTime` and for static progress, three values: `value, total, true`.
 
 ----
 
@@ -62,32 +62,32 @@ Or by setting:
 - Note, if you change `expirationTime`, you need to also set `resort` to true.
 - Also if `autoHide` is set to `true`, the display is automatically hidden after `expirationTime`.
 
-A example:
+An example:
 ```lua
-    function(allstates, event)
-        for _, v in pairs(allstates) do
-            v.show = false;
-            v.changed = true;
-        end
-
-        for i = 1, GetCurrencyListSize() do
-            local name, isHeader, isExpanded, isUnused, isWatched, count, icon, maximum, hasWeeklyLimit, currentWeeklyAmount, unknown = GetCurrencyListInfo(i)
-            if (not isHeader and not isUnused) then
-                allstates[i] = allstates[i] or {};
-                local state = allstates[i];
-                state.show = true;
-                state.changed = true;
-                state.name = name;
-                state.progressType = "static";
-                state.value = count;
-                if (maximum == 0) then
-                    state.total = math.pow(10, floor(log(count) / log(10)) +1)
-                else
-                    state.total = maximum;
-                end
-                state.icon = icon;
-            end
-        end
-        return true
+function(allstates, event)
+    for _, v in pairs(allstates) do
+        v.show = false;
+        v.changed = true;
     end
+
+    for i = 1, GetCurrencyListSize() do
+        local name, isHeader, isExpanded, isUnused, isWatched, count, icon, maximum, hasWeeklyLimit, currentWeeklyAmount, unknown = GetCurrencyListInfo(i)
+        if (not isHeader and not isUnused) then
+            allstates[i] = allstates[i] or {};
+            local state = allstates[i];
+            state.show = true;
+            state.changed = true;
+            state.name = name;
+            state.progressType = "static";
+            state.value = count;
+            if (maximum == 0) then
+                state.total = math.pow(10, floor(log(count) / log(10)) +1)
+            else
+                state.total = maximum;
+            end
+            state.icon = icon;
+        end
+    end
+    return true
+end
 ```
