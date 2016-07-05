@@ -48,7 +48,7 @@ The Progress Bar type is much like bars you have seen in other addons. It combin
 Progress Bars support **Scale** animations, but cannot be rotated.
 
 #### Display Options:
-* **Bar Texture**: The texture for the actual bar. These bar textures are provided by LibSharedMedia, so if you want a large selection, make sure you have [[http://www.wowace.com/addons/sharedmedia/|SharedMedia]] installed.
+* **Bar Texture**: The texture for the actual bar. These bar textures are provided by LibSharedMedia, so if you want a large selection, make sure you have [SharedMedia](http://www.wowace.com/addons/sharedmedia/) installed.
 * **Timer**: Toggles whether the bar's timer is visible.
 * **Text**: Toggles whether the bar's name is visible.
 * **Icon**: Toggles whether the bar's icon is visible.
@@ -61,7 +61,7 @@ Progress Bars support **Scale** animations, but cannot be rotated.
 * **Orientation**: Controls the overall orientation of the bar.
 * **Inverse**: Enabling this option will inverse the direction that progress is shown. That is, it will cause the progress to go from empty when an aura is at maximum duration to full when the aura is almost finished.
 * **Bar Alpha**: Controls the overall transparency of the bar, icon, and text.
-* **Font**: The font which is used to display text on the bar. Fonts are provided by LibSharedMedia, so if you want a large selection, make sure you have [[http://www.wowace.com/addons/shared-media-additional-fonts/|SharedMediaAdditionalFonts]] installed.
+* **Font**: The font which is used to display text on the bar. Fonts are provided by LibSharedMedia, so if you want a large selection, make sure you have [SharedMediaAdditionalFonts](http://www.wowace.com/addons/shared-media-additional-fonts/) installed.
 * **Font Size**: The size of the text on the bar. Unfortunately, WoW does not support font sizes larger than 25.
 * **Sticky Duration**: This option is designed to control the behavior of auras that can be //partially// refreshed, such as Chakra. For example, the maximum duration of Chakra is 30 seconds, but using certain spells will increase the duration by 4 second (up to a maximum of 30). If Chakra has, say, 15 seconds left when you refresh it by 4 seconds, WoW will actually tell WeakAuras that the //maximum// duration of the spell changed from 30 seconds to 19 seconds, which would cause the progress of the display to reset to 100%, which is very visually confusing. Enabling this option will make WeakAuras ignore that and keep the maximum duration at 30 seconds.
 * [Default Position Options](#default-position-options)
@@ -81,7 +81,7 @@ Icons support **Scale** animations, but cannot be rotated.
 * **Display Icon**: Allows you to choose the display's icon graphic. Only available when "Automatic Icon" is not enabled.
 * **Stack Count Position**: The position of the display's stack count text.
 * **Color**: The color of the stack count text.
-* **Font**: The font of the stack count text. Fonts are provided by LibSharedMedia, so if you want a large selection, make sure you have [[http://www.wowace.com/addons/shared-media-additional-fonts/|SharedMediaAdditionalFonts]] installed.
+* **Font**: The font of the stack count text. Fonts are provided by LibSharedMedia, so if you want a large selection, make sure you have [SharedMediaAdditionalFonts](http://www.wowace.com/addons/shared-media-additional-fonts/) installed.
 * **Size**: The font size of the stack count text. Unfortunately, WoW does not support font sizes larger than 25.
 * **Zoom**: Allows you to "zoom in" on the icon graphic. This can be used to hide an icon's border.
 * **Sticky Duration**: This option is designed to control the behavior of auras that can be //partially// refreshed, such as Chakra. For example, the maximum duration of Chakra is 30 seconds, but using certain spells will increase the duration by 4 second (up to a maximum of 30). If Chakra has, say, 15 seconds left when you refresh it by 4 seconds, WoW will actually tell WeakAuras that the //maximum// duration of the spell changed from 30 seconds to 19 seconds, which would cause the progress of the display to reset to 100%, which is very visually confusing. Enabling this option will make WeakAuras ignore that and keep the maximum duration at 30 seconds.
@@ -101,7 +101,7 @@ Texts cannot be scaled or rotated.
 * **Justify**: The justification of the text message.
 * **Text Color**: The color of the custom message.
 * **Outline**: Controls whether the text will be drawn with an outline.
-* **Font**: The font of the custom message. Fonts are provided by LibSharedMedia, so if you want a large selection, make sure you have [[http://www.wowace.com/addons/shared-media-additional-fonts/|SharedMediaAdditionalFonts]] installed.
+* **Font**: The font of the custom message. Fonts are provided by LibSharedMedia, so if you want a large selection, make sure you have [SharedMediaAdditionalFonts](http://www.wowace.com/addons/shared-media-additional-fonts/) installed.
 * **Size**: The font size of the custom message. Unfortunately, WoW does not support font sizes larger than 25.
 * [Default Position Options](#default-position-options)
 
@@ -115,7 +115,7 @@ Timers cannot be scaled or rotated.
 #### Display Options:
 * **Text Color**: The color of the timer.
 * **Outline**: Controls whether the text will be drawn with an outline.
-* **Font**: The font of the custom message. Fonts are provided by LibSharedMedia, so if you want a large selection, make sure you have [[http://www.wowace.com/addons/shared-media-additional-fonts/|SharedMediaAdditionalFonts]] installed.
+* **Font**: The font of the custom message. Fonts are provided by LibSharedMedia, so if you want a large selection, make sure you have [SharedMediaAdditionalFonts](http://www.wowace.com/addons/shared-media-additional-fonts/) installed.
 * **Size**: The font size of the custom message. Unfortunately, WoW does not support font sizes larger than 25.
 * [Default Position Options](#default-position-options)
 
@@ -140,7 +140,7 @@ The display options (aside from the default position options) of the Group are d
 * **Distribute Vertically**: Distributes the Group's children at regular intervals away from the Group's anchor point vertically. For example, setting "Distribute Vertically" to 100 will cause the first child's vertical coordinate to be set to 0, the second child's vertical coordinate to 100, the third to 200, etc. Setting this to 0 will have no effect.
 * **Space Horizontally**: Spaces the group's children at regular intervals away from the Group's anchor point horizontally. For example, setting "Space Horizontally" to 10 will cause the first child's left edge to be positioned at 0, the second child's left edge to be positioned 10 pixels away from the first child's right edge, the third to be 10 pixels away from the second, etc. This will produce an similar effect to Distribute Horizontally if all of the children have the same width, but will produce a different effect if the children vary in width. Setting this to 0 will have no effect.
 * **Space Vertically**: Spaces the group's children at regular intervals away from the Group's anchor point vertically. For example, setting "Space Vertically" to 10 will cause the first child's bottom edge to be positioned at 0, the second child's bottom edge to be positioned 10 pixels away from the first child's top edge, the third to be 10 pixels away from the second, etc. This will produce an similar effect to Distribute Vertically if all of the children have the same width, but will produce a different effect if the children vary in width. Setting this to 0 will have no effect.
-* **[Default Position Options](http://www.wowace.com/addons/weakauras/pages/display-types/#w-default-position-options)**, except the self anchor point, height, and width cannot be altered.
+* [Default Position Options](#default-position-options), except the self anchor point, height, and width cannot be altered.
 
 ----
 
