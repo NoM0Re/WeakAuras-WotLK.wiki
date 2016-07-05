@@ -114,7 +114,7 @@ A Color animation function should return a 4 values:
 
 The "Color" animation path, which simply transitions from one Color value to another in a linear fashion, looks like this:
 ```lua
-return function(progress, r1, g1, b1, a1, r2, g2, b2, a2)
+function(progress, r1, g1, b1, a1, r2, g2, b2, a2)
       return r1 + (progress * (r2 - r1)), g1 + (progress * (g2 - g1)), b1 + (progress * (b2 - b1)), a1 + (progress * (a2 - a1))
     end
 ```
