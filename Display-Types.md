@@ -16,6 +16,7 @@ Textures support both **Scale** and **Rotate** animations.
 * **Allow Full Rotation**: If you do not enable this option, you will only be able to rotate the texture in increments of 90 degrees. Enabling this option will allow you to rotate the texture to any angle you desire. Unfortunately, some textures are not designed to be rotated in this way, and might show undesirable artifacts around the edges.
 * **Discrete Rotation** or **Rotation**: Controls the rotation of the texture.
 * **[[http://www.wowace.com/addons/weakauras/pages/display-types/#w-default-position-options|Default Position Options]]**
+* [Default Position Options](## Default Position Options)
 
 ----
 
