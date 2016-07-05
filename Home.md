@@ -1,9 +1,8 @@
-==Overview
 Welcome to the WeakAuras documentation.
 
 WeakAuras is a framework that is intended to give you the power to display all sorts of information on your screen in useful and aesthetically pleasing ways. You have many options regarding what auras and events will trigger your displays, what your displays will look like, and what information they will show you. The purpose of this documentation is to explain these options to you, so that you can use the framework to its fullest extent.
 
-==Installation
+## Installation
 WeakAuras is installed by copying the WeakAuras and WeakAurasOptions folders to your Interface/Addons folder. The WeakAuras folder contains core functionality, and the WeakAurasOptions folder contains the configuration UI. Make sure they are both enabled.
 
 WeakAuras is designed to used LibSharedMedia for many textures and fonts, but it is not permitted for those fonts and textures to be directly distributed with WeakAuras. It is recommended that you install both of the following addons:
@@ -12,13 +11,13 @@ WeakAuras is designed to used LibSharedMedia for many textures and fonts, but it
 
 WeakAuras //is// distributed with all of the textures and sound files that are included with PowerAuras. This has been explicitly allowed by the authors of PowerAuras.
 
-==Getting Started
+## Getting Started
 The basic building block of WeakAuras is called a "display". WeakAuras does not come with any pre-configured displays. In order to create some, open the configuration UI by typing "**/wa**" or "**/weakauras**". This will display the "New" screen, which prompts you to pick a display type. Different display types have different properties and capabilities, which are briefly explained underneath the names of the display types. If this is your first time using WeakAuras, stick with the simplest display type - Texture. Clicking the button labeled "Texture" will create a new Texture-type display in your displays sidebar.
 
 For more information regarding display types, see [[Display Types]].
 
-==Configuring A Display
-===Sidebar Button
+## Configuring A Display
+### Sidebar Button
 First, you must name your new display. The name doesn't affect the operation of the display - except that sidebar buttons are listed in alphabetical order - it is only for your own reference. You can simply press return to keep the default name for your new display ("New") if you want, and it can always be renamed later.
 
 The sidebar will now contain a new button which represents your new display. It will have a thumbnail of the display, the name of the display, and under that, a row of small icons. The farthest left icon (a piece of paper with a folded corner) indicates whether your display is currently loaded or not (more on what that means later) - yellow means loaded, grey means not loaded. The remaining icons are buttons that aid in configuration. From left to right, they are:
@@ -28,18 +27,18 @@ The sidebar will now contain a new button which represents your new display. It 
 * **Rename** (a thin arrow that forms a circle) - Allows you to change the name of the display. Names must be unique, so if you try to choose a name that is already taken, nothing will happen.
 * **Delete** (a large red X) - Deletes the display. You must hold down Shift for this button to work.
 
-===Options Pane
+### Options Pane
 Once you select a display to configure (if you just created a display, it will be selected automatically), you will be presented with a set of tabs labeled "Display", "Trigger", "Load", "Actions", and "Animations". Each of these tabs gives you a different set of options, as follows:
 
-====Display
+#### Display
 The "Display" tab controls the appearance and position of your display. Generally, there will be two sections, the top being devoted to appearance, and the bottom being devoted to position and size. For information on the specific appearance options of different display types, see [[Display Types]].
 
 The position options are (mostly) shared between all display types. These options include "Width", "Height", "Anchor", "X Offset", and "Y Offset". However, these options are unnecessary unless you want input precise values, because displays can also be sized and positioned directly on the screen. Whenever you select a display, WeakAuras will draw a positioning box around it. Drag the middle of this box to position your display, and drag the corners to change its size.
 
-====Trigger
+#### Trigger
 The "Trigger" tab controls what aura, event, status, etc. will control the visibility of your display (when not in configuration mode). The default trigger type is "Aura", which ties the visibility of your display to a buff or debuff. However, there are a multitude of other trigger types, which can be accessed by setting Type to "Status" or "Event". Status triggers are based on values about your character or environment that can always be checked (for example, your Health). Events are triggered by one-time occurrences (for example, a chat message), and are usually shown for a pre-defined duration of time. Additionally, setting the trigger Type to "Custom" will create a custom trigger, an advanced feature which requires knowledge of Lua. For more specific information on each trigger type, see [[Trigger Types]], and for instructions on creating a Custom trigger, see [[Custom Triggers]].
 
-====Load
+#### Load
 The "Load" tab controls at what times your display will even be considered for triggering. For most intents and purposes, a display that is not loaded does not exist to WeakAuras. It will never be shown or even considered for triggers. By default, a display will //loaded at all times//. Enabling any of the options in the "Load" tab will restrict when the display is loaded. The options are as follows:
 * **Player Name** - Enable this to indicate that your display should only be loaded for one specific character.
 * **Player Class** - Enable this to restrict your display to a single class.
@@ -52,13 +51,13 @@ Some of the "Load" options can be set in either Single or Multiple mode. For exa
 
 It is useful to make your "Load" settings for each display as specific as possible, for two reasons. First, it will make it easier for you to browse and search your displays, because the configuration window's display sidebar keeps Loaded and Unloaded displays in different sections. Second, WeakAuras does not need to check the triggers of non-loaded displays, which means displays that are not loaded will not use any CPU time. Ensuring displays are not loaded when they're not needed can improve your framerate (especially if you use a large number of displays).
 
-====Actions
+#### Actions
 The "Actions" tab allows you to specify side-effects for your display. On Show actions are executed whenever a display appears, and On Hide actions are executed whenever a display is hidden. Actions can be:
 * Playing a sound
 * Sending a chat message
 * Running custom Lua code. See [[Custom Actions]] for more info.
 
-====Animations
+#### Animations
 The "Animations" tab allows you to specify animations for your display. There are three animation types: Start, Main, and Finish. The Start animation will play when your animation is shown. Once the Start animation is finished (or if there is no Start animation, immediately after the display is shown), the Main animation will play and loop indefinitely. Finally, the Finish animation will play *after* the display untriggers. This means that if you have, for example, a display whose trigger is the Prayer of Fortitude buff, the Finish animation will not start playing until you actually lose Prayer of Fortitude.
 
 Each of these three animations has roughly the same settings. First, you can choose between no animation, a preset animation, or a custom animation. If you want to see the exact mechanics of each preset animation, the best way is simply to try them.
@@ -77,7 +76,7 @@ A few caveats regarding animations:
 * Each option's "Type" field can be set to "Custom", which allows you to specify a custom animation path function. This is an advanced feature which requires knowledge of Lua code. See [[Custom Animation Functions]] for more info.
 * Some display types cannot Zoom (Scale), and most cannot Rotate. This is essentially a limitation of the WoW client in general. More information about the animation capabilities of each display type can be found in [[Display Types]].
 
-==Grouping
+## Grouping
 WeakAuras provides two special display types, Group and Dynamic Group, which can have other displays as children. Grouping is a powerful feature of WeakAuras that allows you organize many displays and set their configurations all at once. More information about the specific capabilities of Groups and Dynamic Groups can be found in [[Display Types]], but the general mechanics of grouping will be explained here.
 
 Once you've created a Group or Dynamic Group-type display, it will not do anything or show anything on its own. You can add a child to your group by pressing "Group" on the sidebar button of the display you want to include. The sidebar buttons of a group operate slightly differently than a regular display:
@@ -92,6 +91,6 @@ When you select a group, it will have an extra tab called "Group", which control
 * If the option has the same value for each child, it will be shown normally, in white. If any of the children has a differing value for that option, it will be shown in blue, and the tooltip for that option will show the value of each child for that option.
 * Setting any option's value will copy that value to every child.
 
-==Other Considerations
+## Other Considerations
 * Display types and triggers were designed to be modular and separate from one another. This means that occasionally, they will share information in unexpected ways. See [[Dynamic Information]] for more information.
 * Almost all UI options that are represented by sliders will accept values beyond what they display. Just type a value into the box below the slider.
