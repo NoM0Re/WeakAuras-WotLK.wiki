@@ -12,6 +12,30 @@ Duration Info *usually* refers to two numbers: the Remaining Time and Maximum Du
 
 Some triggers provide Duration Info even though they do not actually have durations. For example, Health triggers will provide a unit's current health as the "Remaining Time" and that unit's maximum health as the "Maximum Duration". Power, Holy Power, Soul Shard, and Combo Point triggers behave similarly. Some triggers, like Item Count, only provide a number for "Remaining Time"; in such cases, the trigger's display will interpret the Duration Info as being always full, as if the maximum duration was infinite. This also occurs for Aura triggers based on auras that do not have a defined duration.
 
+Examples for custom duration:
+There are two 'modes' for custom duration in WeakAuras. `Time Mode` and `Value Based`
+
+```lua
+function()
+    --Time Mode
+    --Documentaion for UnitBuff: http://wowprogramming.com/docs/api/UnitBuff
+    local duration = select(6, UnitBuff("player", "Rejuvenation"))
+    local expirationTime = select(7, UnitBuff("player", Rejuvenation"))
+    return duration, expirationTime
+end
+```
+Where `duration` is the total duration of the spell you want to track and `expirationTime` is the time in the future when the buff will expire. expirationTime is equal to `GetTime() + duration` at the time the buff was applied.
+
+```lua
+function()
+    --Value Based
+    local current = UnitHealth("player")
+    local max = UnitHealthMax("player")
+    return current, max, true
+end
+```
+Value Based mode simply takes the current value and compares it against the max value to know how far to progress in the aura.
+
 ----
 
 ### Icon Info
