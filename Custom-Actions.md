@@ -13,3 +13,4 @@ local name = GetUnitName(WeakAuras.CurrentUnit)
 SendChatMessage("Beacon of Light on "..name, "RAID")
 ```
 
+Each custom action (OnInit, OnShow, OnHide) does not require a function to be used.
