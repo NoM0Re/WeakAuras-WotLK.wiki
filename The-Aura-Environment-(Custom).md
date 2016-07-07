@@ -2,9 +2,9 @@
 
 ----
 
-### Variables
+## Variables
 
-#### `aura_env`
+### `aura_env`
 `aura_env` is a built-in local table at the top of each aura declaration. This table allows you to set variables that are local to the entire aura it is in. This essentially allows you to make 'global' variables that other each function in your aura can access while also hiding the information from other auras.
 
 To use `aura_env` for your own variables, simply assign it as a prefix to your variable name. **NOTE:** Do not localize this variable as it is already local to the aura. Doing so will result in a scope loss for the rest of that function. An example of its use would be:
@@ -29,11 +29,7 @@ end
 * `id` simply outputs the name of the current aura.
 * `cloneID` is used with "Trigger State Updater" where it will return unique ID for each state
 * `state` is a table that stores information about the current state. Use the below for loop to find more information about the state.
-```Lua
-for k,v in pairs(aura_env.state) do
-    print(k,v)
-done
-```
+* `for k,v in pairs(aura_env.state) do print(k,v) end`
 
 If you are still confused on how `aura_env` is initialized here is a quick example of what it may look like
 ```Lua
@@ -56,9 +52,9 @@ end
 
 ----
 
-### Functions
+## Functions
 
-#### `WeakAuras.ScanEvents()`
+### `WeakAuras.ScanEvents()`
 `WeakAuras.ScanEvents` is a built-in function that can be used by players to create custom events. This function can be used to send events to either trigger or pass information to the aura itself or another aura.
 
 The format for `Weakauras.ScanEvents` is as follows: 
@@ -67,3 +63,13 @@ WeakAuras.ScanEvents("CUSTOM_EVENT_NAME", argument1, argument2, ...)
 ```
 
 Once this function is executed it will trigger an event you can capture using the event name you specified the same way you would use any normal WoW event. See [Events](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Triggers#events) for more information on how to use them.
+
+### `WeakAuras.IsOptionsOpen()`
+`WeakAuras.IsOptionsOpen()` is a useful function to check if the options menu in WeakAuras (accessed by `/wa`) is open.  You can use this function as a 'default' for any text or auras you have that may not have any data loaded while the options are open.  This functions returns a basic boolean value.
+```Lua
+if WeakAuras.IsOptionsOpen() then
+    --Do default code when open
+else
+    --Do normal code when the options is not open.
+end
+```
