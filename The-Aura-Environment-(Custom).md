@@ -1,0 +1,69 @@
+**This page is for built-in features in Weak Auras that was either added specifically to help custom coders or are part of Weak Auras code base normally for the add-on itself.**  There are two types of environment we will list: variables and functions
+
+----
+
+### Variables
+
+#### `aura_env`
+`aura_env` is a built-in local table at the top of each aura declaration. This table allows you to set variables that are local to the entire aura it is in. This essentially allows you to make 'global' variables that other each function in your aura can access while also hiding the information from other auras.
+
+To use `aura_env` for your own variables, simply assign it as a prefix to your variable name. **NOTE:** Do not localize this variable as it is already local to the aura. Doing so will result in a scope loss for the rest of that function. An example of its use would be:
+```Lua
+--Custom Trigger Function
+function()
+    -- Select the icon for either Moonkin form or Bear form.
+    aura_env.icon = select(3, UnitBuff("player", "Moonkin Form")) or select(3, UnitBuff("player", "Bear Form"))
+    return aura_env.icon -- If an icon is present, this will return true.
+end
+
+-- Custom Icon Function
+function()
+    -- Return the Icon we found. (Moonkin, Bear, or None)
+    return aura_env.icon
+end
+
+```
+
+
+`aura_env` currently has 3 values `id`, `cloneId` and `state`. 
+* `id` simply outputs the name of the current aura.
+* `cloneID` is used with "Trigger State Updater" where it will return unique ID for each state
+* `state` is a table that stores information about the current state. Use the below for loop to find more information about the state.
+```Lua
+for k,v in pairs(aura_env.state) do
+    print(k,v)
+done
+```
+
+If you are still confused on how `aura_env` is initialized here is a quick example of what it may look like
+```Lua
+-- Combined Display function
+function()
+  -- Localized variables that are available across all Display functions
+  local aura_env = {
+  id = AURA_NAME
+} -- example
+
+  local trigger_function = function()
+    -- Trigger code
+  end
+
+  local untrigger_function = function()
+    -- Untrigger code
+  end
+end
+```
+
+----
+
+### Functions
+
+#### `WeakAuras.ScanEvents()`
+`WeakAuras.ScanEvents` is a built-in function that can be used by players to create custom events. This function can be used to send events to either trigger or pass information to the aura itself or another aura.
+
+The format for `Weakauras.ScanEvents` is as follows: 
+```Lua
+WeakAuras.ScanEvents("CUSTOM_EVENT_NAME", argument1, argument2, ...)
+```
+
+Once this function is executed it will trigger an event you can capture using the event name you specified the same way you would use any normal WoW event. See [Events](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Triggers#events) for more information on how to use them.
