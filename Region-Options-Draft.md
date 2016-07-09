@@ -55,7 +55,7 @@ Icon text regions are at `WeakAuras.regions[aura_env.id].region.stacks`. This in
 
 ```lua
 -- Set the font size
-WeakAuras.regions[aura_env.id].region.text`:SetTextHeight(16)
+WeakAuras.regions[aura_env.id].region.text:SetTextHeight(16)
 WeakAuras.regions[aura_env.id].region.stacks:SetTextHeight(16)
 
 -- Set the text color (red, green, blue, alpha with values between 0 and 1)
