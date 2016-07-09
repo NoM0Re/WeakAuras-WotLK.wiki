@@ -19,7 +19,7 @@ WeakAuras.regions[aura_env.id].region:SetSize(100, 150)
 # Region Types
 All of the more interesting options are specific to each region type, or the type of WeakAura you have created. The following examples are broken into sections by type or subtype.
 
-## Images/Texture functions
+### Images/Texture functions
 All image type regions share the same functions, it's just slightly different in how each is referenced.
 
 Icon regions are at `WeakAuras.regions[aura_env.id].region.icon` this includes both Icon and Progress Bar types.
@@ -44,7 +44,7 @@ WeakAuras.regions[aura_env.id].region.icon:SetAlpha(.5)
 WeakAuras.regions[aura_env.id].region.texture:SetAlpha(.5)
 ```
 
-## Text functions
+### Text functions
 All text type regions share the same functions, it's just slightly different in how each is referenced.
 
 Standard text regions are at `WeakAuras.regions[aura_env.id].region.text` this includes both text and Progress Bar (name/left side) types.
@@ -63,7 +63,7 @@ WeakAuras.regions[aura_env.id].region.text:SetTextColor(0, 1, 1, 1)
 WeakAuras.regions[aura_env.id].region.stacks:SetTextColor(0, 1, 1, 1)
 ```
 
-## 3D Model function
+### 3D Model function
 3D model type regions have a few unique functions and the region can be modified at `WeakAuras.regions[aura_env.id].region.model`.
 
 ```lua
