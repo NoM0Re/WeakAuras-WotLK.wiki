@@ -4,7 +4,7 @@ Each WeakAura contains one or more regions. Most of the options available to the
 
 All regions can be accessed at `WeakAuras.regions[aura_env.id].region` where `aura_env.id` is the WeakAura's unique name. It's a good idea to use `aura_env.id` so that changing the name of the WeakAura will not break the code. You can, however, use this to modify *other* WeakAuras by including the respective name.
 
-# Some Basic Examples
+## Some Basic Examples
 ```lua
 -- Set the width
 WeakAuras.regions[aura_env.id].region:SetWidth(100)
