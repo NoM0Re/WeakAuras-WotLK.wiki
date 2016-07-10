@@ -57,12 +57,12 @@ end
 ### `WeakAuras.ScanEvents()`
 `WeakAuras.ScanEvents` is a built-in function that is used by Weak Auras to pass in actual game events to the Add-on. Players can use this function to create custom events for their own needs which can be used to send events to either trigger or pass information to the aura itself or another aura.
 
-The format for `Weakauras.ScanEvents` is as follows: 
+The format for `WeakAuras.ScanEvents` is as follows: 
 ```Lua
 WeakAuras.ScanEvents("CUSTOM_EVENT_NAME", argument1, argument2, ...)
 ```
 
-Once this function is executed it will trigger an event you can capture using the event name you specified the same way you would use any normal WoW event. See [Events](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Triggers#events) for more information on how to use them.
+Once this function is executed it will trigger an event you can capture using the event name you specified the same way you would use any normal WoW event. See [Event](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Triggers#event) for more information on how to use them.
 
 ### `WeakAuras.IsOptionsOpen()`
 `WeakAuras.IsOptionsOpen()` is a useful function to check if the options menu in WeakAuras (accessed by `/wa`) is open.  You can use this function as a 'default' for any text or auras you have that may not have any data loaded while the options are open.  This functions returns a basic boolean value.
