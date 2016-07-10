@@ -55,7 +55,7 @@ end
 ## Functions
 
 ### `WeakAuras.ScanEvents()`
-`WeakAuras.ScanEvents` is a built-in function that can be used by players to create custom events. This function can be used to send events to either trigger or pass information to the aura itself or another aura.
+`WeakAuras.ScanEvents` is a built-in function that is used by Weak Auras to pass in actual game events to the Addoon. Players can use this function to create custom events for their own needs which can be used to send events to either trigger or pass information to the aura itself or another aura.
 
 The format for `Weakauras.ScanEvents` is as follows: 
 ```Lua
