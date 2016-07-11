@@ -1,5 +1,7 @@
 **This page is for built-in features in Weak Auras that was either added specifically to help custom coders or are part of Weak Auras code base normally for the add-on itself.**  There are two types of environment we will list: variables and functions
 
+**Note:** Since these are built-in variables and functions to the add-on itself they are subject to change at the developers discretion.
+
 ----
 
 ## Variables
@@ -49,6 +51,12 @@ function()
   end
 end
 ```
+
+### `WeakAuras.CurrentEncounter`
+`WeakAuras.CurrentEncounter` is a table that holds some encounter information for a fight. You can access the information via the following internal variables:
+* `id = encounter_id`
+* `zone_id = ZoneMapID`
+* `boss_guids = {}`
 
 ----
 
