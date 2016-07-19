@@ -64,6 +64,7 @@ function()
     local charges = GetSpellCount("Expel Harm")
     return charges
 end
+```
 
 Actual charge-based spells can be gotten via GetSpellCharges();
 
