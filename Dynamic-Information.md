@@ -53,3 +53,23 @@ Name Info provides a name that should be associated with the trigger. Progress B
 
 ### Stack Info
 Stack Info is only provided by Aura triggers, and only used by Progress Bar and Icon display types. It represents the number of stacks an aura has. Auras that do not stack are considered to have 0 stacks. Both Progress Bar and Icon displays will not display anything if they receive 0 for Stack Info.
+
+----
+
+### Spell Charges
+All of the new Legion-introduced pseudo-charged-based spells like "Gift of the Ox", "Sheilun's Gift", "Atonement" and others can be queried for their current counter with GetSpellCount().
+
+```lua
+function()  
+    local charges = GetSpellCount("Expel Harm")
+    return charges
+end
+
+Actual charge-based spells can be gotten via GetSpellCharges();
+
+```lua
+function()
+    local charges, ... = GetSpellCharges("Roll")
+    return charges
+end
+```
