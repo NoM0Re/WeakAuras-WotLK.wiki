@@ -118,6 +118,7 @@ Each state is also passed into the Animations and Display functions for you in t
 Animations example:
 ```Lua
 function()
+    if not aura_env.state then return 0, 0, 0, 1 end  -- error checking.
     if aura_env.state.name == "Green" then
         return 0, 1, 0, 1 -- Reminder: return R, G, B, Alpha (using numbers between 0 and 1)
     elseif aura_env.name == "Red" then
