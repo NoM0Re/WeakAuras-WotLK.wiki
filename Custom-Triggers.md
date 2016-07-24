@@ -113,3 +113,20 @@ function(allstates, event)
     return true
 end
 ```
+
+Each state is also passed into the Animations and Display functions for you in the `aura_env.state` variable.
+Animations example:
+```
+function()
+    if aura_env.state.name == "Green" then
+        return 0, 1, 0, 1 -- Reminder: return R, G, B, Alpha (using numbers between 0 and 1)
+    elseif aura_env.name == "Red" then
+        return 1, 0, 0, 1
+    elseif "aura_env.name == "Blue" then
+        return 0, 0, 1, 1
+    else
+        return 1, 1, 1, 1
+    end 
+end
+```
+Each variable that you save in the state can be accessed like this and will run these scripts for each state.
