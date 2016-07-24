@@ -116,7 +116,7 @@ end
 
 Each state is also passed into the Animations and Display functions for you in the `aura_env.state` variable.
 Animations example:
-```
+```Lua
 function()
     if aura_env.state.name == "Green" then
         return 0, 1, 0, 1 -- Reminder: return R, G, B, Alpha (using numbers between 0 and 1)
