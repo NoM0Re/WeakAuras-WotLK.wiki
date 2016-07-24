@@ -122,7 +122,7 @@ function()
         return 0, 1, 0, 1 -- Reminder: return R, G, B, Alpha (using numbers between 0 and 1)
     elseif aura_env.name == "Red" then
         return 1, 0, 0, 1
-    elseif "aura_env.name == "Blue" then
+    elseif aura_env.name == "Blue" then
         return 0, 0, 1, 1
     else
         return 1, 1, 1, 1
