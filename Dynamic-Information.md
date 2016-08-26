@@ -1,7 +1,7 @@
 ## Dynamic Information
 In WeakAuras, display types and trigger types are treated as separate entities that can be mixed and matched at will. However, triggers don't *just* determine whether a display is visible or not - they can also pass dynamic information to their display. The most common example of this kind of dynamic information is the duration of an aura. An Aura trigger will cause its display to appear on screen when it detects the presence of the specified aura, but it also sends information about the aura's duration to the display.
 
-There are four distinct types of Dynamic Information in WeakAuras: **Duration Info**, **Icon Info**, **Name Info**, and **Stack Info**. Not all trigger types provide all four types of information, and not all display types use all four types of information. In fact, the only trigger type that provides all four types of dynamic info is the Aura type, and the only diaply type that shows all four types of dynamic info is the Progress Bar type.
+There are four distinct types of Dynamic Information in WeakAuras: **Duration Info**, **Icon Info**, **Name Info**, and **Stack Info**. Not all trigger types provide all four types of information, and not all display types use all four types of information. In fact, the only trigger type that provides all four types of dynamic info is the Aura type, and the only display type that shows all four types of dynamic info is the Progress Bar type.
 
 If a display uses multiple triggers, it always gets its Dynamic Information from its Main Trigger.
 
