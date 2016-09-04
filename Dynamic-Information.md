@@ -19,7 +19,7 @@ function()
     --Time Mode
     --Documentaion for UnitBuff: http://wowprogramming.com/docs/api/UnitBuff
     local duration = select(6, UnitBuff("player", "Rejuvenation"))
-    local expirationTime = select(7, UnitBuff("player", Rejuvenation"))
+    local expirationTime = select(7, UnitBuff("player", "Rejuvenation"))
     return duration, expirationTime
 end
 ```
