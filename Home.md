@@ -3,13 +3,13 @@ Welcome to the WeakAuras documentation.
 WeakAuras is a framework that is intended to give you the power to display all sorts of information on your screen in useful and aesthetically pleasing ways. You have many options regarding what auras and events will trigger your displays, what your displays will look like, and what information they will show you. The purpose of this documentation is to explain these options to you, so that you can use the framework to its fullest extent.
 
 ## Installation
-WeakAuras is installed by extracting the WeakAuras package into your Interface/Addons folder. The WeakAuras folder contains core functionality, and the WeakAurasOptions folder contains the configuration UI. Make sure they are both enabled.
+WeakAuras is installed by extracting the WeakAuras package into your `Interface/Addons` folder. The WeakAuras folder contains core functionality, and the WeakAurasOptions folder contains the configuration UI. Make sure they are both enabled.
 
 WeakAuras is designed to used LibSharedMedia for many textures and fonts, but it is not permitted for those fonts and textures to be directly distributed with WeakAuras. It is recommended that you install both of the following addons:
 * For bar textures, install and enable [SharedMedia](http://www.wowace.com/addons/sharedmedia/)
 * For additional fonts, install and enable [SharedMediaAdditionalFonts](http://www.wowace.com/addons/shared-media-additional-fonts/)
 
-WeakAuras *is* distributed with all of the textures and sound files that are included with PowerAuras. This has been explicitly allowed by the authors of PowerAuras.
+WeakAuras is distributed with all of the textures and sound files that are included with PowerAuras. This has been explicitly allowed by the authors of PowerAuras.
 
 ## Getting Started
 The basic building block of WeakAuras is called a "display". WeakAuras does not come with any pre-configured displays. In order to create some, open the configuration UI by typing `/wa` or `/weakauras`. This will display the "New" screen, which prompts you to pick a display type. Different display types have different properties and capabilities, which are briefly explained underneath the names of the display types. If this is your first time using WeakAuras, stick with the simplest display type - Texture. Clicking the button labeled "Texture" will create a new Texture-type display in your displays sidebar.
@@ -37,7 +37,7 @@ The position options are (mostly) shared between all display types. These option
 The "Trigger" tab controls what aura, event, status, etc. will control the visibility of your display (when not in configuration mode). The default trigger type is "Aura", which ties the visibility of your display to a buff or debuff. However, there are a multitude of other trigger types, which can be accessed by setting Type to "Status" or "Event". Status triggers are based on values about your character or environment that can always be checked (for example, your Health). Events are triggered by one-time occurrences (for example, a chat message), and are usually shown for a pre-defined duration of time. Additionally, setting the trigger Type to "Custom" will create a custom trigger, an advanced feature which requires knowledge of Lua. For more specific information on each trigger type, see [[Trigger Types]], and for instructions on creating a Custom trigger, see [[Custom Triggers]].
 
 #### Load
-The "Load" tab controls at what times your display will even be considered for triggering. For most intents and purposes, a display that is not loaded does not exist to WeakAuras. It will never be shown or even considered for triggers. By default, a display will //loaded at all times//. Enabling any of the options in the "Load" tab will restrict when the display is loaded. There are too many load options to mention them all, but the most important ones are:
+The "Load" tab controls at what times your display will even be considered for triggering. For most intents and purposes, a display that is not loaded does not exist to WeakAuras. It will never be shown or even considered for triggers. By default, a display will **loaded at all times**. Enabling any of the options in the "Load" tab will restrict when the display is loaded. There are too many load options to mention them all, but the most important ones are:
 * **In Combat** - Enable this to indicate that your display should only be loaded in combat.
 * **Player Name** - Enable this to indicate that your display should only be loaded for one specific character.
 * **Player Class** - Enable this to restrict your display to a single class.
@@ -53,7 +53,7 @@ Other load conditions are tristates. For example, the "In Combat" load option sw
 It is useful to make your "Load" settings for each display as specific as possible, for two reasons. First, it will make it easier for you to browse and search your displays, because the configuration window's display sidebar keeps Loaded and Unloaded displays in different sections. Second, WeakAuras does not need to check the triggers of non-loaded displays, which means displays that are not loaded will not use any CPU time. Ensuring displays are not loaded when they're not needed can improve your framerate (especially if you use a large number of displays).
 
 #### Actions
-The "Actions" tab allows you to specify side-effects for your display. On Show actions are executed whenever a display appears, and On Hide actions are executed whenever a display is hidden. On Init actions are executed before any other custom code is run. Actions can be:
+The "Actions" tab allows you to specify side-effects for your display. **On Show** actions are executed whenever a display appears, and **On Hide** actions are executed whenever a display is hidden. **On Init** actions are executed before any other custom code is run. Actions can be:
 * Playing a sound
 * Sending a chat message
 * Highlighting a frame
