@@ -59,7 +59,7 @@ Some potentially useful ones are:
 * `aura_env.state.duration`
 * `aura_env.state.expirationTime`
 * `aura_env.state.icon`
-* `aura_env.state.spellID`
+* `aura_env.state.spellId`
 
 Be especially careful to catch `nil` values from these variables before using them in things like custom animation functions.
 
