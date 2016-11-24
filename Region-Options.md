@@ -44,6 +44,11 @@ WeakAuras.regions[aura_env.id].region.texture:SetDesaturated(true)
 -- Set alpha/transparency (value between 0 and 1)
 WeakAuras.regions[aura_env.id].region.icon:SetAlpha(.5)
 WeakAuras.regions[aura_env.id].region.texture:SetAlpha(.5)
+
+-- Activate the "Button Glow" effect, usually accessed in the WeakAuras options through the Actions tab
+-- Works with all region types but generally works most successfully with icons. Your mileage may vary.
+ActionButton_ShowOverlayGlow(WeakAuras.regions[aura_env.id].region) -- on
+ActionButton_HideOverlayGlow(WeakAuras.regions[aura_env.id].region) -- off
 ```
 
 ### Text functions
