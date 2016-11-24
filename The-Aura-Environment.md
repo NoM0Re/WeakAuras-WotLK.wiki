@@ -102,7 +102,7 @@ end
 ```
 
 ### `WeakAuras.GetAuraTooltipInfo()`
-`WeakAuras.GetAuraTooltipInfo()` is a function within WeakAuras that parses a aura's (buff/debuff) tooltip to fetch information that can otherwise be difficult to acquire. 
+`WeakAuras.GetAuraTooltipInfo()` is a function within WeakAuras that parses an aura's (buff/debuff) tooltip to fetch information that can otherwise be difficult to acquire. 
 
 `tooltipText, debuffType, tooltipSize = WeakAuras.GetAuraTooltipInfo(unit, index, filter)`
 #### Arguments
