@@ -26,13 +26,6 @@ end
 
 ```
 
-
-`aura_env` currently has 3 values `id`, `cloneId` and `state`. 
-* `id` simply outputs the name of the current aura.
-* `cloneID` is used with "Trigger State Updater" where it will return unique ID for each state
-* `state` is a table that stores information about the current state. This is only used in 'Trigger State Updater'. Use the below for loop to find more information about the state.
-* `for k,v in pairs(aura_env.state) do print(k,v) end`
-
 If you are still confused on how `aura_env` is initialized here is a quick example of what it may look like
 ```Lua
 -- Combined Display function
@@ -51,6 +44,29 @@ function()
   end
 end
 ```
+
+### Within `aura_env`
+`aura_env` currently has 3 values `id`, `cloneId` and `state`. 
+* `id` simply outputs the name of the current aura.
+* `cloneID` is used with "Trigger State Updater" where it will return unique ID for each state
+* `state` is a table that stores information about the current state. This is only used in 'Trigger State Updater'. Use the below for loop to find more information about the state.
+* `for k,v in pairs(aura_env.state) do print(k,v) end`
+
+### Within `aura_env.state`
+The values contained within `aura_env.state` depend on the type of aura being used (icon, progress bar, texture, etc.)
+Some potentially useful ones are:
+* `aura_env.state.stacks`
+* `aura_env.state.duration`
+* `aura_env.state.expirationTime`
+* `aura_env.state.icon`
+* `aura_env.state.spellID`
+
+Be especially careful to catch `nil` values from these variables before using them in things like custom animation functions.
+
+### `TriggerState`
+The current status of the Aura's triggers are saved in a table of Boolean (true/false) values.     
+You can use `WeakAuras.triggerState[aura_env.id].triggers` to retrieve them.     
+For example, `WeakAuras.triggerState[aura_env.id].triggers[3]` returns `true` if the third trigger in the WeakAura is active. 
 
 ### `WeakAuras.CurrentEncounter`
 `WeakAuras.CurrentEncounter` is a table that holds some encounter information for a fight. You can access the information via the following internal variables:
@@ -84,3 +100,17 @@ else
     --Do normal code when the options is not open.
 end
 ```
+
+### `WeakAuras.GetAuraTooltipInfo()`
+`WeakAuras.GetAuraTooltipInfo()` is a function within WeakAuras that parses a aura's (buff/debuff) tooltip to fetch information that can otherwise be difficult to acquire. 
+
+`tooltipText, debuffType, tooltipSize = WeakAuras.GetAuraTooltipInfo(unit, index, filter)`
+#### Arguments
+* unit - A valid [UnitID](http://wow.gamepedia.com/UnitId) (e.g. "target", "focus", "raid5")    
+* index - The index of the specific aura    
+* filter - CANCELABLE, HARMFUL, HELPFUL, NOT_CANCELABLE, PLAYER, RAID. Multiple filters can be used separated with a "|"    
+
+#### Returns
+* tooltipText - All the text in the main area of the tooltip.    
+* debuffType - Curse, Disease, Magic, Poison if applicable.    
+* tooltipSize - In most cases this will be the most useful value. The function strips out other text and returns the main number value on the tooltip. 
