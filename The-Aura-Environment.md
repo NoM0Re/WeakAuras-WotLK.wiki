@@ -1,6 +1,6 @@
-**This page is for built-in features in Weak Auras that was either added specifically to help custom coders or are part of Weak Auras code base normally for the add-on itself.**  There are two types of environment we will list: variables and functions
+**This page is for built-in features in WeakAuras that was either added specifically to help custom coders or are part of WeakAuras code base normally for the add-on itself.**  There are two types of environment we will list: variables and functions
 
-**Note:** Since these are built-in variables and functions to the add-on itself they are subject to change at the developers discretion.
+**Note:** Since these are built-in variables and functions to the add-on itself they are subject to change at the developer's discretion.
 
 ----
 
