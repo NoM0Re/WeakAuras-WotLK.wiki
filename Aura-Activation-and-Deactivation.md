@@ -27,7 +27,7 @@ Custom trigger logic function return:
 
 Example - this example function would display the aura if trigger 1 is active and at least one of triggers 2 or 3 is also active.
 ```lua
-function(values)
-  return values[1] and (values[2] or values[3]);
+function(trigger)
+  return trigger[1] and (trigger[2] or trigger[3]);
 end
 ```
