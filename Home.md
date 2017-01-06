@@ -6,8 +6,8 @@ WeakAuras is a framework that is intended to give you the power to display all s
 WeakAuras is installed by extracting the WeakAuras package into your `Interface/Addons` folder. The WeakAuras folder contains core functionality, and the WeakAurasOptions folder contains the configuration UI. Make sure they are both enabled.
 
 WeakAuras is designed to used LibSharedMedia for many textures and fonts, but it is not permitted for those fonts and textures to be directly distributed with WeakAuras. It is recommended that you install both of the following addons:
-* For bar textures, install and enable [SharedMedia](http://www.wowace.com/addons/sharedmedia/)
-* For additional fonts, install and enable [SharedMediaAdditionalFonts](http://www.wowace.com/addons/shared-media-additional-fonts/)
+* For bar textures, install and enable [SharedMedia](http://www.wowace.com/projects/sharedmedia/)
+* For additional fonts, install and enable [SharedMediaAdditionalFonts](http://www.wowace.com/projects/shared-media-additional-fonts/)
 
 WeakAuras is distributed with all of the textures and sound files that are included with PowerAuras. This has been explicitly allowed by the authors of PowerAuras.
 
