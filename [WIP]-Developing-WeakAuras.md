@@ -1,20 +1,29 @@
 # Editors
 
-There are of course several good editors out there for Lua development, but I suggest using Atom or Visual Studio Code since they have tons of good plugins available for Lua/WoW dev.
+There are of course several good editors out there for Lua development, but I suggest using [Atom](https://atom.io/) or [Visual Studio Code](http://code.visualstudio.com/) since they have tons of good plugins available for Lua/WoW dev.
 
 ## Atom
- - Language Lua WoW: https://atom.io/packages/language-lua-wow
- - Language ToC WoW: https://atom.io/packages/language-toc-wow
+ - [Language Lua WoW](https://atom.io/packages/language-lua-wow)
+ - [Language ToC WoW](https://atom.io/packages/language-toc-wow)
 
 ## Visual Studio Code
- - WoW Bundle: https://marketplace.visualstudio.com/items?itemName=Septh.wow-bundle
+ - [WoW Bundle](https://marketplace.visualstudio.com/items?itemName=Septh.wow-bundle)
 
+# Linting
 
-## Linting
+## 1. Installing LuaRocks
 
-Linters require you to have some sort of the Lua runtime installed on your computer. There are two ways to go about it, both involve using [LuaRocks](https://github.com/luarocks/luarocks) which works on Unix and Windows. I always had a problem getting LuaRocks working out of the box on Windows, if you run into any problems, make sure to alter your `luarocks.bat` file to include `CALL "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\Tools\VsDevCmd.bat"` (adjust for your version of Visual Studio) after the line that sets the `PATH`. Then you can decide if you want to use a linting plugin that uses luac or luajit or [Luacheck](https://github.com/mpeterv/luacheck) which also serves as a static analyzer.
+Linters require you to have some sort of the Lua runtime installed on your computer. There are many ways to go about it, the most common involve using [Luarocks](https://github.com/luarocks/luarocks), the package manager for Lua on Unix and Windows to install. For the actual linting to happen, you will need a plugin for your editor that talks to one of two tools:
 
-If you have that working, you need a linting plugin for your editor:
+## 2. Choosing a linter
+
+### luac 
+luac comes with the base LuaRocks and can be used as is.
+
+### [Luacheck](https://github.com/mpeterv/luacheck)
+Luacheck, which also serves as a static analyzer, needs a bit more effort to get going but also has a lot more options. In order to be able to install Luacheck, you will need the C++ build tools from Microsoft. If you're already using Visual Studio you can skip that step. If you don't want to run LuaRocks from a Visual Studio Tools prompt every time, alter your `luarocks.bat` file to include `CALL "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\Tools\VsDevCmd.bat"` (adjust for your version of Visual Studio) after the line that sets the `PATH`.
+
+## Getting a plugin for your editor
 
 ### Atom
  - Base Linter: https://atom.io/packages/linter
