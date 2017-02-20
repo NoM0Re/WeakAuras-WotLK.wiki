@@ -13,7 +13,7 @@ There are of course several good editors out there for Lua development, but I su
 
 ## 1. Installing LuaRocks
 
-Linters require you to have some sort of the Lua runtime installed on your computer. There are many ways to go about it, the most common involve using [Luarocks](https://github.com/luarocks/luarocks), the package manager for Lua on Unix and Windows to install. For the actual linting to happen, you will need a plugin for your editor that talks to one of two tools:
+Linters require you to have some sort of the Lua runtime installed on your computer. There are many ways to go about it, the most common involve using [LuaRocks](https://github.com/luarocks/luarocks), the package manager for Lua on Unix and Windows to install. For the actual linting to happen, you will need a plugin for your editor that talks to one of two tools:
 
 ## 2. Choosing a linter
 
@@ -21,25 +21,30 @@ Linters require you to have some sort of the Lua runtime installed on your compu
 luac comes with the base LuaRocks and can be used as is.
 
 ### [Luacheck](https://github.com/mpeterv/luacheck)
-Luacheck, which also serves as a static analyzer, needs a bit more effort to get going but also has a lot more options. In order to be able to install Luacheck, you will need the [C++ build tools from Microsoft](http://landinghub.visualstudio.com/visual-cpp-build-tools). If you're already using Visual Studio you can skip that step. If you don't want to run LuaRocks from a Visual Studio Tools prompt every time, alter your `luarocks.bat` file to include `CALL "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\Tools\VsDevCmd.bat"` (adjust for your version of Visual Studio) after the line that sets the `PATH`.
+Luacheck, which also serves as a static analyzer, needs a bit more effort to get going but also has a lot more options. 
+
+In order to be able to install Luacheck, you will need the [C++ build tools from Microsoft](http://landinghub.visualstudio.com/visual-cpp-build-tools). 
+
+If you're already using Visual Studio you can skip that step. 
+If you don't want to run LuaRocks from a Visual Studio Tools prompt every time, alter your `luarocks.bat` file to include `CALL "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\Tools\VsDevCmd.bat"` (adjust for your version of Visual Studio) after the line that sets the `PATH`.
 
 ## Getting a plugin for your editor
 
 ### Atom
- - Base Linter: https://atom.io/packages/linter
+ - [Base Linter](https://atom.io/packages/linter)
  - Plugins:
- 	- Linter Lua: https://atom.io/packages/linter-lua
- 	- Linter Lua Find Globals https://atom.io/packages/linter-lua-findglobals
+ 	- [Linter Lua](https://atom.io/packages/linter-lua)
+ 	- [Linter Lua Find Globals](https://atom.io/packages/linter-lua-findglobals)
  	- OR
- 	- Linter Luacheck: https://atom.io/packages/linter-luacheck
+ 	- [Linter Luacheck](https://atom.io/packages/linter-luacheck)
 
 ### Visual Studio Code
  - Base Linter: Not needed
  - Plugins:
-	 - Lua Linter: https://marketplace.visualstudio.com/items?itemName=dcr30.lualinter
+	 - [Lua Linter](https://marketplace.visualstudio.com/items?itemName=dcr30.lualinter)
 	 - OR
-	 - Luachecker: https://marketplace.visualstudio.com/items?itemName=jjkim.lua-luachecker
-	 - vscode-luacheck: https://marketplace.visualstudio.com/items?itemName=dwenegar.vscode-luacheck
+	 - [Luachecker](https://marketplace.visualstudio.com/items?itemName=jjkim.lua-luachecker)
+	 - [vscode-luacheck](https://marketplace.visualstudio.com/items?itemName=dwenegar.vscode-luacheck)
 
 
 # Code Style
