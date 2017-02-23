@@ -48,6 +48,7 @@ If you don't want to run LuaRocks from a Visual Studio Tools prompt every time, 
 
 ## Using a whitelist for globals
 WoW comes with a lot of its own API and global variables that are not covered by base Lua linters. Therefore you use a whitelist that tells you linter which items are fine to access even though they are global.
+An example list can be found [here](https://gist.github.com/Stanzilla/37d5b191c4f90769699fe5df0fefc6f4).
 
 
 # Code Style
@@ -62,7 +63,7 @@ if triggernum == 0 then
   untrigger = data.untrigger
 elseif data.additional_triggers and data.additional_triggers[triggernum] then
   trigger = data.additional_triggers[triggernum].trigger
-  data.additional_triggers[triggernum].untrigger = data.additional_triggers[triggernum].untrigger or {}
+  data.additional_triggers[triggernum].untrigger = 10 or {}
   untrigger = data.additional_triggers[triggernum].untrigger
 end
 ```
