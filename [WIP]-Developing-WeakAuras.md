@@ -46,7 +46,25 @@ If you don't want to run LuaRocks from a Visual Studio Tools prompt every time, 
 	 - [Luachecker](https://marketplace.visualstudio.com/items?itemName=jjkim.lua-luachecker)
 	 - [vscode-luacheck](https://marketplace.visualstudio.com/items?itemName=dwenegar.vscode-luacheck)
 
+## Using a whitelist for globals
+WoW comes with a lot of its own API and global variables that are not covered by base Lua linters. Therefore you use a whitelist that tells you linter which items are fine to access even though they are global.
+
 
 # Code Style
 
-We use 2-space indents throughout the whole project. 
+For new code, we use 2-space indents and the following style for functions:
+
+```lua
+function RandomObject.DoStuff(triggernum)
+if triggernum == 0 then
+  trigger = data.trigger
+  data.untrigger = data.untrigger or {}
+  untrigger = data.untrigger
+elseif data.additional_triggers and data.additional_triggers[triggernum] then
+  trigger = data.additional_triggers[triggernum].trigger
+  data.additional_triggers[triggernum].untrigger = data.additional_triggers[triggernum].untrigger or {}
+  untrigger = data.additional_triggers[triggernum].untrigger
+end
+```
+
+Function names should be CamelCase.
