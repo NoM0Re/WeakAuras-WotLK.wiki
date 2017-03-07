@@ -1,3 +1,9 @@
+# Using a git version
+
+A git checkout directly inside the Interface\Addons folder can be used to develop WeakAuras. The git repository does not contain the libraries. Either install those separately or copy the libs folder from a WeakAuras package.
+
+This will add a few files to the toplevel Interface\Addons folder. If you prefer to keep to keep that clean, checkout the repository to a different path and use mklink /H to link from the Interface\Addons folder to your git checkout.
+
 # Editors
 
 There are of course several good editors out there for Lua development, but I suggest using [Atom](https://atom.io/) or [Visual Studio Code](http://code.visualstudio.com/) since they have tons of good plugins available for Lua/WoW dev.
