@@ -1,8 +1,8 @@
-# Using a git version
+# Using a Git version
 
-A git checkout directly inside the Interface\Addons folder can be used to develop WeakAuras. The git repository does not contain the libraries. Either install those separately or copy the libs folder from a WeakAuras package.
+A Git checkout directly inside the `Interface\Addons` folder can be used to develop WeakAuras. The Git repository does not contain the needed libraries so you will have to either install those separately or copy the `Libs` folder from a WeakAuras package downloaded from Curse/WowAce.
 
-This will add a few files to the toplevel Interface\Addons folder. If you prefer to keep to keep that clean, checkout the repository to a different path and use mklink /H to link from the Interface\Addons folder to your git checkout.
+This will add a few files to the top level Interface\Addons folder. If you prefer to keep to keep that clean, checkout the repository to a different path and use `mklink /H` to link from the `Interface\Addons` folder to your Git checkout.
 
 # Editors
 
@@ -26,6 +26,9 @@ Linters require you to have some sort of the Lua runtime installed on your compu
 ### luac 
 luac comes with the base LuaRocks and can be used as is.
 
+With luac you will need to use a whitelist for globals since WoW comes with a lot of its own API and global variables that are not covered by base Lua linters. Therefore you use a whitelist that tells you linter which items are fine to access even though they are global.
+An example list can be found [here](https://gist.github.com/Stanzilla/37d5b191c4f90769699fe5df0fefc6f4).
+
 ### [Luacheck](https://github.com/mpeterv/luacheck)
 Luacheck, which also serves as a static analyzer, needs a bit more effort to get going but also has a lot more options. 
 
@@ -34,27 +37,26 @@ In order to be able to install Luacheck, you will need the [C++ build tools from
 If you're already using Visual Studio you can skip that step. 
 If you don't want to run LuaRocks from a Visual Studio Tools prompt every time, alter your `luarocks.bat` file to include `CALL "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\Tools\VsDevCmd.bat"` (adjust for your version of Visual Studio) after the line that sets the `PATH`.
 
+Now you can install it by running `luarocks install --local luacheck`
+
 ## Getting a plugin for your editor
 
 ### Atom
  - [Base Linter](https://atom.io/packages/linter)
  - Plugins:
+        - For luac:
  	- [Linter Lua](https://atom.io/packages/linter-lua)
  	- [Linter Lua Find Globals](https://atom.io/packages/linter-lua-findglobals)
- 	- OR
+ 	- OR for Luacheck
  	- [Linter Luacheck](https://atom.io/packages/linter-luacheck)
 
 ### Visual Studio Code
  - Base Linter: Not needed
  - Plugins:
+         - For luac: 
 	 - [Lua Linter](https://marketplace.visualstudio.com/items?itemName=dcr30.lualinter)
-	 - OR
-	 - [Luachecker](https://marketplace.visualstudio.com/items?itemName=jjkim.lua-luachecker)
-	 - [vscode-luacheck](https://marketplace.visualstudio.com/items?itemName=dwenegar.vscode-luacheck)
-
-## Using a whitelist for globals
-WoW comes with a lot of its own API and global variables that are not covered by base Lua linters. Therefore you use a whitelist that tells you linter which items are fine to access even though they are global.
-An example list can be found [here](https://gist.github.com/Stanzilla/37d5b191c4f90769699fe5df0fefc6f4).
+	 - OR for Luacheck:
+	 - [Luachecker](https://marketplace.visualstudio.com/items?itemName=jjkim.lua-luachecker) (requires you to change the `luachecker.luacheck`setting to `luacheck.bat` manually. (bug)
 
 
 # Code Style
