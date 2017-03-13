@@ -32,8 +32,8 @@ If you are still confused on how `aura_env` is initialized here is a quick examp
 function()
   -- Localized variables that are available across all Display functions
   local aura_env = {
-  id = AURA_NAME
-} -- example
+    id = AURA_NAME
+  } -- example
 
   local trigger_function = function()
     -- Trigger code
