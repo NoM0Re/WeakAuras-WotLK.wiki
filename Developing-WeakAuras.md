@@ -1,8 +1,7 @@
 # Using a Git version
 
-A Git checkout directly inside the `Interface\Addons` folder can be used to develop WeakAuras. The Git repository does not contain the needed libraries so you will have to either install those separately or copy the `Libs` folder from a WeakAuras package downloaded from Curse/WowAce.
+We suggest using a  Git checkout outside of the `Interface\Addons` to develop WeakAuras. The Git repository does contain a few files not related to the addon but to the development of it that you should take advantage of. So checkout the repository to a different path and use `mklink /H` to link from the `Interface\Addons` folder to your Git checkout. Important: The checkout does not contain the needed libraries so you will have to either install those separately or copy the `Libs` folder from a WeakAuras package downloaded from Curse/WowAce into you checkout, it will then get ignored by Git and therefore not overwritten when you switch branches etc.
 
-This will add a few files to the top level Interface\Addons folder. If you prefer to keep to keep that clean, checkout the repository to a different path and use `mklink /H` to link from the `Interface\Addons` folder to your Git checkout.
 
 # Editors
 
