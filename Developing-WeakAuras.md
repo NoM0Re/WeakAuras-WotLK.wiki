@@ -44,6 +44,7 @@ Now you can install it by running `luarocks install --local luacheck`
 ### Atom
  - [Base Linter](https://atom.io/packages/linter)
  - Plugins:
+
         - For luac:
  	- [Linter Lua](https://atom.io/packages/linter-lua)
  	- [Linter Lua Find Globals](https://atom.io/packages/linter-lua-findglobals)
@@ -53,6 +54,7 @@ Now you can install it by running `luarocks install --local luacheck`
 ### Visual Studio Code
  - Base Linter: Not needed
  - Plugins:
+
          - For luac: 
 	 - [Lua Linter](https://marketplace.visualstudio.com/items?itemName=dcr30.lualinter)
 	 - OR for Luacheck:
