@@ -59,8 +59,7 @@ Now you can install it by running `luarocks install --local luacheck`
      - For luac:
 	 - [Lua Linter](https://marketplace.visualstudio.com/items?itemName=dcr30.lualinter)
 	 - OR for Luacheck:
-	 - [Luachecker](https://marketplace.visualstudio.com/items?itemName=jjkim.lua-luachecker) (requires you to change the `luachecker.luacheck`setting to `luacheck.bat` manually. (bug)
-
+	 - [vscode-luacheck](https://marketplace.visualstudio.com/items?itemName=dwenegar.vscode-luacheck)
 
 ## Code Style
 
