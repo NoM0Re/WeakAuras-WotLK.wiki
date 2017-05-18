@@ -73,6 +73,7 @@ Each entry in the states table will be shown as a separate display. For each ind
 - `name`: The name, returned by %n
 - `icon`: The icon
 - `stacks`: The stack count, returned by %s
+- `index`: Sets the order the output will display in a dynamic group (if sorting isn't selected on the group)
 
 Progress information can be set by either setting:
 - `progressType` to `static` and
