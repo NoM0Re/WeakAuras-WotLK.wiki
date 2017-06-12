@@ -1,0 +1,148 @@
+## This page will be a repository of potentially useful snippets of code that don't find a clear home elsewhere.
+
+
+### Using GetSpellInfo() to differentiate between spells with the same name but different IDs:
+
+The `GetSpellinfo()` API call is not idempotent when used on a spellid (to my knowledge, it _is_ idempotent when you pass localized spell names, however)   
+`GetSpellInfo(GetSpellInfo(spellid)) == GetSpellInfo(spellid)` is not necessarily true.   
+You can use this to your advantage in situations where you have one spell that replaces another, such as with New/Half/Full Moon for balance druids, or Blunderbuss/Pistol Shot for outlaw rogues. You can use the following script to detect when a spell has been replaced:  
+```LUA
+local spellid = 123 --replace 123 with the appropriate spellid
+if select(7,GetSpellInfo(GetSpellInfo(spellid))) ~= spellid then --that spell has been replaced
+    --do something here
+else --the spell has not been replaced
+    --do something else here
+end
+```
+
+### To get a spell's cost:   
+`GetSpellPowerCost(spellid)` returns a table.  
+Cost is found at:  
+`GetSpellPowerCost(spellid)[1].cost`
+
+
+### Acquiring the correct nameplate frame for a unit   
+If you're looking to attach an aura to a specific unit's nameplate, then use the following to get the correct frame.  
+```LUA
+C_NamePlate.GetNamePlateForUnit(nameplateid)
+```
+
+### Quick talent check:  
+If you want to check if a talent is picked use:  
+```LUA
+if select(4,  GetTalentInfo(tier, column, 1)) then
+```
+
+### Calculate the GCD when it's not currently up.  
+Works on all classes and specs.  
+```LUA
+local gcd = UnitPowerType'player' == 3 and (UnitBuff("player",GetSpellInfo(13750)) and .8 or 1) or max(1.5/(1 + .01 * UnitSpellHaste'player'), UnitBuff('player', GetSpellInfo(194249)) and .67 or .75)
+```
+
+### Range checking:
+```LUA
+IsItemInRange("item:#####", "target")
+```
+...With the following item code for the range you want below:
+```
+[5] = 37727 -- Ruby Acorn
+[6] = 63427 -- Worgsaw
+[8] = 34368 -- Attuned Crystal Cores
+      33278 -- Burning Torch
+[10] = 32321 -- Sparrowhawk Net
+[15] = 33069 -- Sturdy Rope
+[20] = 10645 -- Gnomish Death Ray
+[25] = 24268 -- Netherweave Net
+       41509 -- Frostweave Net
+       31463 -- Zezzak's Shard
+[30] = 835 -- Large Rope Net
+       7734 -- Six Demon Bag
+       34191 -- Handful of Snowflakes
+[35] = 24269 -- Heavy Netherweave Net
+       18904 -- Zorbin's Ultra-Shrinker
+[40] = 28767 -- The Decapitator
+[45] = 32698 -- Wrangling Rope
+       23836 -- Goblin Rocket Launcher
+[50] = 116139 -- Haunting Memento
+[60] = 32825 -- Soul Cannon
+       37887 -- Seeds of Nature's Wrath
+[70] = 41265 -- Eyesore Blaster
+[80] = 35278 -- Reinforced Net
+[100] = 33119 -- Malister's Frost Wand
+```
+
+### Manually get tooltip info:  
+```LUA
+tooltipText, debuffType, tooltipSize = WeakAuras.GetAuraTooltipInfo(unit, index, filter)
+-- index is the actual aura index, not spellID etc.
+-- tooltipSize is probably formatted with commas if a large number
+```
+
+### Get WeakAuras to help you track CDs:   
+```LUA
+WeakAuras.WatchSpellCooldown(id)
+-- Once initialised, will fire events for the spell on: 
+SPELL_COOLDOWN_READY 
+SPELL_COOLDOWN_STARTED 
+SPELL_COOLDOWN_CHANGED
+```
+
+### Edit your aura options programmatically
+Some aura settings (several in the display tab) can't be easily adjusted from within custom functions. In these instances you can use the following to acquire the aura's settings, adjust them, then save them back again. 
+```LUA
+-- Get the aura data
+local data = WeakAuras.GetData(aura_env.id)
+local region = WeakAuras.regions[aura_env.id].region
+local regionType = WeakAuras.regions[aura_env.id].regionType
+-- Make alterations
+data.inverse = not data.inverse -- this is an example of a change that could be made
+-- Save the altered aura data
+WeakAuras.regionTypes[regionType].modify( WeakAurasFrame, region, data)
+```   
+_This is an expensive function, so call it sparingly._
+
+### Acquiring the region of a WeakAuras clone  
+Especially useful for TSU auras. 
+```LUA
+WeakAuras.GetRegion(auraID, cloneID)
+```
+
+### Display weakauras frame on mouseover   
+```LUA
+local frame = WeakAuras.regions[aura_env.id].region -- have to select right region for different types of WA
+frame:SetScript("OnEnter", function() frame:SetAlpha(1) end)
+frame:SetScript("OnLeave", function() frame:SetAlpha(0) end)
+```
+
+### Useful adjustments to a WeakAura's DurationInfo
+To set a progress bar to start full, even with a trigger that uses a "remaining" value that's less than max, you can use this in Actions > On Show > Custom:
+```LUA
+WeakAuras.regions[aura_env.id].region:SetDurationInfo(aura_env.state.expirationTime - GetTime(), aura_env.state.expirationTime)
+```  
+To invert a progress bar programmatically you can use:  
+```LUA
+WeakAuras.regions[aura_env.id].region:SetDurationInfo(aura_env.state.duration, aura_env.state.expirationTime, nil, true)
+```
+
+### Checking the GCD
+Specifically this is for checking against a spell's CD to ensure that it is on CD and not just showing the global.
+```LUA
+local gcdSTART, gcdDUR = GetSpellCooldown(61304) -- GCD
+local GCD_expirationTime = gcdSTART + gcdDUR
+
+if spell_expirationTime == GCD_expirationTime then
+    --we are NOT on CD
+elseif spell_expirationTime > GCD_expirationTime then
+    --we ARE on CD.
+end
+```
+This can also be done with the assistance of a couple of WeakAuras functions:  
+Putting `WeakAuras.WatchGCD()` in an Aura's "On Init" gives access to:
+```LUA
+local start, duration = GetSpellCooldown(spellId)
+if duration > 0 and duration ~= WeakAuras.gcdDuration() then
+    --We ARE on CD
+else
+    --We ARE NOT on CD
+end
+```
