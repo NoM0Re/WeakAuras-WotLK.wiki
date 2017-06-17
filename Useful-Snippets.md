@@ -146,3 +146,13 @@ else
     --We ARE NOT on CD
 end
 ```
+
+### Formatting PercentHealth output text
+
+```LUA
+function()
+    if aura_env and aura_env.state and aura_env.state.percenthealth then
+        return Round(aura_env.state.percenthealth).."%%"
+    end
+end
+```
