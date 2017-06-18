@@ -41,7 +41,7 @@ local gcd = UnitPowerType'player' == 3 and (UnitBuff("player",GetSpellInfo(13750
 
 ### Range checking:
 ```LUA
-IsItemInRange("item:#####", "target")
+IsItemInRange(itemID, unitID)
 ```
 ...With the following item code for the range you want below:
 ```
