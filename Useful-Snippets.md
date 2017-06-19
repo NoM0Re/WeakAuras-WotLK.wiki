@@ -18,7 +18,9 @@
          return ret
        end
     end
-    --usage:
+
+Using this function to iterate a raid or group would then look like:
+
     for unit in GroupMembers() do
        <block>
     end
