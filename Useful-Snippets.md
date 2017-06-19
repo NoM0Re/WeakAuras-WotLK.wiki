@@ -156,3 +156,10 @@ function()
     end
 end
 ```
+
+### Changing the colour of the CD "sweep"
+Paste the following into `Actions - On Init - Custom` and adjust the 4 values in brackets for the required colour and opacity - (red, green, blue, alpha)
+```LUA
+WeakAuras.regions[aura_env.id].region.cooldown:SetSwipeTexture([[Interface\AddOns\WeakAuras\Media\Textures\Square_White]])
+WeakAuras.regions[aura_env.id].region.cooldown:SetSwipeColor(0.17,0,0,0.8)
+```
