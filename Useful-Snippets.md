@@ -41,7 +41,19 @@ end
 `GetSpellPowerCost(spellid)` returns a table.  
 Cost is found at:  
 `GetSpellPowerCost(spellid)[1].cost`
-
+And example of how this could be used would be a custom function that you can call by sending the spellID and get the cost returned:
+```LUA
+aura_env.GetCost = function(spellID)
+    if not spellID then return end
+    local cost = 0
+    local costTable = GetSpellPowerCost(spellID);
+    for _, costInfo in pairs(costTable) do
+        if costInfo.type == UnitPowerType("player") then
+            return costInfo.cost;
+        end
+    end
+end
+```
 
 ### Acquiring the correct nameplate frame for a unit   
 If you're looking to attach an aura to a specific unit's nameplate, then use the following to get the correct frame.  
