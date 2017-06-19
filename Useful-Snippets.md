@@ -2,6 +2,7 @@
 
 ### Easy iteration through group members:
 
+
     function GroupMembers(reversed, forceParty)
        local unit  = (not forceParty and IsInRaid()) and 'raid' or 'party'
        local numGroupMembers = forceParty and GetNumSubgroupMembers()  or GetNumGroupMembers()
@@ -16,6 +17,10 @@
          i = i + (reversed and -1 or 1)
          return ret
        end
+    end
+    --usage:
+    for unit in GroupMembers() do
+       <block>
     end
 
 ### Using GetSpellInfo() to differentiate between spells with the same name but different IDs:
