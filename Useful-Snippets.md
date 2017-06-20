@@ -56,6 +56,7 @@ aura_env.GetCost = function(spellID)
     end
 end
 ```
+An example of this function's use in a Weak Aura: [Link](https://wago.io/EJlriNM7X)
 
 ### Acquiring the correct nameplate frame for a unit   
 If you're looking to attach an aura to a specific unit's nameplate, then use the following to get the correct frame.  
