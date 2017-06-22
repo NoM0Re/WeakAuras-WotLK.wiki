@@ -200,3 +200,20 @@ Paste the following into `Actions - On Init - Custom` and adjust the 4 values in
 WeakAuras.regions[aura_env.id].region.cooldown:SetSwipeTexture([[Interface\AddOns\WeakAuras\Media\Textures\Square_White]])
 WeakAuras.regions[aura_env.id].region.cooldown:SetSwipeColor(0.17,0,0,0.8)
 ```
+
+### Printing a countdown to chat
+This would be used to make a countdown chat bubble in raids. This snippet is used in a custom text function.
+```LUA
+function(exp)
+    if not WeakAuras.IsOptionsOpen() then 
+        local remaining = math.ceil(exp - GetTime())
+        if remaining < 6 and (not aura_env.previous or aura_env.previous ~= remaining)
+        then
+            local mark = GetRaidTargetIndex("player") 
+            mark = mark and string.format("{rt%s} ", mark)
+            aura_env.previous = remaining
+            SendChatMessage(mark..remaining)
+        end
+    end
+end
+```
