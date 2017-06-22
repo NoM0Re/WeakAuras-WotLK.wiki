@@ -217,3 +217,9 @@ function(exp)
     end
 end
 ```
+
+### Useful reference info on the Global table:
+Use `/dump VAR_NAME` in game to check their contents.
+`ICON_LIST`: Raid target marker texture paths
+`RAID_CLASS_COLORS`: Default colour info for classes
+`COMBATLOG_DEFAULT_COLORS.schoolColoring` : Default colour info for damage schools
