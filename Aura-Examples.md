@@ -1,4 +1,4 @@
-# Check out https://wago.io if you need up to date auras for your class or current raid content, this page only serves as a very basic example overview.
+## Check out https://wago.io if you need up to date auras for your class or current raid content, this page only serves as a very basic example overview.
 
 To import any of these examples:
 * Copy the text below the picture
