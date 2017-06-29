@@ -100,6 +100,10 @@ If you want to check if a talent is picked use:
 ```LUA
 if select(4,  GetTalentInfo(tier, column, 1)) then
 ```
+Even quicker:
+```LUA
+if IsPlayerSpell(spellId) then
+```
 
 ### Calculate the GCD when it's not currently up.  
 Works on all classes and specs.  
