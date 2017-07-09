@@ -224,7 +224,7 @@ If using a `status - health` or `status - power` trigger, a variable will be ava
 ```LUA
 function()
     if aura_env and aura_env.state and aura_env.state.percenthealth then
-        return Round(aura_env.state.percenthealth).."%%"
+        return Round(aura_env.state.percenthealth).."%"
     end
 end
 ```
