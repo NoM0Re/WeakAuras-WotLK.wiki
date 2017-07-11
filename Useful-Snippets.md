@@ -93,7 +93,10 @@ If you want to check if a talent is picked use:
 ```LUA
 if select(4,  GetTalentInfo(tier, column, 1)) then
 ```
-
+To get a talent that is granted by a Legendary ring:
+```LUA
+if select(11,  GetTalentInfo(tier, column, 1)) then
+```
 Alternative:
 ```LUA
 if IsPlayerSpell(spellId) then
