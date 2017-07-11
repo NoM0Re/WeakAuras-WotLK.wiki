@@ -73,19 +73,12 @@ and in the trigger paste the code:
 ```LUA
 function()
     local region = WeakAuras.regions[aura_env.id].region
-    local target = false
-    for i = 1, 40 do
-        unit = "nameplate"..i
-        if UnitIsUnit("target", unit) then
-            local plate = C_NamePlate.GetNamePlateForUnit(unit)
-            region:ClearAllPoints()
-            region:SetPoint("BOTTOM", plate, "TOP", 0, 0)
-            region:Show()
-            target = true
-            break
-        end
-    end
-    if not target then 
+    local plate = C_NamePlate.GetNamePlateForUnit("target")
+    if plate then
+        region:ClearAllPoints()
+        region:SetPoint("BOTTOM", plate, "TOP", 0, 0)
+        region:Show()
+    else
         region:Hide()
     end
 end
