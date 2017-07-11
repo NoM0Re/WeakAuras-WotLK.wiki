@@ -93,7 +93,8 @@ If you want to check if a talent is picked use:
 ```LUA
 if select(4,  GetTalentInfo(tier, column, 1)) then
 ```
-Even quicker:
+
+Alternative:
 ```LUA
 if IsPlayerSpell(spellId) then
 ```
@@ -135,6 +136,21 @@ IsItemInRange(itemID, unitID)
 [80] = 35278 -- Reinforced Net
 [100] = 33119 -- Malister's Frost Wand
 ```
+
+### Class-coloured player names
+This snippet is for use in a custom text function and will return a player name with class colouring.
+```LUA
+function()
+    if aura_env and aura_env.state and aura_env.state.sourceName then
+        if UnitExists(aura_env.state.sourceName) then
+            local _, class = UnitClass(aura_env.state.sourceName)
+            local colour = select(4, GetClassColor(class))
+            return WrapTextInColorCode(aura_env.state.sourceName, colour)
+        end
+    end
+end
+```    
+This example uses `aura_env.state.sourceName` which is something that `event - combat log - spell - cast success` triggers might produce, and would work when the source of the event was someone in your group. The 4th, 5th and 6th lines are the important ones and they just need a valid [https://wow.gamepedia.com/UnitId](unitID).
 
 ### Manually get tooltip info:  
 ```LUA
