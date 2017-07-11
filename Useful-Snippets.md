@@ -150,7 +150,7 @@ function()
     end
 end
 ```    
-This example uses `aura_env.state.sourceName` which is something that `event - combat log - spell - cast success` triggers might produce, and would work when the source of the event was someone in your group. The 4th, 5th and 6th lines are the important ones and they just need a valid [https://wow.gamepedia.com/UnitId](unitID).
+This example uses `aura_env.state.sourceName` which is something that `event - combat log - spell - cast success` triggers might produce, and would work when the source of the event was someone in your group. The 4th, 5th and 6th lines are the important ones and they just need a valid [UnitId](https://wow.gamepedia.com/UnitId).
 
 ### Manually get tooltip info:  
 ```LUA
