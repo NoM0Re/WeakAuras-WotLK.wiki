@@ -61,7 +61,7 @@ An example of this function's use in a Weak Aura: [Link](https://wago.io/EJlriNM
 ### Acquiring the correct nameplate frame for a unit   
 If you're looking to attach an aura to a specific unit's nameplate, then use the following to get the correct frame.  
 ```LUA
-C_NamePlate.GetNamePlateForUnit(nameplateid)
+C_NamePlate.GetNamePlateForUnit(unitID)
 ```
 
 ### Anchoring a WA to a nameplate
