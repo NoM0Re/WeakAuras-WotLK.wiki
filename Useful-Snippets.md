@@ -265,6 +265,21 @@ function(exp)
 end
 ```
 
+### Using a "model" as an animated progress bar
+Paste the following into the Actions - On Init - Custom of a progress bar aura.
+```LUA
+local bar = WeakAuras.regions[aura_env.id].region.bar
+if not bar.model then 
+    local model = CreateFrame("PlayerModel", nil, bar);
+    bar.model = model;
+    bar.model:SetKeepModelOnHide(true)
+end
+bar.model:SetModel([[environments/stars/nexusraid_runeeffects_nebula.m2]])
+bar.model:SetAllPoints(bar.fg)
+bar.model:Show()
+```
+Edit the path in SetModel() to the model you want to use.
+
 ### Useful reference info on the Global table:
 Use `/dump VAR_NAME` in game to check their contents.
 * `ICON_LIST`: Raid target marker texture paths
