@@ -64,8 +64,8 @@ The status and event custom triggers can return dynamic information by implement
 
 ----
 
-## Custom Trigger Updater
-For the trigger state updater functions, the first parameter is the states table, which the trigger function should update.
+## Trigger State Updater
+For the trigger state updater functions, the first argument sent is the states table, which the trigger function should update.
 
 Each entry in the states table will be shown as a separate display. For each individual state, the following properties can be set:
 - `changed`: Always set this to true for states that were changed, otherwise those changes won't become visible
@@ -84,6 +84,25 @@ Or by setting:
 - `expirationTime` *and* `duration`
 - Note, if you change `expirationTime`, you need to also set `resort` to true.
 - Also if `autoHide` is set to `true`, the display is automatically hidden after `expirationTime`.
+
+**A full list of state table values**
+```LUA
+state.show = boolean
+state.changed = boolean
+state.name = string
+state.stacks = number
+state.index = string or number -- but don't mix types!
+state.resort = boolean
+state.progressType = "static" or "timed" -- string
+state.value = number -- used if "static"
+state.total = number -- used if "static"
+state.duration = nunber -- used if "timed"
+state.expirationTime = number -- used if "timed", value of GetTime()
+state.autohide = boolean -- used if "timed", hides when expirationTime passed
+state.icon = number or string -- icon ID or path, used in icons and progress bars
+state.texture = number or string -- icon ID or path, used in textures
+state.customField = value -- custom fields can be added to state as required
+```
 
 An example:
 ```lua
