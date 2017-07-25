@@ -65,6 +65,7 @@ The status and event custom triggers can return dynamic information by implement
 ----
 
 ## Trigger State Updater
+**Note:** Trigger State Updater will not work until it is inside a dynamic group. 
 For the trigger state updater functions, the first argument sent is the states table, which the trigger function should update.
 
 Each entry in the states table will be shown as a separate display. For each individual state, the following properties can be set:
