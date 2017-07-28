@@ -58,7 +58,7 @@ Standard text regions are at `WeakAuras.regions[aura_env.id].region.text` this i
 
 The right side of progress bars (the timer) is at `WeakAuras.regions[aura_env.id].region.timer`.
 
-Icon text regions are at `WeakAuras.regions[aura_env.id].region.stacks`. This includes progress bar icons.
+Icon text regions are at `WeakAuras.regions[aura_env.id].region.stacks` and `WeakAuras.regions[aura_env.id].region.text2`. This includes progress bar icons.
 
 ```lua
 -- Set the font size
