@@ -280,6 +280,11 @@ bar.model:Show()
 ```
 Edit the path in SetModel() to the model you want to use.
 
+### Colouring text based on class
+```lua
+local col = RAID_CLASS_COLOR[select(2, UnitClass(unit))].colorStr
+return WrapTextInColorCode(text, col)
+```
 ### Useful reference info on the Global table:
 Use `/dump VAR_NAME` in game to check their contents.
 * `ICON_LIST`: Raid target marker texture paths
