@@ -7,6 +7,8 @@ To import any of these examples:
 * Paste the text in the box
 * Click "Import" on the resulting tooltip
 
+Feel free to tweak the settings of these auras to see how they change! 
+
 ## General Displays
 #### Group Consumables
 ![Image](https://i.imgur.com/zt5UDfG.png)
