@@ -61,7 +61,7 @@ These frames inherit all the expected methods of their types.
     * `bg` (Texture - background)
     * `spark` (Texture - spark)
 * `icon` (Texture)
-    * `stacks` (FontString - text on icon)
+* `stacks` (FontString - text _on icon_)
 * `text` (FontString - Left Text)
 * `timer` (FontString - Right Text)
 
