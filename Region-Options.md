@@ -151,3 +151,13 @@ WeakAuras.regions[aura_env.id].region.model:SetScript("OnUpdate", function(self,
         self:SetSequenceTime(0, elapsed);
 end);
 ```
+
+# CLones
+
+The above info applies to non-cloning auras. That is those that don't use `auto-clone` options in their triggers (aura-group/multitrigger, some event triggers etc.) nor custom triggers that use the Trigger State Updater to create clones. The regions belonging to those clones can be accessed however, and is most simply done by using:
+```LUA
+WeakAuras.GetRegion(aura_env.id, aura_env.cloneId)
+```
+This acquires the equivalent region to `WeakAuras.regions[aura_env.id].region` in a non-cloning aura. 
+
+`aura_env.id` and `aura_env.cloneId` are available in custom functions throughout an aura so they can be used to acquire the clone region in the majority of cases. If doing something a bit more left field then you may need to supply those IDs yourself.
