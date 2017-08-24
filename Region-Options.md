@@ -18,7 +18,7 @@ WeakAuras.regions[aura_env.id].region:SetHeight(150)
 WeakAuras.regions[aura_env.id].region:SetSize(100, 150)
 ```
 
-## Common Region functions
+## Common/important Region functions
 
 All used with `WeakAuras.regions[aura_env.id].region:FunctionName()`
 
@@ -40,9 +40,11 @@ All used with `WeakAuras.regions[aura_env.id].region:FunctionName()`
 * `SetOrientation("HORIZONTAL"|"HORIZONTAL_INVERSE"|"VERTICAL"|"VERTICAL_INVERSE")`
     * Progress Bar orientation.
 
+The functions listed above are all specific to WeakAuras and it's outputs. A full list of the methods inherited by a basic frame can be found [here](http://wowprogramming.com/docs/widgets/Frame).
+
 ## Specific frames within the aura regions
 
-These frames inherit all the expected methods of their types. 
+These frames inherit all the expected methods of their types. For example, a FontString frame will have the methods listed [here](http://wowprogramming.com/docs/widgets/FontString).
 
 ### ICONS
 
