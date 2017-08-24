@@ -152,7 +152,7 @@ WeakAuras.regions[aura_env.id].region.model:SetScript("OnUpdate", function(self,
 end);
 ```
 
-# CLones
+# Clones
 
 The above info applies to non-cloning auras. That is those that don't use `auto-clone` options in their triggers (aura-group/multitrigger, some event triggers etc.) nor custom triggers that use the Trigger State Updater to create clones. The regions belonging to those clones can be accessed however, and is most simply done by using:
 ```LUA
