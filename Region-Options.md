@@ -18,57 +18,70 @@ WeakAuras.regions[aura_env.id].region:SetHeight(150)
 WeakAuras.regions[aura_env.id].region:SetSize(100, 150)
 ```
 
-# Region Types
-All of the more interesting options are specific to each region type, or the type of WeakAura you have created. The following examples are broken into sections by type or subtype.
+# Common Region functions
 
-### Images/Texture functions
-All image type regions share the same functions, it's just slightly different in how each is referenced.
+All used with `WeakAuras.regions[aura_env.id].region:FunctionName()`
 
-Icon regions are at `WeakAuras.regions[aura_env.id].region.icon` this includes both Icon and Progress Bar types.
+* `Color(r,g,b,a)`
+  * Main colour output of the aura. Icon colour for Icons, bar colour for Progress Bars, etc.
+* `SetAnchor(anchorPoint, relativeTo, relativePoint)`
+* `SetOffset(x,y)`
+* `SetDesaturated(bool)`
+* `SetDurationInfo(duration, expirationTime, static, inverse)`
+    * Overrides the current cooldown/progress information of the aura. See [here](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#duration-info) for more.
+* `SetGlow(bool)`
+* `SetIcon(iconIC|iconPath)`
+    * Used with Icons and the small Icon in Progress Bars. Overrides the `icon` Dynamic Info. `SetTexture()` for Texture auras.
+* `SetInverse(bool)`
+    * Reverses the cooldown/progress direction.
+* `SetName(string)`
+    * Overrides the `name` dynamic info
+* `SetStacks(number)`
+* `SetOrientation("HORIZONTAL"|"HORIZONTAL_INVERSE"|"VERTICAL"|"VERTICAL_INVERSE")`
+    * Progress Bar orientation.
 
-Texture regions are at `WeakAuras.regions[aura_env.id].region.texture` this includes both Texture and Progress Texture types.
+# Specific frames within the aura regions
 
-```lua
--- Set the image
-WeakAuras.regions[aura_env.id].region.icon:SetTexture("Interface\\Icons\\INV_Misc_QuestionMark")
-WeakAuras.regions[aura_env.id].region.texture:SetTexture("Textures\\SpellActivationOverlays\\Eclipse_Sun")
+These frames inherit all the expected methods of their types. 
 
--- Set the color (red, green, blue, alpha with values between 0 and 1)
-WeakAuras.regions[aura_env.id].region.icon:SetVertexColor(0.6, 0.3, 0.3, 1);
-WeakAuras.regions[aura_env.id].region.texture:SetVertexColor(0.6, 0.3, 0.3, 1);
+## ICONS
 
--- Set desaturated/greyscale (use true or false)
-WeakAuras.regions[aura_env.id].region.icon:SetDesaturated(true)
-WeakAuras.regions[aura_env.id].region.texture:SetDesaturated(true)
+* `cooldown` (Cooldown frame)
+* `icon` (Texture)
+* `stacks` (FontString)
+    * This is the primary text.
+* `text2` (FontString)
+    * Secondary text frame.
 
--- Set alpha/transparency (value between 0 and 1)
-WeakAuras.regions[aura_env.id].region.icon:SetAlpha(.5)
-WeakAuras.regions[aura_env.id].region.texture:SetAlpha(.5)
+## Progress Bars
 
--- Activate the "Button Glow" effect, usually accessed in the WeakAuras options through the Actions tab
--- Works with all region types but generally works most successfully with icons. Your mileage may vary.
-ActionButton_ShowOverlayGlow(WeakAuras.regions[aura_env.id].region) -- on
-ActionButton_HideOverlayGlow(WeakAuras.regions[aura_env.id].region) -- off
-```
+* `border` (Frame)
+* `bar` (sub-region)
+    * `fg` (Texture - foreground)
+    * `bg` (Texture - background)
+    * `spark` (Texture - spark)
+* `icon` (Texture)
+    * `stacks` (FontString - text on icon)
+* `text` (FontString - Left Text)
+* `timer` (FontString - Right Text)
 
-### Text functions
-All text type regions share the same functions, it's just slightly different in how each is referenced.
+## Texture
 
-Standard text regions are at `WeakAuras.regions[aura_env.id].region.text` this includes both text and Progress Bar (name/left side) types.
+* `texture` (Texture)
 
-The right side of progress bars (the timer) is at `WeakAuras.regions[aura_env.id].region.timer`.
+## Text
 
-Icon text regions are at `WeakAuras.regions[aura_env.id].region.stacks` and `WeakAuras.regions[aura_env.id].region.text2`. Progress bar icons only have the stacks region.
+* `text` (FontString)
 
-```lua
--- Set the font size
-WeakAuras.regions[aura_env.id].region.text:SetTextHeight(16)
-WeakAuras.regions[aura_env.id].region.stacks:SetTextHeight(16)
+## Progress Texture
 
--- Set the text color (red, green, blue, alpha with values between 0 and 1)
-WeakAuras.regions[aura_env.id].region.text:SetTextColor(0, 1, 1, 1)
-WeakAuras.regions[aura_env.id].region.stacks:SetTextColor(0, 1, 1, 1)
-```
+* `Background` (Texture)
+* `Foreground` (Texture)
+
+## Model
+
+* `Border` (Frame)
+* `model` (PlayerModel)
 
 ### 3D Model function
 3D model type regions have a few unique functions and the region can be modified at `WeakAuras.regions[aura_env.id].region.model`.
@@ -94,25 +107,3 @@ WeakAuras.regions[aura_env.id].region.model:SetScript("OnUpdate", function(self,
         self:SetSequenceTime(0, elapsed);
 end);
 ```
-
-## Common Region functions
-
-All used with `WeakAuras.regions[aura_env.id].region:FunctionName()`
-
-* Color(r,g,b,a)
-  * Main colour output of the aura. Icon colour for Icons, bar colour for Progress Bars, etc.
-* SetAnchor(anchorPoint, relativeTo, relativePoint)
-* SetOffset(x,y)
-* SetDesaturated(bool)
-* SetDurationInfo(duration, expirationTime, static, inverse)
-    * Overrides the current cooldown/progress information of the aura. See [here](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#duration-info) for more.
-* SetGlow(bool)
-* SetIcon(iconIC|iconPath)
-    * Used with Icons and the small Icon in Progress Bars. Overrides the `icon` Dynamic Info.
-* SetInverse(bool)
-    * Reverses the cooldown/progress direction.
-* SetName(string)
-    * Overrides the `name` dynamic info
-* SetStacks(number)
-* SetOrientation("HORIZONTAL"|"HORIZONTAL_INVERSE"|"VERTICAL"|"VERTICAL_INVERSE")
-    * Progress Bar orientation.
