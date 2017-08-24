@@ -18,7 +18,7 @@ WeakAuras.regions[aura_env.id].region:SetHeight(150)
 WeakAuras.regions[aura_env.id].region:SetSize(100, 150)
 ```
 
-# Common Region functions
+## Common Region functions
 
 All used with `WeakAuras.regions[aura_env.id].region:FunctionName()`
 
@@ -40,11 +40,11 @@ All used with `WeakAuras.regions[aura_env.id].region:FunctionName()`
 * `SetOrientation("HORIZONTAL"|"HORIZONTAL_INVERSE"|"VERTICAL"|"VERTICAL_INVERSE")`
     * Progress Bar orientation.
 
-# Specific frames within the aura regions
+## Specific frames within the aura regions
 
 These frames inherit all the expected methods of their types. 
 
-## ICONS
+### ICONS
 
 * `cooldown` (Cooldown frame)
 * `icon` (Texture)
@@ -53,7 +53,7 @@ These frames inherit all the expected methods of their types.
 * `text2` (FontString)
     * Secondary text frame.
 
-## Progress Bars
+### Progress Bars
 
 * `border` (Frame)
 * `bar` (sub-region)
@@ -65,23 +65,25 @@ These frames inherit all the expected methods of their types.
 * `text` (FontString - Left Text)
 * `timer` (FontString - Right Text)
 
-## Texture
+### Texture
 
 * `texture` (Texture)
 
-## Text
+### Text
 
 * `text` (FontString)
 
-## Progress Texture
+### Progress Texture
 
 * `Background` (Texture)
 * `Foreground` (Texture)
 
-## Model
+### Model
 
 * `Border` (Frame)
 * `model` (PlayerModel)
+
+## Examples of use:
 
 ### 3D Model function
 3D model type regions have a few unique functions and the region can be modified at `WeakAuras.regions[aura_env.id].region.model`.
