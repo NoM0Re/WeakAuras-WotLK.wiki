@@ -94,3 +94,25 @@ WeakAuras.regions[aura_env.id].region.model:SetScript("OnUpdate", function(self,
         self:SetSequenceTime(0, elapsed);
 end);
 ```
+
+## Common Region functions
+
+All used with `WeakAuras.regions[aura_env.id].region:FunctionName()`
+
+* Color(r,g,b,a)
+  * Main colour output of the aura. Icon colour for Icons, bar colour for Progress Bars, etc.
+* SetAnchor(anchorPoint, relativeTo, relativePoint)
+* SetOffset(x,y)
+* SetDesaturated(bool)
+* SetDurationInfo(duration, expirationTime, static, inverse)
+    * Overrides the current cooldown/progress information of the aura. See [here](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#duration-info) for more.
+* SetGlow(bool)
+* SetIcon(iconIC|iconPath)
+    * Used with Icons and the small Icon in Progress Bars. Overrides the `icon` Dynamic Info.
+* SetInverse(bool)
+    * Reverses the cooldown/progress direction.
+* SetName(string)
+    * Overrides the `name` dynamic info
+* SetStacks(number)
+* SetOrientation("HORIZONTAL"|"HORIZONTAL_INVERSE"|"VERTICAL"|"VERTICAL_INVERSE")
+    * Progress Bar orientation.
