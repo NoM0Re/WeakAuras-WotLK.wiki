@@ -45,8 +45,8 @@ Occasionally, the icon provided by a trigger will change while it is in use. For
 It should be noted that WeakAuras searches for auras *by name only*, WoW often defines more than one spell for any given name, and each spell can have a different icon. Although an aura will provide an icon *when it is actually detected*, WeakAuras will not *always* pick the correct icon for the specific aura you want to detect during configuration.
 
 When using Custom Icon Info either the icon's iconID or its file-path can be given. 
-A good source for this information is https://www.wowhead.com/icons. Going to an icon's page you can see the iconID and important part of the path in the URL itself.
-If we take https://www.wowhead.com/icon=132089/ability-ambush as an example, the iconID is `132089` and the path text is `ability_ambush`, meaning that `Interface/Icons/ability-ambush` is the file path for the icon. 
+A good source for this information is https://www.wowhead.com/icons. Going to an icon's page you can see the iconID in the URL itself. The important part of the path can be gained by clicking the icon on the page and copying the contents of the text box.
+If we take https://www.wowhead.com/icon=132089/ability-ambush as an example, the iconID is `132089` and the path text is `ability_ambush`, meaning that `interface/icons/ability_ambush` is the file path for the icon. 
 
 ----
 
