@@ -8,18 +8,18 @@ If a display uses multiple triggers, it always gets its Dynamic Information from
 ----
 
 ### Duration Info
-Duration Info *usually* refers to two numbers: the Remaining Time and Maximum Duration of a trigger. Some display types, like Timers, only use the Remaining Time number. Others, like Progress Textures, use Remaining Time divided by Maximum Duration to determine a percentage of fullness. Progress Bars do both; they display the Remaining Time as a number, but the percentage of fullness also determines the fullness of the bar.
+Duration Info provides aura types than can display "progress" (Icons, Progress Bars, Progress Textures) with the info needed to do that. 
 
-Some triggers provide Duration Info even though they do not actually have durations. For example, Health triggers will provide a unit's current health as the "Remaining Time" and that unit's maximum health as the "Maximum Duration". Power, Holy Power, Soul Shard, and Combo Point triggers behave similarly. Some triggers, like Item Count, only provide a number for "Remaining Time"; in such cases, the trigger's display will interpret the Duration Info as being always full, as if the maximum duration was infinite. This also occurs for Aura triggers based on auras that do not have a defined duration.
+When using Custom Duration Info there are two 'modes' for custom duration in WeakAuras. `Time Mode` and `Value Based`
 
-There are two 'modes' for custom duration in WeakAuras. `Time Mode` and `Value Based`
+For Timed progress you need to provide a duration (in seconds) and an expiration time (relative to the value of `GetTime()`)
+For Value progress you need to give the current value and the total or max value. You also need to return a third arg for Value-based progress, just a `true` to tell the aura that it is to work as Value-based. 
 
 ```lua
 function()
     --Time Mode
     --Documentaion for UnitBuff: http://wowprogramming.com/docs/api/UnitBuff
-    local duration = select(6, UnitBuff("player", "Rejuvenation"))
-    local expirationTime = select(7, UnitBuff("player", "Rejuvenation"))
+    local duration, expirationTime = select(6, UnitBuff("player", "Rejuvenation"))
     return duration, expirationTime
 end
 ```
@@ -44,15 +44,24 @@ Occasionally, the icon provided by a trigger will change while it is in use. For
 
 It should be noted that WeakAuras searches for auras *by name only*, WoW often defines more than one spell for any given name, and each spell can have a different icon. Although an aura will provide an icon *when it is actually detected*, WeakAuras will not *always* pick the correct icon for the specific aura you want to detect during configuration.
 
+When using Custom Icon Info either the icon's iconID or its file-path can be given. 
+A good source for this information is https://www.wowhead.com/icons. Going to an icon's page you can see the iconID and important part of the path in the URL itself.
+If we take https://www.wowhead.com/icon=132089/ability-ambush as an example, the iconID is `132089` and the path text is `ability_ambush`, meaning that `Interface/Icons/ability-ambush` is the file path for the icon. 
+
 ----
 
 ### Name Info
-Name Info provides a name that should be associated with the trigger. Progress Bar is the only display type which uses Name Info - it displays it on the left side of the bar. Like Icon Info, you can choose whether you want you use the automatically provided Name Info, or provide your own value. Name Info is almost always provided in the same cases as Icon Info. If a Progress Bar cannot get Name Info from its trigger, it will use its configuration id (the name in the display sidebar).
+Name Info provides a name that should be associated with the trigger. Progress Bar is the only display type which uses Name Info by default - it displays it on the left side of the bar. Like Icon Info, you can choose whether you want you use the automatically provided Name Info, or provide your own value. Name Info is almost always provided in the same cases as Icon Info. If a Progress Bar cannot get Name Info from its trigger, it will use its configuration id (the name in the display sidebar).
+
+For Custom Name Info simply return a string. 
 
 ----
 
 ### Stack Info
-Stack Info is only provided by Aura triggers, and only used by Progress Bar and Icon display types. It represents the number of stacks an aura has. Auras that do not stack are considered to have 0 stacks. Both Progress Bar and Icon displays will not display anything if they receive 0 for Stack Info.
+Stack Info gives count into depending on the trigger used. Most commonly it is the number of stacks an aura has. 
+Using `%s` will not display anything if it receives 0 for Stack Info. In cases where you want it to display 0 you can use `%stacks` instead.
+
+For Custom Stack Info a number must be returned. 
 
 ----
 
