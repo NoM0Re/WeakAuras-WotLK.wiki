@@ -42,6 +42,48 @@ All used with `WeakAuras.regions[aura_env.id].region:FunctionName()`
 
 The functions listed above are all specific to WeakAuras and it's outputs. A full list of the methods inherited by a basic frame can be found [here](http://wowprogramming.com/docs/widgets/Frame).
 
+## Examples of use:
+
+```LUA
+local region = WeakAuras.region[aura_env.id].region
+
+region:Color(1,0,0,0.5) 
+    -- Sets the aura to red and half opacity
+
+region:SetAnchor("BOTTOMLEFT", WeakAuras.regions["Other Aura"].region, "TOPRIGHT")`
+    -- Anchors the aura to another aura.
+
+region:SetOffset(0, 10)
+    -- Changes the aura's anchored offset. Up by 10 pixels
+
+region:SetDesaturated(true)
+    -- Makes the icon/texture greyscale
+
+region:SetDurationInfo(5, GetTime()+5)
+    -- Gives the aura new duration info to last 5 seconds from when this code is run
+region:SetDurationInfo(UnitHealth("player"), UnitHealthMax("player"), true, true)
+    -- Sets the aura's progress to be static, not timed, using the players health as the current value and their max health as the max value. This example is also inverts the progress bar so it grows the opposite way.
+
+regions:SetGlow(true)
+    -- Makes the aura glow
+
+region:SetIcon(132089)
+region:SetIcon([[interface/icons/ability_ambush.blp]])
+    -- Sets the aura's icon to the Rogue's Stealth icon. https://www.wowhead.com/icons can help find icon IDs or icon Paths.
+ 
+region:SetInverse(true)
+   -- Inverts the progress direction
+
+region:SetName(UnitName("player"))
+   -- Sets the aura's `name` dynamic info to be the player's character name
+
+region:SetStacks(UnitPower("player", 4))
+    -- Sets the aura's `stacks` dynamic info to be the player's current Combo Points
+
+region:SetOrientation("VERTICAL")
+    -- Changes the progress bar's orientation to be vertical.
+```
+
 ## Specific frames within the aura regions
 
 These frames inherit all the expected methods of their types. For example, a FontString frame will have the methods listed [here](http://wowprogramming.com/docs/widgets/FontString).
@@ -84,48 +126,6 @@ These frames inherit all the expected methods of their types. For example, a Fon
 
 * `Border` (Frame)
 * `model` (PlayerModel)
-
-## Examples of use:
-
-```LUA
-local region = WeakAuras.region[aura_env.id].region
-
-region:Color(1,0,0,0.5) 
-    -- Sets the aura to red and half opacity
-
-region:SetAnchor("BOTTOMLEFT", WeakAuras.regions["Other Aura"].region, "TOPRIGHT")`
-    -- Anchors the aura to another aura.
-
-region:SetOffset(0, 10)
-    -- Changes the aura's anchored offset. Up by 10 pixels
-
-region:SetDesaturated(true)
-    -- Makes the icon/texture greyscale
-
-region:SetDurationInfo(5, GetTime()+5)
-    -- Gives the aura new duration info to last 5 seconds from when this code is run
-region:SetDurationInfo(UnitHealth("player"), UnitHealthMax("player"), true, true)
-    -- Sets the aura's progress to be static, not timed, using the players health as the current value and their max health as the max value. This example is also inverts the progress bar so it grows the opposite way.
-
-regions:SetGlow(true)
-    -- Makes the aura glow
-
-region:SetIcon(132089)
-region:SetIcon([[interface/icons/ability_ambush.blp]])
-    -- Sets the aura's icon to the Rogue's Stealth icon. https://www.wowhead.com/icons can help find icon IDs or icon Paths.
- 
-region:SetInverse(true)
-   -- Inverts the progress direction
-
-region:SetName(UnitName("player"))
-   -- Sets the aura's `name` dynamic info to be the player's character name
-
-region:SetStacks(UnitPower("player", 4))
-    -- Sets the aura's `stacks` dynamic info to be the player's current Combo Points
-
-region:SetOrientation("VERTICAL")
-    -- Changes the progress bar's orientation to be vertical.
-```
 
 ### 3D Model function
 3D model type regions have a few unique functions and the region can be modified at `WeakAuras.regions[aura_env.id].region.model`.
