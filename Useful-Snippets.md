@@ -283,7 +283,7 @@ Edit the path in SetModel() to the model you want to use.
 ### Colouring text based on class
 This will edit the text to be class coloured. Replace unit with a valid UnitID and text with whatever you wish to be coloured
 ```lua
-local col = RAID_CLASS_COLOR[select(2, UnitClass(unit))].colorStr
+local col = RAID_CLASS_COLORS[select(2, UnitClass(unit))].colorStr
 return WrapTextInColorCode(text, col)
 ```
 ### Useful reference info on the Global table:
