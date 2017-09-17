@@ -50,7 +50,7 @@ local region = WeakAuras.region[aura_env.id].region
 region:Color(1,0,0,0.5) 
     -- Sets the aura to red and half opacity
 
-region:SetAnchor("BOTTOMLEFT", WeakAuras.regions["Other Aura"].region, "TOPRIGHT")`
+region:SetAnchor("BOTTOMLEFT", WeakAuras.regions["Other Aura"].region, "TOPRIGHT")
     -- Anchors the aura to another aura.
 
 region:SetOffset(0, 10)
