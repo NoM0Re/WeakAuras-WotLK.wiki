@@ -63,23 +63,3 @@ Using `%s` will not display anything if it receives 0 for Stack Info. In cases w
 
 For Custom Stack Info a number must be returned. 
 
-----
-
-### Spell Charges
-All of the new Legion-introduced pseudo-charged-based spells like "Gift of the Ox", "Sheilun's Gift", "Atonement" and others can be queried for their current counter with GetSpellCount().
-
-```lua
-function()  
-    local charges = GetSpellCount("Expel Harm")
-    return charges
-end
-```
-
-Actual charge-based spells can be gotten via GetSpellCharges();
-
-```lua
-function()
-    local charges, ... = GetSpellCharges("Roll")
-    return charges
-end
-```
