@@ -11,6 +11,7 @@ function(allstates, ...)
     index = 0, --this bit is important
   }
   tinsert(allstates, newState) 
+  --this functions as a queue; the oldest clones will be deleted first
   for _,v in ipairs(allstates) do 
     v.index = v.index + 1
     v.changed = true
