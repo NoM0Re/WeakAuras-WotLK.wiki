@@ -1,5 +1,27 @@
 ## This page will be a repository of potentially useful snippets of code that don't find a clear home elsewhere.
 
+### Limit the # of clones in a TSU by structuring your TSU like so:
+```lua
+function(allstates, ...)
+  --do some stuff
+  --maybe decision trees or whatever
+  local newState = {
+    --state info goes here
+    show = true,
+    index = 0, --this bit is important
+  }
+  tinsert(allstates, newState) 
+  for _,v in ipairs(allstates) do 
+    v.index = v.index + 1
+    v.changed = true
+    if v.index > cloneLimit then --where cloneLimit is some number > 0
+      v.show = false
+    end 
+  end
+  return true
+end```
+
+
 ### Easy iteration through group members:
 ```LUA
 function GroupMembers(reversed, forceParty)
