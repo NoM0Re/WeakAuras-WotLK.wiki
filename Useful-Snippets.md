@@ -1,6 +1,7 @@
 ## This page will be a repository of potentially useful snippets of code that don't find a clear home elsewhere.
 
 ### Limit the # of clones in a TSU by structuring your TSU trigger like so:
+This will also allow a parent dynamic group to sort them by order of creation.
 ```lua
 function(allstates, ...)
   --do some stuff
