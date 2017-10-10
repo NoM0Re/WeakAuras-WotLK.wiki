@@ -45,7 +45,7 @@ The functions listed above are all specific to WeakAuras and it's outputs. A ful
 ## Examples of use:
 
 ```LUA
-local region = WeakAuras.region[aura_env.id].region
+local region = WeakAuras.regions[aura_env.id].region
 
 region:Color(1,0,0,0.5) 
     -- Sets the aura to red and half opacity
