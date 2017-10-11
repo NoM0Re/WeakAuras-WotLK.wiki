@@ -164,6 +164,21 @@ IsItemInRange(itemID, unitID)
 [80] = 35278 -- Reinforced Net
 [100] = 33119 -- Malister's Frost Wand
 ```
+**Example of Use:**
+```LUA
+function()
+    local count = 0
+    for i = 1, 40 do
+        local unit = "nameplate"..i
+        if UnitCanAttack("player", unit) 
+        and IsItemInRange(33278, unit) -- Change the item ID 
+        then
+            count = count + 1
+        end
+    end 
+    return count >= 3 -- change as needed
+end
+```
 
 ### Class-coloured player names
 This snippet is for use in a custom text function and will return a player name with class colouring.
