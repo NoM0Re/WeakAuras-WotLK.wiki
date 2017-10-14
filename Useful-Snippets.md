@@ -243,7 +243,7 @@ To set a progress bar to start full, even with a trigger that uses a "remaining"
 ```LUA
 WeakAuras.regions[aura_env.id].region:SetDurationInfo(aura_env.state.expirationTime - GetTime(), aura_env.state.expirationTime)
 ```  
-To invert a progress bar programmatically you can use:  
+To invert a progress bar programmatically (can now be done in Conditions if you don't need it to be in code) you can use:  
 ```LUA
 WeakAuras.regions[aura_env.id].region:SetDurationInfo(aura_env.state.duration, aura_env.state.expirationTime, nil, true)
 ```
