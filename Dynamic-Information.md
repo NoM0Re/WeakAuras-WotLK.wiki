@@ -10,7 +10,7 @@ If a display uses multiple triggers, it always gets its Dynamic Information from
 ### Duration Info
 Duration Info provides aura types than can display "progress" (Icons, Progress Bars, Progress Textures) with the info needed to do that. 
 
-When using Custom Duration Info there are two 'modes' for custom duration in WeakAuras. `Time Mode` and `Value Based`
+When using **Custom Duration Info** there are two 'modes' for custom duration in WeakAuras. `Time Mode` and `Value Based`
 
 For Timed progress you need to provide a duration (in seconds) and an expiration time (relative to the value of `GetTime()`)
 For Value progress you need to give the current value and the total or max value. You also need to return a third arg for Value-based progress, just a `true` to tell the aura that it is to work as Value-based. 
@@ -44,7 +44,7 @@ Occasionally, the icon provided by a trigger will change while it is in use. For
 
 It should be noted that WeakAuras searches for auras *by name only*, WoW often defines more than one spell for any given name, and each spell can have a different icon. Although an aura will provide an icon *when it is actually detected*, WeakAuras will not *always* pick the correct icon for the specific aura you want to detect during configuration.
 
-When using Custom Icon Info either the icon's iconID or its file-path can be given. 
+When using **Custom Icon Info** either the icon's iconID or its file-path can be given. 
 A good source for this information is https://www.wowhead.com/icons. Going to an icon's page you can see the iconID in the URL itself. The important part of the path can be gained by clicking the icon on the page and copying the contents of the text box.
 If we take https://www.wowhead.com/icon=132089/ability-ambush as an example, the iconID is `132089` and the path text is `ability_ambush`, meaning that `interface/icons/ability_ambush` is the file path for the icon. 
 
@@ -53,7 +53,7 @@ If we take https://www.wowhead.com/icon=132089/ability-ambush as an example, the
 ### Name Info
 Name Info provides a name that should be associated with the trigger. Progress Bar is the only display type which uses Name Info by default - it displays it on the left side of the bar. Like Icon Info, you can choose whether you want you use the automatically provided Name Info, or provide your own value. Name Info is almost always provided in the same cases as Icon Info. If a Progress Bar cannot get Name Info from its trigger, it will use its configuration id (the name in the display sidebar).
 
-For Custom Name Info simply return a string. 
+For **Custom Name Info** simply return a string. 
 
 ----
 
@@ -61,5 +61,5 @@ For Custom Name Info simply return a string.
 Stack Info gives count into depending on the trigger used. Most commonly it is the number of stacks an aura has. 
 Using `%s` will not display anything if it receives 0 for Stack Info. In cases where you want it to display 0 you can use `%stacks` instead.
 
-For Custom Stack Info a number must be returned. 
+For **Custom Stack Info** a number must be returned. 
 
