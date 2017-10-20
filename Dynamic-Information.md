@@ -56,7 +56,7 @@ A quick note on custom textures (that is image files that you import into WoW an
 * Textures must have a height and width that are, in pixels, a power of 2 (2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048)
 * Textures must be a .tga or.blp file
 * Custom files need to be saved within WoW's folder structure. 
-* * if saved to `C:\Program Files\World of Warcraft\Interface\customImages\myImage.tga` then the path you use in WA would be `Interface\customImages\myImage.tga`
+  * if saved to `C:\Program Files\World of Warcraft\Interface\customImages\myImage.tga` then the path you use in WA would be `Interface\customImages\myImage.tga`
 * If in game then a full game restart (back to the launcher) must be done before the file can be accessed.
 (It's also good practice, though not strictly required, to leave at least a single pixel zero-alpha border around the custom textures.)
 
