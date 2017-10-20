@@ -58,7 +58,8 @@ A quick note on custom textures (that is image files that you import into WoW an
 * Custom files need to be saved within WoW's folder structure. 
   * if saved to `C:\Program Files\World of Warcraft\Interface\customImages\myImage.tga` then the path you use in WA would be `Interface\customImages\myImage.tga`
 * If in game then a full game restart (back to the launcher) must be done before the file can be accessed.
-(It's also good practice, though not strictly required, to leave at least a single pixel zero-alpha border around the custom textures.)
+
+_(It's also good practice, though not strictly required, to leave at least a single pixel zero-alpha border around the custom textures.)_
 
 ----
 
