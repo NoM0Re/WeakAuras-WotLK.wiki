@@ -48,6 +48,18 @@ When using **Custom Icon Info** either the icon's iconID or its file-path can be
 A good source for this information is https://www.wowhead.com/icons. Going to an icon's page you can see the iconID in the URL itself. The important part of the path can be gained by clicking the icon on the page and copying the contents of the text box.
 If we take https://www.wowhead.com/icon=132089/ability-ambush as an example, the iconID is `132089` and the path text is `ability_ambush`, meaning that `interface/icons/ability_ambush` is the file path for the icon. 
 
+### Texture Info
+
+There is no dynamic info for Textures in a default aura. However, when making a custom aura the return on the Custom Texture Info is the same as in an icon. A texture file path or icon ID can be used. 
+
+A quick note on custom textures (that is image files that you import into WoW and display through WeakAuras):
+* Textures must have a height and width that are, in pixels, a power of 2 (2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048)
+* Textures must be a .tga or.blp file
+* Custom files need to be saved within WoW's folder structure. 
+* * if saved to `C:\Program Files\World of Warcraft\Interface\customImages\myImage.tga` then the path you use in WA would be `Interface\customImages\myImage.tga`
+* If in game then a full game restart (back to the launcher) must be done before the file can be accessed.
+(It's also good practice, though not strictly required, to leave at least a single pixel zero-alpha border around the custom textures.)
+
 ----
 
 ### Name Info
