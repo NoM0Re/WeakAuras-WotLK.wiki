@@ -13,7 +13,7 @@ function(allstates, ...)
   }
   tinsert(allstates, newState) 
   --this functions as a queue; the oldest clones will be deleted first
-  for _,v in ipairs(allstates) do 
+  for _,v in pairs(allstates) do 
     v.index = v.index + 1
     v.changed = true
     if v.index > cloneLimit then --where cloneLimit is some number > 0
