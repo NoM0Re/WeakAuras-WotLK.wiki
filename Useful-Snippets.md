@@ -326,6 +326,29 @@ This will edit the text to be class coloured. Replace unit with a valid UnitID a
 local col = RAID_CLASS_COLORS[select(2, UnitClass(unit))].colorStr
 return WrapTextInColorCode(text, col)
 ```
+
+### Getting Boss Units on council fights
+Put this into Actions - On Init - custom
+```LUA
+local aura_env = aura_env
+local GetBossInfo = function()
+    aura_env.bossUnit = {}
+    for i = 1,5 do
+        local unit = "boss"..i
+        if UnitExists(unit) then
+            local GUID = UnitGUID(unit)
+            local NPCID = select(6, strsplit("-", GUID))
+            aura_env.bossUnit[tonumber(NPCID)] = unit
+        end
+    end
+end
+local spawnChecker = CreateFrame("Frame")
+spawnChecker:RegisterEvent("INSTANCE_ENCOUNTER_ENGAGE_UNIT")
+spawnChecker:SetScript("OnEvent", GetBossInfo)
+```
+This will give you a table of Boss unit IDs accessible via their NPC ID throughout your Aura. 
+e.g. `UnitIsUnit("player", aura_env.bossUnit[123456])`
+
 ### Useful reference info on the Global table:
 Use `/dump VAR_NAME` in game to check their contents.
 * `ICON_LIST`: Raid target marker texture paths
