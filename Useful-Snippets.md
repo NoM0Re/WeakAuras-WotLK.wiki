@@ -327,7 +327,7 @@ local col = RAID_CLASS_COLORS[select(2, UnitClass(unit))].colorStr
 return WrapTextInColorCode(text, col)
 ```
 
-### Getting Boss Units on council fights
+### Getting Boss Units (e.g on council fights)
 Put this into Actions - On Init - custom
 ```LUA
 local aura_env = aura_env
