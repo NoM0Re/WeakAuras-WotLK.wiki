@@ -347,7 +347,7 @@ spawnChecker:RegisterEvent("INSTANCE_ENCOUNTER_ENGAGE_UNIT")
 spawnChecker:SetScript("OnEvent", GetBossInfo)
 ```
 This will give you a table of Boss unit IDs accessible via their NPC ID throughout your Aura. 
-e.g. `UnitIsUnit("player", aura_env.bossUnit[123456])`
+e.g. `UnitIsUnit("player", aura_env.bossUnit[123456].."target")`
 
 ### Useful reference info on the Global table:
 Use `/dump VAR_NAME` in game to check their contents.
