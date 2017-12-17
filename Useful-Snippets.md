@@ -184,7 +184,7 @@ end
 This snippet is for use in a custom text function and will return a player name with class colouring.
 ```LUA
 function()
-    if aura_env and aura_env.state and aura_env.state.sourceName then
+    if aura_env.state and aura_env.state.sourceName then
         if UnitExists(aura_env.state.sourceName) then
             local _, class = UnitClass(aura_env.state.sourceName)
             local colour = select(4, GetClassColor(class))
