@@ -138,7 +138,8 @@ local gcd = UnitPowerType'player' == 3 and (UnitBuff("player",GetSpellInfo(13750
 IsItemInRange(itemID, unitID)
 ```
 ...With the following item code for the range you want below:
-...These are for enemy units only
+
+These are for enemy units only
 ```
 {5, 37727}, -- Ruby Acorn 
 {6, 63427}, -- Worgsaw 
@@ -157,7 +158,7 @@ IsItemInRange(itemID, unitID)
 {80, 35278}, -- Reinforced Net 
 {100, 33119}, -- Malister's Frost Wand
 ```
-...These are for friendly units only
+These are for friendly units only
 ```
 {5, 37727}, -- Ruby Acorn
 {6, 63427}, -- Worgsaw
