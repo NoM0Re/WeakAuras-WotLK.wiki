@@ -138,31 +138,42 @@ local gcd = UnitPowerType'player' == 3 and (UnitBuff("player",GetSpellInfo(13750
 IsItemInRange(itemID, unitID)
 ```
 ...With the following item code for the range you want below:
+...These are for enemy units only
 ```
-[5] = 37727 -- Ruby Acorn
-[6] = 63427 -- Worgsaw
-[8] = 34368 -- Attuned Crystal Cores
-      33278 -- Burning Torch
-[10] = 32321 -- Sparrowhawk Net
-[15] = 33069 -- Sturdy Rope
-[20] = 10645 -- Gnomish Death Ray
-[25] = 24268 -- Netherweave Net
-       41509 -- Frostweave Net
-       31463 -- Zezzak's Shard
-[30] = 835 -- Large Rope Net
-       7734 -- Six Demon Bag
-       34191 -- Handful of Snowflakes
-[35] = 24269 -- Heavy Netherweave Net
-       18904 -- Zorbin's Ultra-Shrinker
-[40] = 28767 -- The Decapitator
-[45] = 32698 -- Wrangling Rope
-       23836 -- Goblin Rocket Launcher
-[50] = 116139 -- Haunting Memento
-[60] = 32825 -- Soul Cannon
-       37887 -- Seeds of Nature's Wrath
-[70] = 41265 -- Eyesore Blaster
-[80] = 35278 -- Reinforced Net
-[100] = 33119 -- Malister's Frost Wand
+{5, 37727}, -- Ruby Acorn 
+{6, 63427}, -- Worgsaw 
+{8, 34368}, -- Attuned Crystal Cores 
+{10, 32321}, -- Sparrowhawk Net 
+{15, 33069}, -- Sturdy Rope
+{20, 10645}, -- Gnomish Death Ray
+{25, 24268}, -- Netherweave Net
+{30, 835}, -- Large Rope Net
+{35, 24269}, -- Heavy Netherweave Net
+{40, 28767}, -- The Decapitator
+{45, 23836}, -- Goblin Rocket Launcher
+{50, 116139}, -- Haunting Memento 
+{60, 32825}, -- Soul Cannon 
+{70, 41265}, -- Eyesore Blaster 
+{80, 35278}, -- Reinforced Net 
+{100, 33119}, -- Malister's Frost Wand
+```
+...These are for friendly units only
+```
+{5, 37727}, -- Ruby Acorn
+{6, 63427}, -- Worgsaw
+{8, 34368}, -- Attuned Crystal Cores
+{10, 32321}, -- Sparrowhawk Net
+{15, 1251}, -- Linen Bandage
+{20, 21519}, -- Mistletoe
+{25, 31463}, -- Zezzak's Shard
+{30, 1180}, -- Scroll of Stamina
+{35, 18904}, -- Zorbin's Ultra-Shrinker
+{40, 34471}, -- Vial of the Sunwell
+{45, 32698}, --Wrangling Rope
+{50, 116139}, -- Haunting Memento
+{60, 32825}, -- Soul Cannon
+{70, 41265}, -- Eyesore Blaster
+{80, 35278}, -- Reinforced Net
 ```
 **Example of Use:**
 ```LUA
