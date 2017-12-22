@@ -242,6 +242,7 @@ Especially useful for TSU auras.
 ```LUA
 WeakAuras.GetRegion(auraID, cloneID)
 ```
+If this is being used within a code block that's specific to the clone (i.e. Custom Text, Custom Animations, On Show/Hide) then you can simply use `WeakAuras.GetRegion(aura_env.id, aura_env.cloneId)`
 
 ### Display weakauras frame on mouseover   
 ```LUA
