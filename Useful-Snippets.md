@@ -340,6 +340,22 @@ local col = RAID_CLASS_COLORS[select(2, UnitClass(unit))].colorStr
 return WrapTextInColorCode(text, col)
 ```
 
+### Adding an additional centre text to a Progress Bar
+Add this to a code block that runs every frame (e.g. Custom Text), and set the `text` variable to what you want it to show (handles placeholders)
+```LUA
+function()
+    local text = "test with %p"
+    
+    local r = WeakAuras.regions[aura_env.id].region
+    if not r.text3 then
+        local text3 = r.bar:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+        r.text3 = text3
+        r.text3:SetPoint("CENTER", r.bar)
+    end
+    r.text3:SetText(WeakAuras.ReplacePlaceHolders(text, r))
+end
+```
+
 ### Getting Boss Units (e.g on council fights)
 Put this into Actions - On Init - custom
 ```LUA
