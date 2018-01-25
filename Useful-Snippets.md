@@ -285,7 +285,7 @@ end
 ```
 
 ### Formatting PercentHealth output text
-If using a `status - health` or `status - power` trigger, a variable will be available for percentages. However it's unformatted and generally returns many decimal places. To round it and add a percent sign: 
+If using a `status - health` or `status - power` trigger, a variable will be available for percentages. However the placeholders `%percenthealth` and `%percentpower` are unformatted, and generally return many decimal places. To round it and add a percent sign you can use `%c` in the text box to open a custom code block, then paste: 
 ```LUA
 function()
     if aura_env.state and aura_env.state.percenthealth then
