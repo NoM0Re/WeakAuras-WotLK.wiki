@@ -134,14 +134,14 @@ local gcd = UnitPowerType'player' == 3 and (UnitBuff("player",GetSpellInfo(13750
 ```
 
 ### Range checking:
-With precise Unit positions being locked in meaningful content we're limited in the functions we can use to check ranges. The main options are `IsItemInRange()` and `IsSpellInRange()`. Although they seem very similar IsSpellInRang) requires a spell name and a unit, while IsItemInRange will accept an item name, ID or Link, along with the unit. Also while IsItemInRange returns a simple boolean, IsSpellInRange returns a 1/0/nil for true/false/invalid.
+With precise Unit positions being locked in meaningful content we're limited in the functions we can use to check ranges. The main options are `IsItemInRange()` and `IsSpellInRange()`. Although they seem very similar IsSpellInRange requires a spell **name** and a unit, while IsItemInRange will accept an item name, ID or Link, along with the unit. Also while IsItemInRange returns a simple boolean, IsSpellInRange returns a 1/0/nil for true/false/invalid.
 A simple spell range check would look like:
 ```LUA
 function()
     return IsSpellInRange((GetSpellInfo(203782)), "target") == 1
 end
 ```
-While a simile item range check would be:
+While a simple item range check would be:
 ```LUA
 function()
     return IsItemInRange(33278, unit)
