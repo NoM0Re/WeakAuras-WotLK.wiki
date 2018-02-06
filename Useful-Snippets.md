@@ -144,7 +144,7 @@ end
 While a simple item range check would be:
 ```LUA
 function()
-    return IsItemInRange(33278, unit)
+    return IsItemInRange(33278, "target")
 end
 ```
 *The following are tables of item IDs for different ranges on enemies/friendlies.*
