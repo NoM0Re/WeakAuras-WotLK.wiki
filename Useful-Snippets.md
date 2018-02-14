@@ -113,20 +113,6 @@ Lastly ensure that this new trigger is not required for activation of the overal
 This will anchor the WA to your target's nameplate, or if they're off screen it will hide it. To alter the position of the WA relative to the nameplate adjust the arguments in SetPoint() (https://wow.gamepedia.com/API_Region_SetPoint)     
 To avoid Every Frame you could use the events "Event - `PLAYER_TARGET_CHANGED, NAME_PLATE_UNIT_ADDED, NAME_PLATE_UNIT_REMOVED, NAME_PLATE_CREATED`". To avoid all issues though you would, in some situations, need to add a `WeakAuras.ScanEvents("NAMEPLATE_ANCHOR")` to Actions - On Show - Custom, then add `NAMEPLATE_ANCHOR` to the list of events. 
 
-### Quick talent check:  
-If you want to check if a talent is picked use:  
-```LUA
-if select(4,  GetTalentInfo(tier, column, 1)) then
-```
-To get a talent that is granted by a Legendary ring:
-```LUA
-if select(11,  GetTalentInfo(tier, column, 1)) then
-```
-Alternative:
-```LUA
-if IsPlayerSpell(spellId) then
-```
-
 ### Calculate the GCD when it's not currently up.  
 Works on all classes and specs.  
 ```LUA
@@ -257,13 +243,6 @@ WeakAuras.GetRegion(auraID, cloneID)
 ```
 If this is being used within a code block that's specific to the clone (i.e. Custom Text, Custom Animations, On Show/Hide) then you can simply use `WeakAuras.GetRegion(aura_env.id, aura_env.cloneId)`
 
-### Display weakauras frame on mouseover   
-```LUA
-local frame = WeakAuras.regions[aura_env.id].region -- have to select right region for different types of WA
-frame:SetScript("OnEnter", function() frame:SetAlpha(1) end)
-frame:SetScript("OnLeave", function() frame:SetAlpha(0) end)
-```
-
 ### Useful adjustments to a WeakAura's DurationInfo
 To set a progress bar to start full, even with a trigger that uses a "remaining" value that's less than max, you can use this in Actions > On Show > Custom:
 ```LUA
@@ -313,39 +292,6 @@ Paste the following into `Actions - On Init - Custom` and adjust the 4 values in
 WeakAuras.regions[aura_env.id].region.cooldown:SetSwipeTexture([[Interface\AddOns\WeakAuras\Media\Textures\Square_White]])
 WeakAuras.regions[aura_env.id].region.cooldown:SetSwipeColor(0.17,0,0,0.8)
 ```
-
-### Printing a countdown to chat
-This would be used to make a countdown chat bubble in raids. This snippet is used in a custom text function.
-```LUA
-function(exp)
-    if not WeakAuras.IsOptionsOpen() then 
-        local remaining = math.ceil(exp - GetTime())
-        if remaining < 6 and (not aura_env.previous or aura_env.previous ~= remaining)
-        then
-            local mark = GetRaidTargetIndex("player") 
-            mark = mark and string.format("{rt%s} ", mark)
-            aura_env.previous = remaining
-            SendChatMessage(mark..remaining)
-        end
-    end
-end
-```
-
-### Using a "model" as an animated progress bar
-Paste the following into the Actions - On Init - Custom of a progress bar aura.
-```LUA
-local bar = WeakAuras.regions[aura_env.id].region.bar
-if not bar.model then 
-    local model = CreateFrame("PlayerModel", nil, bar);
-    bar.model = model;
-    bar.model:SetKeepModelOnHide(true)
-end
-bar.model:SetModel([[environments/stars/nexusraid_runeeffects_nebula.m2]])
-bar.model:SetAllPoints(bar.fg)
-bar.model:Show()
-```
-Edit the path in SetModel() to the model you want to use.
-
 ### Colouring text based on class
 This will edit the text to be class coloured. Replace unit with a valid UnitID and text with whatever you wish to be coloured
 ```lua
