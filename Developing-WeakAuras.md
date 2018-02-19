@@ -16,7 +16,7 @@ There are of course several good editors out there for Lua development, but we s
  - [Language ToC WoW](https://atom.io/packages/language-toc-wow)
 
 ### Visual Studio Code
- - [WoW Bundle](https://marketplace.visualstudio.com/items?itemName=Septh.wow-bundle)
+ - [vscode-lua](https://marketplace.visualstudio.com/items?itemName=trixnz.vscode-lua)
 
 ## A Linter
 
