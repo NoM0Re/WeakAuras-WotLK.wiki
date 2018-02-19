@@ -216,11 +216,12 @@ tooltipText, debuffType, tooltipSize = WeakAuras.GetAuraTooltipInfo(unit, index,
 ### Get WeakAuras to help you track CDs:   
 ```LUA
 WeakAuras.WatchSpellCooldown(id)
--- Once initialised, will fire events for the spell on: 
+-- Once initialised, will fire "events" for the spell on: 
 SPELL_COOLDOWN_READY 
 SPELL_COOLDOWN_STARTED 
 SPELL_COOLDOWN_CHANGED
 ```
+These events all carry the spellID of the CD that's changing as their first arg.
 
 ### Edit your aura options programmatically
 Some aura settings (several in the display tab) can't be easily adjusted from within custom functions. In these instances you can use the following to acquire the aura's settings, adjust them, then save them back again. 
