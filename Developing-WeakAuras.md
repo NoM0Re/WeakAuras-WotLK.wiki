@@ -54,12 +54,11 @@ Now you can install it by running `luarocks install --local luacheck`
  	- [Linter Luacheck](https://atom.io/packages/linter-luacheck)
 
 #### Visual Studio Code
- - Base Linter: Not needed
+ - Base Linter: Not needed.
  - Plugins:
      - For luac:
 	 - [Lua Linter](https://marketplace.visualstudio.com/items?itemName=dcr30.lualinter)
-	 - OR for Luacheck:
-	 - [vscode-luacheck](https://marketplace.visualstudio.com/items?itemName=dwenegar.vscode-luacheck)
+	 - For Luacheck: Not needed.
 
 ## Code Style
 
