@@ -2,25 +2,25 @@ All elements within the WoW interface are called frames. These frames can contai
 
 Each WeakAura contains one or more regions. Most of the options available to these regions are included in the WeakAuras interface, but advanced users can tweak additional settings or change things dynamically through custom code.
 
-All regions can be accessed at `WeakAuras.regions[aura_env.id].region` where `aura_env.id` is the WeakAura's unique name. It's a good idea to use `aura_env.id` so that changing the name of the WeakAura will not break the code. You can, however, use this to modify *other* WeakAuras by including the respective name.
+All regions can be accessed from within the Aura with `aura_env.region` or from outside with `WeakAuras.regions["aura name"].region`. 
 
-Note: WeakAuras.regions[aura_env.id].region is a internal data structure of WeakAuras, it might change in future versions and you might get strange results for some calls.
+Note: WeakAuras.regions["aura name"].region is a internal data structure of WeakAuras, it might change in future versions and you might get strange results for some calls.
 
 ## Some Basic Examples
 ```lua
 -- Set the width
-WeakAuras.regions[aura_env.id].region:SetWidth(100)
+aura_env.region:SetWidth(100)
 
 -- Set the height
-WeakAuras.regions[aura_env.id].region:SetHeight(150)
+aura_env.region:SetHeight(150)
 
 -- Set the width and height
-WeakAuras.regions[aura_env.id].region:SetSize(100, 150)
+aura_env.region:SetSize(100, 150)
 ```
 
 ## Common/important Region functions
 
-All used with `WeakAuras.regions[aura_env.id].region:FunctionName()`
+All used with `aura_env.region:FunctionName()`
 
 * `Color(r,g,b,a)`
   * Main colour output of the aura. Icon colour for Icons, bar colour for Progress Bars, etc.
@@ -45,7 +45,7 @@ The functions listed above are all specific to WeakAuras and it's outputs. A ful
 ## Examples of use:
 
 ```LUA
-local region = WeakAuras.regions[aura_env.id].region
+local region = aura_env.region
 
 region:Color(1,0,0,0.5) 
     -- Sets the aura to red and half opacity
@@ -128,25 +128,25 @@ These frames inherit all the expected methods of their types. For example, a Fon
 * `model` (PlayerModel)
 
 ### 3D Model function
-3D model type regions have a few unique functions and the region can be modified at `WeakAuras.regions[aura_env.id].region.model`.
+3D model type regions have a few unique functions and the region can be modified at `aura_env.region.model`.
 
 ```lua
 -- Set the display positioning of the model (z, x, y)
-WeakAuras.regions[aura_env.id].region.model:SetPosition(-5, 0, 10);
+aura_env.region.model:SetPosition(-5, 0, 10);
 
 -- Set the rotation of the model in radians
-WeakAuras.regions[aura_env.id].region.model:SetFacing(rad(180));
-WeakAuras.regions[aura_env.id].region.model:SetFacing(3.14); -- these do the same thing
+aura_env.region.model:SetFacing(rad(180));
+aura_env.region.model:SetFacing(3.14); -- these do the same thing
 
 -- Change the model (note that you may need to adjust the z, x, y positioning)
-WeakAuras.regions[aura_env.id].region.model:SetModel("Creature\\Arthaslichking\\arthaslichking.m2")
+aura_env.region.model:SetModel("Creature\\Arthaslichking\\arthaslichking.m2")
 
 -- Change the model to match a unitID
-WeakAuras.regions[aura_env.id].region.model:SetUnit("target")
+aura_env.region.model:SetUnit("target")
 
 -- Change animation speed
 local elapsed=0
-WeakAuras.regions[aura_env.id].region.model:SetScript("OnUpdate", function(self, elaps)
+aura_env.region.model:SetScript("OnUpdate", function(self, elaps)
         elapsed = elapsed + (elaps * 500); -- the important bit is right here: 1000 = normal speed, 500 = half speed, etc
         self:SetSequenceTime(0, elapsed);
 end);
@@ -154,10 +154,9 @@ end);
 
 # Clones
 
-The above info applies to non-cloning auras. That is those that don't use `auto-clone` options in their triggers (aura-group/multitrigger, some event triggers etc.) nor custom triggers that use the Trigger State Updater to create clones. The regions belonging to those clones can be accessed however, and is most simply done by using:
+`aura_env.region` will give the "current" region in cloning Auras too, when used within the clone's functions (custom text, animations, Actions, etc.) "Cloning Auras" being those that use `auto-clone` options in their triggers (aura-group/multitrigger, some event triggers etc.) or custom triggers that use the Trigger State Updater to create multiple outputs. If you ever need to acquire clone regions and `aura_env.region` isn't an option then you can use: 
 ```LUA
+WeakAuras.GetRegion("Aura name/ID", "Aura clone ID")
+Within the aura these details are:
 WeakAuras.GetRegion(aura_env.id, aura_env.cloneId)
 ```
-This acquires the equivalent region to `WeakAuras.regions[aura_env.id].region` in a non-cloning aura. 
-
-`aura_env.id` and `aura_env.cloneId` are available in custom functions throughout an aura so they can be used to acquire the clone region in the majority of cases. If doing something a bit more left field then you may need to supply those IDs yourself.
