@@ -97,7 +97,7 @@ Custom - status - Every Frame
 and in the trigger paste the code:    
 ```LUA
 function()
-    local region = WeakAuras.regions[aura_env.id].region
+    local region = aura_env.region
     local plate = C_NamePlate.GetNamePlateForUnit("target")
     if plate then
         region:ClearAllPoints()
@@ -228,7 +228,7 @@ Some aura settings (several in the display tab) can't be easily adjusted from wi
 ```LUA
 -- Get the aura data
 local data = WeakAuras.GetData(aura_env.id)
-local region = WeakAuras.regions[aura_env.id].region
+local region = aura_env.region
 local regionType = WeakAuras.regions[aura_env.id].regionType
 -- Make alterations
 data.inverse = not data.inverse -- this is an example of a change that could be made
@@ -247,11 +247,11 @@ If this is being used within a code block that's specific to the clone (i.e. Cus
 ### Useful adjustments to a WeakAura's DurationInfo
 To set a progress bar to start full, even with a trigger that uses a "remaining" value that's less than max, you can use this in Actions > On Show > Custom:
 ```LUA
-WeakAuras.regions[aura_env.id].region:SetDurationInfo(aura_env.state.expirationTime - GetTime(), aura_env.state.expirationTime)
+aura_env.region:SetDurationInfo(aura_env.state.expirationTime - GetTime(), aura_env.state.expirationTime)
 ```  
 To invert a progress bar programmatically (can now be done in Conditions if you don't need it to be in code) you can use:  
 ```LUA
-WeakAuras.regions[aura_env.id].region:SetDurationInfo(aura_env.state.duration, aura_env.state.expirationTime, nil, true)
+aura_env.region:SetDurationInfo(aura_env.state.duration, aura_env.state.expirationTime, nil, true)
 ```
 
 ### Checking the GCD
@@ -290,8 +290,8 @@ end
 ### Changing the colour of the CD "sweep"
 Paste the following into `Actions - On Init - Custom` and adjust the 4 values in brackets for the required colour and opacity - (red, green, blue, alpha)
 ```LUA
-WeakAuras.regions[aura_env.id].region.cooldown:SetSwipeTexture([[Interface\AddOns\WeakAuras\Media\Textures\Square_White]])
-WeakAuras.regions[aura_env.id].region.cooldown:SetSwipeColor(0.17,0,0,0.8)
+aura_env.region.cooldown:SetSwipeTexture([[Interface\AddOns\WeakAuras\Media\Textures\Square_White]])
+aura_env.region.cooldown:SetSwipeColor(0.17,0,0,0.8)
 ```
 ### Colouring text based on class
 This will edit the text to be class coloured. Replace unit with a valid UnitID and text with whatever you wish to be coloured
@@ -306,7 +306,7 @@ Add this to a code block that runs every frame (e.g. Custom Text), and set the `
 function()
     local text = "%p"
     
-    local r = WeakAuras.regions[aura_env.id].region
+    local r = aura_env.region
     if not r.text3 then
         local text3 = r.bar:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
         r.text3 = text3
