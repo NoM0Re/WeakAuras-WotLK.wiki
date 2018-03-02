@@ -45,8 +45,9 @@ function(allstates, event, _, subEvent, _, _, sourceName, _, _, _, _, _, _, spel
         local name, _, _, icon, startMS, endMS = UnitCastingInfo(sourceName)
         -- We gather the info we need
         if name then -- quick nil check
-            local duration = (endMS - startMS) / 1000 -- calculate the duration info we'll need
-
+            -- calculate the duration info we'll need
+            local duration = (endMS - startMS) / 1000
+            local expiration = endMS / 1000
             -- and this is the TSU bit! 
             -- We're making a new subTable in `allstates` using the sourceName as the table key.
             allstates[sourceName] = {
@@ -54,7 +55,7 @@ function(allstates, event, _, subEvent, _, _, sourceName, _, _, _, _, _, _, spel
                 changed = true,
                 progressType = "timed",
                 duration = duration,
-                expirationTime = endMS / 1000,
+                expirationTime = expiration,
                 name = name,
                 icon = icon,
                 caster = sourceName,
