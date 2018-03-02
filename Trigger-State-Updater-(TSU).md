@@ -2,11 +2,11 @@
 
 At its core the Trigger State Updater trigger type (referred to as "TSU") provides a way to create "states", in common parlance these are sometimes called "clones". That is many separate regions with their own separate Dynamic Info from a single trigger. If you're familiar with `event` type triggers or "full scan" aura triggers that provide the "auto-clone" option then you'll understand the concept. The clones will all take their general settings from the Aura's main settings so positioning them will usually require a Dynamic Group or some intricate coding. Likewise all other settings. All clones will share the colour set in the Display tab, the text settings, sizing and so on, unless you specifically code around it. 
 
-### allstates ###
+### The "allstates" table ###
 
 So how do you make a new State/Clone? When you make a new trigger with the Trigger State Updater type, WeakAuras will send the `allstates` table into that function as the first arg. You make a new State by adding a subTable to `allstates` containing some specific settings, then returning `true` from the function. 
 
-## states and settings ##
+## States and Settings ##
 
 When creating your `state` subTable in `allstates` the following settings can be used:
 * `changed = boolean`: Always set this to true for states that were changed, otherwise those changes won't become visible
@@ -30,7 +30,7 @@ Progress information can be set by either setting:
 The only other thing to mention in the `state` settings is that you can add your own fields to the state. These won't be processed by WeakAuras or have any effect in themselves but it attaches some info to that state that you can use in various ways. 
 * `customField = value`
 
-### Example trigger function ###
+### Example Trigger Function ###
 
 This simple example aims to make a cast bar for any group members that cast a specific spell.
 It would use `custom - event - COMBAT_LOG_EVENT_UNFILTERED` for the trigger settings and the following in the trigger: 
@@ -66,12 +66,12 @@ function(allstates, event, _, subEvent, _, _, sourceName, _, _, _, _, _, _, spel
     -- and once we return true, WA will process the additions to `allstates` and create the new clone. 
 end
 ```
-### State table keys ###
+### State Table Keys ###
 
 Controlling the table key you use when you create a state gives control over how States are altered, overwritten, or when more clones are made. Of course overwriting an existing state table with new info will change that existing state. If you always used `allstates["state"]` as your only key then you would never make more clones but will always overwrite the first. If you used `allstates[#allstates+1]` then you'd *always* make new clones. However if you know which bars you will want to show and when, then overwriting is actually useful.     
 Say, using the above example function, you wanted to track casts of 3 given spellIDs, but only ever wanted to show the most recent use of each of the spells no matter who cast it. You could use the spellID as the State key and the overwriting will handle itself. 
 
-### aura_env.state ###
+### "aura_env.state" ###
 
 All the info that is put into a state in the trigger function is also passed into the various custom code functions around the Aura (e.g. Animations, Custom Text, On Show/Hide, etc.). You can access this info using the `aura_env.state` variable.
 
@@ -94,7 +94,7 @@ end
 Each variable that you save in the state can be accessed like this and will run these scripts for each state.
 Imagine that instead of a simple string "Red" you instead sent a small table of RGB values. `colour = {1,0.25,0}`. Then your animation function can simply output the RGB values from that table. The possibilities that are opened up with custom fields are massive. 
 
-### state fields and custom text ###
+### State Fields and Text Output ###
 
 Also worth noting that all field in the State can be outputted in text directly using `%fieldName`. In the full Trigger function example above the custom field "caster" is added to the State. Without needing any custom text function the value of that field, the caster's name, can be outputted, using `%caster` 
 
