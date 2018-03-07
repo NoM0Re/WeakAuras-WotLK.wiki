@@ -69,7 +69,8 @@ end
 ```
 ### State Table Keys ###
 
-Controlling the table key you use when you create a state gives control over how States are altered, overwritten, or when more clones are made. Of course overwriting an existing state table with new info will change that existing state. If you always used `allstates["state"]` as your only key then you would never make more clones but will always overwrite the first. If you used `allstates[#allstates+1]` then you'd *always* make new clones. However if you know which bars you will want to show and when, then overwriting is actually useful.     
+Controlling the table key you use when you create a state gives control over how States are altered, overwritten, or when more clones are made. 
+Overwriting an existing state table with new info will change that existing state. If you always used `allstates["state"]` as your only key then you would never make more clones, and will always overwrite the first. If you used `allstates[#allstates+1]` then you'd *always* make new clones. However if you know which clones you will want to show and when, then overwriting is actually useful.     
 Say, using the above example function, you wanted to track casts of 3 given spellIDs, but only ever wanted to show the most recent use of each of the spells no matter who cast it. You could use the spellID as the State key and the overwriting will handle itself. 
 
 ### "aura_env.state" ###
