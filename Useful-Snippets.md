@@ -187,10 +187,10 @@ function()
     return count >= 3 -- change as needed
 end
 ```
-Honourable mentions for range checking go to: 
-  • `UnitInRange("unit")` which checks a generic distance for group members only (generally, are people close enough to be healed?)
-  • `CheckInteractDistance("unit", distIndex)` which can be used to check some set distances like within range to trade/follow etc.
-
+Honourable mentions for range checking go to:     
+  • `UnitInRange("unit")` which checks a generic distance for group members only (generally, are people close enough to be healed?)    
+  • `CheckInteractDistance("unit", distIndex)` which can be used to check some set distances like within range to trade/follow etc.    
+    
 ### Class-coloured player names
 This snippet is for use in a custom text function and will return a player name with class colouring.
 ```LUA
