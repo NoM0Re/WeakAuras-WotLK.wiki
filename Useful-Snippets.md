@@ -120,6 +120,13 @@ local gcd = UnitPowerType'player' == 3 and (UnitBuff("player",GetSpellInfo(13750
 ```
 
 ### Range checking:
+#### UPDATE for added WeakAuras functionality
+WeakAuras now has a default trigger `status - Range Check` that allows for range checks to specified units. If you do need to do some range checking in custom functions then you can also use the WeakAuras functions to simplify things:    
+`WeakAuras.IsSpellInRange(spellId | spellName, unit)` This is very similar to the regular Blizzard function but allows the use of spellIDs or spell names. Returns a single value of nil, 0, or 1 for invalid target, out of range, in range respectively.     
+`WeakAuras.GetRange(unit)` Since there's no way to get precise range info this is as close as it gets. Returns two number values for min and max possible distance from the given unit.     
+`WeakAuras.CheckRange(unit, range, operator)` Allows to check if in or out of a given distance from the target. Give a unit, range number and either ">=" or "<=". Returns boolean. 
+
+#### General info on range checking wiuthout using WeakAuras-specific functions.
 With precise Unit positions being locked in meaningful content we're limited in the functions we can use to check ranges. The main options are `IsItemInRange()` and `IsSpellInRange()`. Although they seem very similar IsSpellInRange requires a spell **name** and a unit, while IsItemInRange will accept an item name, ID or Link, along with the unit. Also while IsItemInRange returns a simple boolean, IsSpellInRange returns a 1/0/nil for true/false/invalid.
 A simple spell range check would look like:
 ```LUA
