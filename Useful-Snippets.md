@@ -116,7 +116,7 @@ To avoid Every Frame you could use the events "Event - `PLAYER_TARGET_CHANGED, N
 ### Calculate the GCD when it's not currently up.  
 Works on all classes and specs.  
 ```LUA
-local gcd = UnitPowerType'player' == 3 and (UnitBuff("player",GetSpellInfo(13750)) and .8 or 1) or max(1.5/(1 + .01 * UnitSpellHaste'player'), UnitBuff('player', GetSpellInfo(194249)) and .67 or .75)
+local gcd = UnitPowerType("player") == 3 and (UnitBuff("player",GetSpellInfo(13750)) and .8 or 1) or max(1.5/(1 + .01 * UnitSpellHaste("player"), UnitBuff("player", GetSpellInfo(194249)) and .67 or .75)
 ```
 
 ### Range checking:
@@ -135,7 +135,7 @@ WeakAuras.CheckRange(unit, range, operator)
 ``` 
 Allows to check if in or out of a given distance from the target. Give a unit, range number and either ">=" or "<=". Returns boolean. 
 
-#### General info on range checking wiuthout using WeakAuras-specific functions.
+#### General info on range checking without using WeakAuras-specific functions.
 With precise Unit positions being locked in meaningful content we're limited in the functions we can use to check ranges. The main options are `IsItemInRange()` and `IsSpellInRange()`. Although they seem very similar IsSpellInRange requires a spell **name** and a unit, while IsItemInRange will accept an item name, ID or Link, along with the unit. Also while IsItemInRange returns a simple boolean, IsSpellInRange returns a 1/0/nil for true/false/invalid.
 A simple spell range check would look like:
 ```LUA
