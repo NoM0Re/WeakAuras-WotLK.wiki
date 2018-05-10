@@ -119,8 +119,8 @@ These frames inherit all the expected methods of their types. For example, a Fon
 
 ### Progress Texture
 
-* `Background` (Texture)
-* `Foreground` (Texture)
+* `background` (Texture)
+* `foreground` (Texture)
 
 ### Model
 
