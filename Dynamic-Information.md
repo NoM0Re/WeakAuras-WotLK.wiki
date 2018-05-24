@@ -9,10 +9,10 @@ If a display uses multiple triggers, it always gets its Dynamic Information from
 ## Duration Info
 Duration Info provides aura types than can display "progress" (Icons, Progress Bars, Progress Textures) with the info needed to do that. 
 
-When using **Custom Duration Info** there are two 'modes' for custom duration in WeakAuras. `Time Mode` and `Value Based`
+When using **Custom Duration Info** there are two 'modes' for custom duration in WeakAuras. `timed` and `static`. 
 
-For Timed progress you need to provide a duration (in seconds) and an expiration time (relative to the value of `GetTime()`)
-For Value progress you need to give the current value and the total or max value. You also need to return a third arg for Value-based progress, just a `true` to tell the aura that it is to work as Value-based. 
+For `timed` progress you need to provide a duration (in seconds) and an expiration time (relative to the value of `GetTime()`)
+For `static` progress you need to give the current value and the total or max value. You also need to return a third arg for `static` progress, just a `true` to tell the aura that it is to work as a `static` type. 
 
 ```lua
 function()
