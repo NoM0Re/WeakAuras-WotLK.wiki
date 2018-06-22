@@ -101,10 +101,10 @@ Imagine that instead of a simple string "Red" you instead sent a small table of 
 Also worth noting that all field in the State can be outputted in text directly using `%fieldName`. In the full Trigger function example above the custom field "caster" is added to the State. Without needing any custom text function the value of that field, the caster's name, can be outputted, using `%caster` 
 
 ### Other bits and bobs ###
-If you're running a TSU function every frame then you're very often wanting to check the status of something and make Displays for stuff that is currently active. But you may not necessarily want to track actual changes, such as seeing what *was* active and now is no longer. To allow the easy removal of inactive clones in cases like that the snippet below is used to clear out the allstates table entirely, before creating new states. 
+To remove existing states you can't simply clear the `allstates` table. You need to tell WA to update those states, even just to clear them. The snippet below achieves that. 
 ```LUA
-for _, v in pairs(allstates) do
-    v.show = false;
-    v.changed = true;
+for _, state in pairs(allstates) do
+    state.show = false;
+    state.changed = true;
 end
 ```
