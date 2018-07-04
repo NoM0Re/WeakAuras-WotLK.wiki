@@ -254,6 +254,9 @@ WeakAuras.regionTypes[regionType].modify( WeakAurasFrame, region, data)
 _This is an expensive function, so call it sparingly._
 
 ### Acquiring the region of a WeakAuras clone  
+
+*NOTE* - `aura_env.region` now returns the correct region for clones as well as normal Auras. this makes the following much less frequently needed. 
+
 Especially useful for TSU auras. 
 ```LUA
 WeakAuras.GetRegion(auraID, cloneID)
