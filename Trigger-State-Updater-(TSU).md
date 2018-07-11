@@ -17,7 +17,8 @@ When creating your `state` subTable in `allstates` the following settings can be
 * `stacks = number`: The stack count, returned by %s
 * `index = number or string`: Sets the order the output will display in a dynamic group (if sorting is set to "none" on the group). Strings **or** numbers are fine but DO NOT MIX TYPES!
 
-Progress information can be set by either setting `progressType` to `"static"` or `"timed"`:
+***Progress information*** 
+This can be set by either setting `progressType` to `"static"` or `"timed"`:
 * `progressType = "timed"`
 * * `expirationTime = number`: relative to `GetTime()`
 * * `duration = number`: total duration of the bar in seconds
@@ -40,6 +41,7 @@ Other "progress" related fields:
 `direction` and `width` go together as a pair and define the position of the Overlay relative to the moving edge of the bar. `direction` should be either `"forward"` or `"backward"`, dictating whether the Overlay will go ahead or behind the moving edge. `width` is a number relative to the total/duration.
 `offset` is optional but can only be used with `direction` and `width` and is a simple offset from the bar's moving edge.
 
+***Custom fields***
 The only other thing to mention in the `state` settings is that you can add your own fields to the state. These won't be processed by WeakAuras or have any effect in themselves but it attaches some info to that state that you can use in various ways. 
 * `customField = value`
 
