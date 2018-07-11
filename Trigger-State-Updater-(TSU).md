@@ -17,15 +17,28 @@ When creating your `state` subTable in `allstates` the following settings can be
 * `stacks = number`: The stack count, returned by %s
 * `index = number or string`: Sets the order the output will display in a dynamic group (if sorting is set to "none" on the group). Strings **or** numbers are fine but DO NOT MIX TYPES!
 
-Progress information can be set by either setting:
+Progress information can be set by either setting `progressType` to `"static"` or `"timed"`:
 * `progressType = "timed"`
 * * `expirationTime = number`: relative to `GetTime()`
 * * `duration = number`: total duration of the bar in seconds
 * `progressType = "static"`
 * * `value = number` 
 * * `total = number`
+Other "progress" related fields:
 * `resort = boolean`: Set to true if you want changes to a state's expirationTime to affect the sorting. 
 * `autoHide = boolean`: Set to `true` to make the display automatically hide after `expirationTime`.
+
+***Overlays***
+* `additionalProgress = table`: This is a more complex field than the others but allows you to create "Overlays" on bars that you make using TSU.
+* * The `additionalProgress` table can have as many index-keyed subTables as you like. Each of those subTables contains the positional info for that overlay. 
+* * * `min = number`
+* * * `max = number`
+`min` and `max` go together as a pair. Their values should be relative to the main bar's total/duration. They define the left and right point of the overlay on the bar. 
+* * * `direction` = string`
+* * * `width = `number`
+* * * `offset = number`
+`direction` and `width` go together as a pair and define the position of the Overlay relative to the moving edge of the bar. `direction` should be either `"forward"` or `"backward"`, dictating whether the Overlay will go ahead or behind the moving edge. `width` is a number relative to the total/duration.
+`offset` is optional but can only be used with `direction` and `width` and is a simple offset from the bar's moving edge.
 
 The only other thing to mention in the `state` settings is that you can add your own fields to the state. These won't be processed by WeakAuras or have any effect in themselves but it attaches some info to that state that you can use in various ways. 
 * `customField = value`
@@ -60,6 +73,17 @@ function(allstates, event, _, subEvent, _, _, sourceName, _, _, _, _, _, _, spel
                 icon = icon,
                 caster = sourceName,
                 autoHide = true,
+                additionalProgress = {
+                    {
+                        min = 0,
+                        max = 20
+                    },
+                    {
+                        direction = "forward",
+                        width = 50,
+                        offset = 20
+                    },
+                }
             }
         end
     end
@@ -108,3 +132,5 @@ for _, state in pairs(allstates) do
     state.changed = true;
 end
 ```
+Overlay colours can not be set via the trigger. To set them you need to run the function:
+`aura_env.region:SetOverlayColor(additionalProgressIndex, r, g, b, a)`
