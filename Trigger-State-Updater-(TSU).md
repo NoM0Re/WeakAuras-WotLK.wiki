@@ -25,6 +25,7 @@ can be set by either setting `progressType` to `"static"` or `"timed"`:
 * `progressType = "static"`
 * * `value = number` 
 * * `total = number`
+ 
 Other "progress" related fields:
 * `resort = boolean`: Set to true if you want changes to a state's expirationTime to affect the sorting. 
 * `autoHide = boolean`: Set to `true` to make the display automatically hide after `expirationTime`.
@@ -34,7 +35,8 @@ can be added to TSU bars.
 * `additionalProgress = table`: This is a more complex field than the others but allows you to create "Overlays" on bars that you make using TSU.
 * * The `additionalProgress` table can have as many index-keyed subTables as you like. Each of those subTables contains the positional info for that overlay. 
 * * * `min = number`
-* * * `max = number`
+* * * `max = number`  
+
 `min` and `max` go together as a pair. Their values should be relative to the main bar's total/duration. They define the left and right point of the overlay on the bar. 
 * * * `direction` = string`
 * * * `width = `number`
@@ -42,6 +44,7 @@ can be added to TSU bars.
 
 `direction` and `width` go together as a pair and define the position of the Overlay relative to the moving edge of the bar. `direction` should be either `"forward"` or `"backward"`, dictating whether the Overlay will go ahead or behind the moving edge. `width` is a number relative to the total/duration.    
 `offset` is optional but can only be used with `direction` and `width` and is a simple offset from the bar's moving edge.    
+
 _See the example below for how these would be used in an actual trigger_
 
 ***Custom fields***    
@@ -54,10 +57,9 @@ This simple example aims to make a cast bar for any group members that cast a sp
 It would use `custom - event - COMBAT_LOG_EVENT_UNFILTERED` for the trigger settings and the following in the trigger: 
 ```lua
 function(allstates, event, _, subEvent, _, _, sourceName, _, _, _, _, _, _, spellID)
-    if subEvent == "SPELL_CAST_START" 
+    if (subEvent == "SPELL_CAST_START"
     and UnitExists(sourceName) 
-    and spellID == 123456
-    -- So first just basic stuff. Is the combat log event one we care about? 
+    and spellID == 123456) -- Is the combat log event one we care about?
     -- UnitExists(sourceName) is a quick way to see if the caster is in our group since unit names are also unitIDs for group members.
     then
         local name, _, _, icon, startMS, endMS = UnitCastingInfo(sourceName)
@@ -137,5 +139,23 @@ for _, state in pairs(allstates) do
     state.changed = true;
 end
 ```
-Overlay colours can not be set via the trigger. To set them you need to run the function:
-`aura_env.region:SetOverlayColor(additionalProgressIndex, r, g, b, a)`
+
+***More on Overlays***
+
+With the Overlays you want to see defined in the state table, you still need to be able to set the colour for those Overlays. In the default Overlays, like Absorb on a Health trigger, you can set the colour using a Colour Picker in the Display tab. To activate Colour Pickers for the TSU Overlays you need to have your trigger react to the WA-fired event "OPTIONS" and set a state with the right number of `additionalProgress` subTables. 
+
+This may be "forced" in by adding this snippet to your trigger:
+```
+if event == "OPTIONS" then 
+    allstates[""] = {
+        additionalProgress = {
+            {},{},{} -- a blank table for each Overlay Colour Picker you want to make
+        }
+    } 
+    return true 
+end
+```
+However, depending on your trigger you may not even need to do this. Just think of an extra event being fired through your code as you click [Accept] and close the code block, if any returned states carry additionalProgress info then the Display options will be added.  
+
+To set Overlay Colours in code you can to run the function:
+`aura_env.region:SetOverlayColor(additionalProgressKey, r, g, b, a)`
