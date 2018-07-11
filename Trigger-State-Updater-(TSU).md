@@ -57,10 +57,12 @@ This simple example aims to make a cast bar for any group members that cast a sp
 It would use `custom - event - COMBAT_LOG_EVENT_UNFILTERED` for the trigger settings and the following in the trigger: 
 ```lua
 function(allstates, event, _, subEvent, _, _, sourceName, _, _, _, _, _, _, spellID)
-    if (subEvent == "SPELL_CAST_START"
+    if subEvent == "SPELL_CAST_START"
     and UnitExists(sourceName) 
-    and spellID == 123456) -- Is the combat log event one we care about?
-    -- UnitExists(sourceName) is a quick way to see if the caster is in our group since unit names are also unitIDs for group members.
+    and spellID == 123456 
+    -- Is the combat log event one we care about?
+    -- UnitExists(sourceName) is a quick way to see if the caster is in our group 
+    --     since unit names are also unitIDs for group members.
     then
         local name, _, _, icon, startMS, endMS = UnitCastingInfo(sourceName)
         -- We gather the info we need
