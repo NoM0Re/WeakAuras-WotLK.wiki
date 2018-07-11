@@ -18,7 +18,7 @@ When creating your `state` subTable in `allstates` the following settings can be
 * `index = number or string`: Sets the order the output will display in a dynamic group (if sorting is set to "none" on the group). Strings **or** numbers are fine but DO NOT MIX TYPES!
 
 ***Progress information*** 
-This can be set by either setting `progressType` to `"static"` or `"timed"`:
+can be set by either setting `progressType` to `"static"` or `"timed"`:
 * `progressType = "timed"`
 * * `expirationTime = number`: relative to `GetTime()`
 * * `duration = number`: total duration of the bar in seconds
@@ -30,6 +30,7 @@ Other "progress" related fields:
 * `autoHide = boolean`: Set to `true` to make the display automatically hide after `expirationTime`.
 
 ***Overlays***
+can be added to TSU bars.
 * `additionalProgress = table`: This is a more complex field than the others but allows you to create "Overlays" on bars that you make using TSU.
 * * The `additionalProgress` table can have as many index-keyed subTables as you like. Each of those subTables contains the positional info for that overlay. 
 * * * `min = number`
@@ -39,7 +40,8 @@ Other "progress" related fields:
 * * * `width = `number`
 * * * `offset = number`
 `direction` and `width` go together as a pair and define the position of the Overlay relative to the moving edge of the bar. `direction` should be either `"forward"` or `"backward"`, dictating whether the Overlay will go ahead or behind the moving edge. `width` is a number relative to the total/duration.
-`offset` is optional but can only be used with `direction` and `width` and is a simple offset from the bar's moving edge.
+`offset` is optional but can only be used with `direction` and `width` and is a simple offset from the bar's moving edge.    
+_See the example below for how these would be used in an actual trigger_
 
 ***Custom fields***
 The only other thing to mention in the `state` settings is that you can add your own fields to the state. These won't be processed by WeakAuras or have any effect in themselves but it attaches some info to that state that you can use in various ways. 
