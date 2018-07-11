@@ -39,7 +39,7 @@ can be added to TSU bars.
 * * * `direction` = string`
 * * * `width = `number`
 * * * `offset = number`
-`direction` and `width` go together as a pair and define the position of the Overlay relative to the moving edge of the bar. `direction` should be either `"forward"` or `"backward"`, dictating whether the Overlay will go ahead or behind the moving edge. `width` is a number relative to the total/duration.
+`direction` and `width` go together as a pair and define the position of the Overlay relative to the moving edge of the bar. `direction` should be either `"forward"` or `"backward"`, dictating whether the Overlay will go ahead or behind the moving edge. `width` is a number relative to the total/duration.    
 `offset` is optional but can only be used with `direction` and `width` and is a simple offset from the bar's moving edge.    
 _See the example below for how these would be used in an actual trigger_
 
