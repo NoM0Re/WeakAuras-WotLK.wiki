@@ -43,7 +43,7 @@ can be added to TSU bars.
 `offset` is optional but can only be used with `direction` and `width` and is a simple offset from the bar's moving edge.    
 _See the example below for how these would be used in an actual trigger_
 
-***Custom fields***
+***Custom fields***    
 The only other thing to mention in the `state` settings is that you can add your own fields to the state. These won't be processed by WeakAuras or have any effect in themselves but it attaches some info to that state that you can use in various ways. 
 * `customField = value`
 
