@@ -70,16 +70,20 @@ Cost is found at:
 `GetSpellPowerCost(spellid)[1].cost`
 And example of how this could be used would be a custom function that you can call by sending the spellID and get the cost returned:
 ```LUA
-aura_env.GetCost = function(spellID)
+aura_env.GetCost = function(spellID, powerType)
     if not spellID then return end
+    powerType = powerType or UnitPowerType("player")
     local cost = 0
     local costTable = GetSpellPowerCost(spellID);
     for _, costInfo in pairs(costTable) do
-        if costInfo.type == UnitPowerType("player") then
+        if costInfo.type == powerType then
             return costInfo.cost;
         end
     end
 end
+```
+```
+aura_env.GetCost(spellID [, powerType])
 ```
 An example of this function's use in a Weak Aura: [Link](https://wago.io/EJlriNM7X)
 
