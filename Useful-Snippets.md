@@ -120,7 +120,7 @@ To avoid Every Frame you could use the events "Event - `PLAYER_TARGET_CHANGED, N
 ### Calculate the GCD when it's not currently up.  
 Works on all classes and specs.  
 ```LUA
-local gcd = UnitPowerType("player") == 3 and (UnitBuff("player",GetSpellInfo(13750)) and .8 or 1) or max(1.5/(1 + .01 * UnitSpellHaste("player"), UnitBuff("player", GetSpellInfo(194249)) and .67 or .75)
+local gcd = UnitPowerType("player") == 3 and (WA_GetUnitBuff("player",13750) and .8 or 1) or max(1.5/(1 + .01 * UnitSpellHaste("player")), WA_GetUnitBuff("player", 194249) and .67 or .75)
 ```
 
 ### Range checking:
