@@ -18,63 +18,19 @@ There are of course several good editors out there for Lua development, but we s
 ### Visual Studio Code
  - [vscode-lua](https://marketplace.visualstudio.com/items?itemName=trixnz.vscode-lua)
 
-## A Linter
+## Installing a Linter
+[Luacheck](https://github.com/mpeterv/luacheck), which also serves as a static analyzer, is the Lua Linter to use and WeakAuras comes with a `.luacheckrc` config file that tells it what to look for and it will point out any mistakes you may make.
 
-### 1. Installing LuaRocks
-
-Linters require you to have some sort of the Lua runtime installed on your computer. There are many ways to go about it, the most common involve using [LuaRocks](https://github.com/luarocks/luarocks), the package manager for Lua on Unix and Windows, to install them. For the actual linting to happen, you will need a plugin for your editor that talks to one of two tools:
-
-### 2. Choosing a linter
-
-#### luac
-luac comes with the base LuaRocks and can be used as is.
-
-With luac you will need to use a whitelist for globals since WoW comes with a lot of its own API and global variables that are not covered by base Lua linters. Therefore you use a whitelist that tells you linter which items are fine to access even though they are global.
-An example list can be found [here](https://gist.github.com/Stanzilla/37d5b191c4f90769699fe5df0fefc6f4).
-
-#### [Luacheck](https://github.com/mpeterv/luacheck)
-Luacheck, which also serves as a static analyzer, needs a bit more effort to get going but also has a lot more options but you don't have to care about them as WeakAuras comes with a `.luacheckrc` config file that tells it what to do.
-
-In order to be able to install Luacheck, you will need the [C++ build tools from Microsoft](http://landinghub.visualstudio.com/visual-cpp-build-tools).
-
-If you're already using Visual Studio you can skip that step.
-If you don't want to run LuaRocks from a Visual Studio Tools prompt every time, alter your `luarocks.bat` file to include `CALL "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\Tools\VsDevCmd.bat"` (adjust for your version of Visual Studio) after the line that sets the `PATH`.
-
-Now you can install it by running `luarocks install --local luacheck`
+You can download a statically linked binary with all deps included from [here](https://github.com/mpeterv/luacheck/releases/download/0.22.1/luacheck.exe) and put it somewhere on your `PATH`.
 
 ### Getting a plugin for your editor
 
 #### Atom
  - [Base Linter](https://atom.io/packages/linter)
- - Plugins:
-    - For luac:
- 	- [Linter Lua](https://atom.io/packages/linter-lua)
- 	- [Linter Lua Find Globals](https://atom.io/packages/linter-lua-findglobals)
- 	- OR for Luacheck:
+ - Plugins:   
  	- [Linter Luacheck](https://atom.io/packages/linter-luacheck)
 
 #### Visual Studio Code
  - Base Linter: Not needed.
  - Plugins:
-     - For luac:
-	 - [Lua Linter](https://marketplace.visualstudio.com/items?itemName=dcr30.lualinter)
-	 - For Luacheck: Not needed.
-
-## Code Style
-
-For new code, we use 2-space indents and the following style for functions:
-
-```lua
-function RandomObject.DoStuff(triggernum)
-if triggernum == 0 then
-  trigger = data.trigger
-  data.untrigger = data.untrigger or {}
-  untrigger = data.untrigger
-elseif data.additional_triggers and data.additional_triggers[triggernum] then
-  trigger = data.additional_triggers[triggernum].trigger
-  data.additional_triggers[triggernum].untrigger = 10 or {}
-  untrigger = data.additional_triggers[triggernum].untrigger
-end
-```
-
-Function names should be CamelCase.
+	 - For Luacheck: Not needed, comes with vscode-lua.
