@@ -361,11 +361,11 @@ GetTriggerState = function(trigger, field, aura, clone)
 end
 ```
 
-`GetTriggerState = function(trigger[, field[, aura[, clone]]])`
-`trigger` : number - trigger number as it appears in the trigger tab
-`field` : string - a valid key in the state table
-`aura` : string - aura_env.id
-`clone` : string or number - aura_env.cloneId
+`GetTriggerState = function(trigger[, field[, aura[, clone]]])`    
+* `trigger` : number - trigger number as it appears in the trigger tab
+* `field` : string - a valid key in the state table
+* `aura` : string - aura_env.id
+* `clone` : string or number - aura_env.cloneId
 
 e.g.
 `GetTriggerState(4, "expirationTime")`
