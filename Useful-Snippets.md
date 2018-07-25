@@ -345,6 +345,34 @@ spawnChecker:SetScript("OnEvent", GetBossInfo)
 This will give you a table of Boss unit IDs accessible via their NPC ID throughout your Aura. 
 e.g. `UnitIsUnit("player", aura_env.bossUnit[123456].."target")`
 
+### Getting dynamic info from non-active triggers
+
+```LUA
+GetTriggerState = function(trigger, field, aura, clone)
+    if not clone then clone = "" end
+    if not aura then 
+        if aura_env.id then
+            aura = aura_env.id 
+        else
+            return false 
+        end
+    end
+    return WeakAuras.triggerState[aura] and WeakAuras.triggerState[aura][trigger-1] and (field and WeakAuras.triggerState[aura][trigger-1][clone][field]) or WeakAuras.triggerState[aura][trigger-1][clone]
+end
+```
+
+`GetTriggerState = function(trigger[, field[, aura[, clone]]])`
+`trigger` : number - trigger number as it appears in the trigger tab
+`field` : string - a valid key in the state table
+`aura` : string - aura_env.id
+`clone` : string or number - aura_env.cloneId
+
+e.g.
+`GetTriggerState(4, "expirationTime")`
+Would try to fetch the expirationTime value from trigger 4
+`GetTriggerState(2, nil, "New 3")`
+Would try to get the whole state table from the Aura called "New 3"'s trigger2
+
 ### Useful reference info on the Global table:
 Use `/dump VAR_NAME` in game to check their contents.
 * `ICON_LIST`: Raid target marker texture paths
