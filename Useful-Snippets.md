@@ -348,8 +348,8 @@ e.g. `UnitIsUnit("player", aura_env.bossUnit[123456].."target")`
 ### Getting dynamic info from non-active triggers
 
 ```LUA
-GetTriggerState = function(trigger, field, aura, clone)
-    if not clone then clone = "" end
+aura_env.GetTriggerState = function(trigger, field, aura, clone)
+    if not clone then clone = aura_env.cloneId end
     if not aura then 
         if aura_env.id then
             aura = aura_env.id 
@@ -357,7 +357,11 @@ GetTriggerState = function(trigger, field, aura, clone)
             return false 
         end
     end
-    return WeakAuras.triggerState[aura] and WeakAuras.triggerState[aura][trigger-1] and (field and WeakAuras.triggerState[aura][trigger-1][clone][field]) or WeakAuras.triggerState[aura][trigger-1][clone]
+    return WeakAuras.triggerState[aura] 
+    and WeakAuras.triggerState[aura][trigger-1] 
+    and WeakAuras.triggerState[aura][trigger-1][clone]
+    and (field and WeakAuras.triggerState[aura][trigger-1][clone][field]) 
+    or WeakAuras.triggerState[aura][trigger-1][clone]
 end
 ```
 
