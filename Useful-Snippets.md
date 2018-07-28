@@ -136,53 +136,15 @@ function()
     return IsItemInRange(33278, "target")
 end
 ```
-*The following are tables of item IDs for different ranges on enemies/friendlies.*
-
-These are for enemy units only
-```
-{5, 37727}, -- Ruby Acorn 
-{6, 63427}, -- Worgsaw 
-{8, 34368}, -- Attuned Crystal Cores 
-{10, 32321}, -- Sparrowhawk Net 
-{15, 33069}, -- Sturdy Rope
-{20, 10645}, -- Gnomish Death Ray
-{25, 24268}, -- Netherweave Net
-{30, 835}, -- Large Rope Net
-{35, 24269}, -- Heavy Netherweave Net
-{40, 28767}, -- The Decapitator
-{45, 23836}, -- Goblin Rocket Launcher
-{50, 116139}, -- Haunting Memento 
-{60, 32825}, -- Soul Cannon 
-{70, 41265}, -- Eyesore Blaster 
-{80, 35278}, -- Reinforced Net 
-{100, 33119}, -- Malister's Frost Wand
-```
-These are for friendly units only
-```
-{5, 37727}, -- Ruby Acorn
-{6, 63427}, -- Worgsaw
-{8, 34368}, -- Attuned Crystal Cores
-{10, 32321}, -- Sparrowhawk Net
-{15, 1251}, -- Linen Bandage
-{20, 21519}, -- Mistletoe
-{25, 31463}, -- Zezzak's Shard
-{30, 1180}, -- Scroll of Stamina
-{35, 18904}, -- Zorbin's Ultra-Shrinker
-{40, 34471}, -- Vial of the Sunwell
-{45, 32698}, --Wrangling Rope
-{50, 116139}, -- Haunting Memento
-{60, 32825}, -- Soul Cannon
-{70, 41265}, -- Eyesore Blaster
-{80, 35278}, -- Reinforced Net
-```
-**Example of Use:**
+####Example of Use    
+Say you want a trigger to check if there are 3 or more nameplates in range:
 ```LUA
 function()
     local count = 0
     for i = 1, 40 do
         local unit = "nameplate"..i
         if UnitCanAttack("player", unit) 
-        and IsItemInRange(33278, unit) -- Change the item ID 
+        and WeakAuras.CheckRange(unit, 8, "<=")  
         then
             count = count + 1
         end
