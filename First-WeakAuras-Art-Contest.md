@@ -14,12 +14,12 @@ Do note a few rules:
 * You can submit your artwork for inclusion into WeakAuras in the special art contest channel on the Official WeakAuras Discord. https://discordapp.com/invite/wa2
 * The jury will be recruited from the WeakAuras Discord mod team and will vote on the top artwork.
 * There are prizes, but since the jury is art-challenged keep your hopes low.
- * 10 Amazon €/$/£ 10 Gift Cards distributed among all categories.
+* The prizes are 10 Amazon €/$/£ 10 Gift Cards distributed among all categories.
 
-* If we like your submission:
-* * We'll add to WeakAuras.
-* * This does not imply winning a Amazon Gift Card.
-* * And your artwork will be release under the license of WeakAuras, which is the GPL v2. The GPLv2 is a open source license, which with certain restrictions allows anyone to reuse any parts of WeakAuras.
+If we like your submission:
+* We'll add to WeakAuras.
+* This does not imply winning a Amazon Gift Card.
+* And your artwork will be release under the license of WeakAuras, which is the GPL v2. The GPLv2 is a open source license, which with certain restrictions allows anyone to reuse any parts of WeakAuras.
 
 
 
