@@ -10,7 +10,7 @@ You can submit any textures, sounds or even stop motion textures.
 
 Do note a few rules:
 * The artwork needs to be your own. (It doesn't need to be created specifially for the contest, but you need to be the copyright holder.)
-* The submission period ends on 31. August 2018.
+* The submission period ends on August 31th, 2018.
 * You can submit your artwork for inclusion into WeakAuras in the special art contest channel on the Official WeakAuras Discord. https://discordapp.com/invite/wa2
 * The jury will be recruited from the WeakAuras Discord mod team and will vote on the top artwork.
 
