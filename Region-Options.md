@@ -30,7 +30,7 @@ All used with `aura_env.region:FunctionName()`
 * `SetDurationInfo(duration, expirationTime, static, inverse)`
     * Overrides the current cooldown/progress information of the aura. See [here](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#duration-info) for more.
 * `SetGlow(bool)`
-* `SetIcon(iconIC|iconPath)`
+* `SetIcon(iconID|iconPath)`
     * Used with Icons and the small Icon in Progress Bars. Overrides the `icon` Dynamic Info. `SetTexture()` for Texture auras.
 * `SetInverse(bool)`
     * Reverses the cooldown/progress direction.
