@@ -19,8 +19,7 @@ Prizes
 * 10 Amazon €/$/£ 10 Gift Cards distributed among all artwork.
 * 10 lifetime wago premium subscriptions
 
-If we like your submission:
-* We'll add to WeakAuras.
+If we like your submission, we'll add to WeakAuras:
 * This does not imply winning a Amazon Gift Card.
 * And your artwork will be release under the license of WeakAuras, which is the GPL v2. The GPLv2 is a open source license, which with certain restrictions allows anyone to reuse any parts of WeakAuras.
 
