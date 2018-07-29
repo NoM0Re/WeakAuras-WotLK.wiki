@@ -16,7 +16,7 @@ Do note a few rules:
 
 Prizes
 * There are prizes, but since the jury is art-challenged keep your hopes low.
-* The prizes are 10 Amazon €/$/£ 10 Gift Cards distributed among all categories.
+* The prizes are 10 Amazon €/$/£ 10 Gift Cards distributed among all artwork.
 
 If we like your submission:
 * We'll add to WeakAuras.
