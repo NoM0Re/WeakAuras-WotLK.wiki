@@ -13,6 +13,8 @@ Do note a few rules:
 * The submission period starts on 1. July and ends on 31.July.
 * You can submit your artwork for inclusion into WeakAuras in the special art contest channel on the Official WeakAuras Discord. https://discordapp.com/invite/wa2
 * The jury will be recruited from the WeakAuras Discord mod team and will vote on the top artwork.
+
+Prizes
 * There are prizes, but since the jury is art-challenged keep your hopes low.
 * The prizes are 10 Amazon €/$/£ 10 Gift Cards distributed among all categories.
 
