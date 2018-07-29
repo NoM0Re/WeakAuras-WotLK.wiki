@@ -16,7 +16,8 @@ Do note a few rules:
 
 Prizes
 * There are prizes, but since the jury is art-challenged keep your hopes low.
-* The prizes are 10 Amazon €/$/£ 10 Gift Cards distributed among all artwork.
+* 10 Amazon €/$/£ 10 Gift Cards distributed among all artwork.
+* 10 lifetime wago premium subscriptions
 
 If we like your submission:
 * We'll add to WeakAuras.
