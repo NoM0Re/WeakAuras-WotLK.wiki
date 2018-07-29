@@ -22,6 +22,7 @@ Prizes
 If we like your submission, we'll add to WeakAuras:
 * This does not imply winning a Amazon Gift Card.
 * And your artwork will be release under the license of WeakAuras, which is the GPL v2. The GPLv2 is a open source license, which with certain restrictions allows anyone to reuse any parts of WeakAuras.
+* You retain the copyright to your work.
 
 
 
