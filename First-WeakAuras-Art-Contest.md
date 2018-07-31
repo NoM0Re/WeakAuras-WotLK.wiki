@@ -2,7 +2,7 @@ Announcing the first WeakAuras Art Contest
 
 With Battle for Azeroth on the horizon, the WeakAuras team is running the first ever Art Contest for WeakAuras to update our built-in textures and sounds for the new expansion set.
 
-We aren't looking for artistic masterworks, but to extend our default selection of useful textures and sounds. The artwork should be useful in the context of how WeakAuras is used.
+We aren't looking for artistic masterpieces, but ones to extend our default selection of useful textures and sounds. The artwork should be useful in the context of how WeakAuras is used.
 * For example, sounds are mostly used for notifications, thus short but distinct sounds probably work best.
 * For Textures, those are mostly used to show some progress, which can be either horizontal/vertical or circular.
 
@@ -16,12 +16,12 @@ Do note a few rules:
 
 Prizes
 * 10 Amazon €/$/£ 10 Gift Cards distributed among all artwork.
-* 10 lifetime wago premium subscriptions
+* 10 lifetime wago.io premium subscriptions.
 
-If we like your submission, we'll add to WeakAuras:
+If we like your submission, we'll add it to WeakAuras:
 * This does not imply winning a Amazon Gift Card.
-* And your artwork will be release under the license of WeakAuras, which is the GPL v2. The GPLv2 is a open source license, which with certain restrictions allows anyone to reuse any parts of WeakAuras.
+* Your artwork will be released under the license of WeakAuras, which is the GPL v2. The GPLv2 is a open source license, which with certain restrictions allows anyone to reuse any parts of WeakAuras.
 * You retain the copyright to your work.
 * We'll credit you with your submission inside the WeakAuras source.
 
-We'll celebrate the best submissions and their creators on our twitter and our discord.
+We'll celebrate the best submissions and their creators on our Twitter and Discord.
