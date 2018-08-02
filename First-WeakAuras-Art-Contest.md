@@ -15,7 +15,7 @@ Do note a few rules:
 * The jury will be recruited from the WeakAuras Discord mod team and will vote on the top artwork.
 
 Prizes
-* 10 Amazon €/$/£ 10 Gift Cards distributed among all artwork.
+* 10 Amazon €/$/£ 20 Gift Cards distributed among all artwork.
 * 10 lifetime wago.io premium subscriptions.
 
 If we like your submission, we'll add it to WeakAuras:
