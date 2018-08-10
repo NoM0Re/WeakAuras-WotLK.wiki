@@ -311,7 +311,7 @@ e.g. `UnitIsUnit("player", aura_env.bossUnit[123456].."target")`
 
 ```LUA
 aura_env.GetTriggerState = function(trigger, field, aura, clone)
-    if not clone then clone = aura_env.cloneId end
+    if not clone then clone = "" end
     if not aura then 
         if aura_env.id then
             aura = aura_env.id 
