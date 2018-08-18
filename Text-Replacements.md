@@ -8,14 +8,14 @@ WeakAuras text fields support a certain level of dynamic replacement. These patt
 * `%p` - Progress info. This will have one of two behaviors, depending on the progress type of the aura. If it is timed progress (all buff triggers are timed, for example), then `%p` will be replaced by the remaining duration of the buff. If it is static progress (a health trigger is static, for example), then `%p` will be replaced by the value attribute of the aura's state. `%p` will be formatted according to the selection of the `Remaining time Precision` dropdown menu in the Dispaly Tab. Both Progress and Total (see below) are supplied by the Duration Info of the aura.
 * `%t` - Total Info. In a timed progress aura, this will be the maximum duration of the aura. In a static progress aura, this will be the maximum value that `%p` can take.
 * `%s` - Stacks Info. This can take multiple meanings, depending on precisely what the trigger is set to. Traditionally, it is the number of stacks that a given buff will have, though you can also change that to the number of charges a spell has, or the size of the number in the tooltip of an aura, and a few other things which the the trigger will notify you of if it's available. In a custom trigger, this is supplied by the Stacks Info function, and falls back to the empty string if no value is available.
-* `%c` - Custom function. A new script editbox will appear, which will allow you to write a custom function, and replace the pattern with an arbitrary string. The script should look something like this (as always, remember that you can ignore the values passed in if you don't need them - a simple `function()` header will do if you won't be needing those values):
+* `%c` - Custom function. A new script editbox will appear, which will allow you to write a custom function, and replace the pattern with an arbitrary string. This function can return multiple values, and you choose which one you wish to replace by appending `%c` with a number (so, for example, `%c3` will be replaced by the third value that the function returns). The script should look something like this (as always, remember that you can ignore the values passed in if you don't need them - a simple `function()` header will do if you won't be needing those values):
 ```lua
 function(expirationTime, rawDuration, progress, formatedDuration, name, icon, stacks)
   -- some code
   -- The first two values passed in are the raw values set by the duration info from the trigger(s), and have not been formatted.
   -- The last 5, on the other hand values are precisely the strings that replace %p, %t, %n, %i, and %s, respectively. 
   -- Note that they have already been formatted, so trying to manipulate progress (say, by adding 5 to it) may not have the result you expect.
-  return "whatever string you like"
+  return "some", "strings", "in", "a", "list", "like", "this"
 end
 ```
 ***
