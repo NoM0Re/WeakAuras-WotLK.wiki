@@ -319,11 +319,12 @@ aura_env.GetTriggerState = function(trigger, field, aura, clone)
             return false 
         end
     end
-    return WeakAuras.triggerState[aura] 
-    and WeakAuras.triggerState[aura][trigger-1] 
-    and WeakAuras.triggerState[aura][trigger-1][clone]
-    and (field and WeakAuras.triggerState[aura][trigger-1][clone][field]) 
-    or WeakAuras.triggerState[aura][trigger-1][clone]
+    if WeakAuras.triggerState[aura]
+    and WeakAuras.triggerState[aura][trigger-1]
+    and WeakAuras.triggerState[aura][trigger-1][clone] then
+        return field and WeakAuras.triggerState[aura][trigger-1][clone][field] 
+        or WeakAuras.triggerState[aura][trigger-1][clone]
+    end
 end
 ```
 
