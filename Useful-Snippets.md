@@ -89,9 +89,9 @@ function()
     if plate then
         region:ClearAllPoints()
         region:SetPoint("BOTTOM", plate, "TOP", 0, 0)
-        region:Show()
+        return true
     else
-        region:Hide()
+        return false
     end
 end
 ```
