@@ -24,7 +24,7 @@ can be set by either setting `progressType` to `"static"` or `"timed"`:
 * * `duration = number`: total duration of the bar in seconds
 * `progressType = "static"`
 * * `value = number` 
-* * `total = number`
+  * `total = number`
  
 Other "progress" related fields:
 * `resort = boolean`: Set to true if you want changes to a state's expirationTime to affect the sorting. 
