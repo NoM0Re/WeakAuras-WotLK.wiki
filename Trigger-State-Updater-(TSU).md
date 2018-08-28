@@ -47,7 +47,7 @@ can be added to TSU bars.
 
 _See the example below for how these would be used in an actual trigger_
 
-***Tooltips***
+***Tooltips***    
 TSU triggers have the "Tooltip on Mouseover" option available by default in the Display tab. However you need to provide specific information in the state in order for the tooltip you want to show. With that option ticked you need to use:    
 * `spellId = number`: To show a spell's tooltip    
 * `itemId = number` : To show an item's tooltip    
@@ -61,7 +61,7 @@ A `spellId` or `itemId` is enough to show the tooltip for those spells/items. To
 The only other thing to mention in the `state` settings is that you can add your own fields to the state. These won't be processed by WeakAuras or have any effect in themselves but it attaches some info to that state that you can use in various ways. 
 * `customField = value`
 
-##Custom Variables##
+## Custom Variables ##
 
 A code block is available below the trigger function on a TSU function and this allows us to specify state fields in the Conditions tab. It is also used to specify whether the trigger will be using any Overlays, enabling colour-pickers for the Overlays in the Display tab. 
 
@@ -78,14 +78,12 @@ If you want to include "standard" conditions from your TSU clones then you can s
 expirationTime = true,
 stacks = true,
 ```
-
 ****Custom Conditions:****    
 To include your own custom state fields in the Conditions settings you need to tell WA the type of variable that field represents. The options are "bool", "string", "number". 
 ```LUA
 var1 = "bool"
 var2 = "number"
 ```
-
 ****Complex Custom Conditions:****    
 Instead of simply setting the type of variable you can use a table to set a display name. You would also use this table to access the "select" Condition type. The "select" type lets you define a series of optional values which will appear as a dropdown selection. These should be defined in a table with each `key` being the value set on the state and the `value` being what should be visible to users in Conditions. 
 ```LUA
@@ -103,7 +101,6 @@ var2 = {
     }
 }
 ```
-
 All these approaches to settings can be mixed and matched as you need.    
 ****A Full Example:****
 ```LUA
