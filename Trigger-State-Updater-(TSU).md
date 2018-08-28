@@ -129,7 +129,7 @@ expirationTime = true,
 stacks = true,
 ```
 ****Custom Conditions:****    
-To include your own custom state fields in the Conditions settings you need to tell WA the type of variable that field represents. The options are "bool", "string", "number". 
+To include your own custom state fields in the Conditions settings you need to tell WA the type of variable that field represents. The options are `"bool"`, `"string"`, `"number"`. 
 ```LUA
 var1 = "bool"
 var2 = "number"
