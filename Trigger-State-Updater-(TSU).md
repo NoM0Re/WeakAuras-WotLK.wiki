@@ -20,10 +20,10 @@ When creating your `state` subTable in `allstates` the following settings can be
 ***Progress information*** 
 can be set by either setting `progressType` to `"static"` or `"timed"`:
 * `progressType = "timed"`
-* * `expirationTime = number`: relative to `GetTime()`
-* * `duration = number`: total duration of the bar in seconds
+  * `expirationTime = number`: relative to `GetTime()`
+  * `duration = number`: total duration of the bar in seconds
 * `progressType = "static"`
-* * `value = number` 
+  * `value = number` 
   * `total = number`
  
 Other "progress" related fields:
@@ -33,14 +33,14 @@ Other "progress" related fields:
 ***Overlays***
 can be added to TSU bars.
 * `additionalProgress = table`: This is a more complex field than the others but allows you to create "Overlays" on bars that you make using TSU.
-* * The `additionalProgress` table can have as many index-keyed subTables as you like. Each of those subTables contains the positional info for that overlay. 
-* * * `min = number`
-* * * `max = number`  
+  * The `additionalProgress` table can have as many index-keyed subTables as you like. Each of those subTables contains the positional info for that overlay. 
+    * `min = number`
+    * `max = number`  
 
 `min` and `max` go together as a pair. Their values should be relative to the main bar's total/duration. They define the left and right point of the overlay on the bar. 
-* * * `direction` = string`
-* * * `width = `number`
-* * * `offset = number`
+    * `direction` = string`
+    * `width = `number`
+    * `offset = number`
 
 `direction` and `width` go together as a pair and define the position of the Overlay relative to the moving edge of the bar. `direction` should be either `"forward"` or `"backward"`, dictating whether the Overlay will go ahead or behind the moving edge. `width` is a number relative to the total/duration.    
 `offset` is optional but can only be used with `direction` and `width` and is a simple offset from the bar's moving edge.    
@@ -52,8 +52,8 @@ TSU triggers have the "Tooltip on Mouseover" option available by default in the 
 * `spellId = number`: To show a spell's tooltip    
 * `itemId = number` : To show an item's tooltip    
 * `unit = string` : a valid unitID    
-* * `unitBuffIndex = number` : To show the tooltip for a specific buff on the specified unit.    
-* * `unitDebuffIndex = number` : To show the tooltip for a specific debuff on the specified unit.    
+  * `unitBuffIndex = number` : To show the tooltip for a specific buff on the specified unit.    
+  * `unitDebuffIndex = number` : To show the tooltip for a specific debuff on the specified unit.    
 
 A `spellId` or `itemId` is enough to show the tooltip for those spells/items. To show a buff/debuff both the `unit` and the index must be given. _The buff/debuff "index" is not the spellID of the buff but the index!_
 
