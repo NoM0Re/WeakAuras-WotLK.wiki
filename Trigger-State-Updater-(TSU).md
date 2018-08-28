@@ -47,6 +47,18 @@ can be added to TSU bars.
 
 _See the example below for how these would be used in an actual trigger_
 
+***Tooltips***
+TSU triggers have the "Tooltip on Mouseover" option available by default in the Display tab. However you need to provide specific information in the state in order for the tooltip you want to show. With that option ticked you need to use:    
+* `spellId = number`: To show a spell's tooltip    
+or    
+* `itemId = number` : To show an item's tooltip    
+or    
+* `unit = string` : a valid unitID    
+and     
+* * `unitBuffIndex = number` : To show the tooltip for a specific buff on the specified unit.    
+or    
+* * `unitDebuffIndex = number` : To show the tooltip for a specific debuff on the specified unit.
+
 ***Custom fields***    
 The only other thing to mention in the `state` settings is that you can add your own fields to the state. These won't be processed by WeakAuras or have any effect in themselves but it attaches some info to that state that you can use in various ways. 
 * `customField = value`
