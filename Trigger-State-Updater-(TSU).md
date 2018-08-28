@@ -61,6 +61,72 @@ A `spellId` or `itemId` is enough to show the tooltip for those spells/items. To
 The only other thing to mention in the `state` settings is that you can add your own fields to the state. These won't be processed by WeakAuras or have any effect in themselves but it attaches some info to that state that you can use in various ways. 
 * `customField = value`
 
+##Custom Variables##
+
+A code block is available below the trigger function on a TSU function and this allows us to specify state fields in the Conditions tab. It is also used to specify whether the trigger will be using any Overlays, enabling colour-pickers for the Overlays in the Display tab. 
+
+The code block doesn't expect a function like most code blocks in WA. All we're doing is defining a table, so the info you give it will be enclosed inside `{ }` and the various settings we set are fields on that table. 
+
+***Overlays***    
+`additionalProgress = number` : This number sets how many Colour-pickers should be added to the Display tab and should, of course, be set to the maximum number of additionalProgress tables you will be using in your trigger. 
+
+***Conditions***    
+Conditions can be set in slightly different ways depending on the complexity required.    
+****Standard Conditions:****    
+If you want to include "standard" conditions from your TSU clones then you can simple decalre them to be true:
+```LUA
+expirationTime = true,
+stacks = true,
+```
+
+****Custom Conditions:****    
+To include your own custom state fields in the Conditions settings you need to tell WA the type of variable that field represents. The options are "bool", "string", "number". 
+```LUA
+var1 = "bool"
+var2 = "number"
+```
+
+****Complex Custom Conditions:****    
+Instead of simply setting the type of variable you can use a table to set a display name. You would also use this table to access the "select" Condition type. The "select" type lets you define a series of optional values which will appear as a dropdown selection. These should be defined in a table with each `key` being the value set on the state and the `value` being what should be visible to users in Conditions. 
+```LUA
+var1 = {
+    display = "my var name",
+    type = "string"
+}
+var2 = {
+    display = "var2",
+    type = "select",
+    values = {
+        ["yes"] = "yes", 
+        ["no"] = "no", 
+        ["maybe"] = "maybe"
+    }
+}
+```
+
+All these approaches to settings can be mixed and matched as you need.    
+****A Full Example:****
+```LUA
+{
+    additionalProgress = 1,
+    
+    expirationTime = true,
+    stacks = true,
+    
+    unit = "string",
+    
+    var3 = {
+        display = "colour",
+        type = "select",
+        values = {
+            [1] = "red",
+            [2] = "blue",
+            [3] = "green",
+        }
+    }
+}
+```
+
 ### Example Trigger Function ###
 
 This simple example aims to make a cast bar for any group members that cast a specific spell.
@@ -151,23 +217,6 @@ for _, state in pairs(allstates) do
     state.changed = true;
 end
 ```
-
-***More on Overlays***
-
-With the Overlays you want to see defined in the state table, you still need to be able to set the colour for those Overlays. In the default Overlays, like Absorb on a Health trigger, you can set the colour using a Colour Picker in the Display tab. To activate Colour Pickers for the TSU Overlays you need to have your trigger react to the WA-fired event "OPTIONS" and set a state with the right number of `additionalProgress` subTables. 
-
-This may be "forced" in by adding this snippet to your trigger:
-```
-if event == "OPTIONS" then 
-    allstates[""] = {
-        additionalProgress = {
-            {},{},{} -- a blank table for each Overlay Colour Picker you want to make
-        }
-    } 
-    return true 
-end
-```
-However, depending on your trigger you may not even need to do this. Just think of an extra event being fired through your code as you click [Accept] and close the code block, if any returned states carry additionalProgress info then the Display options will be added.  
 
 To set Overlay Colours in code you can to run the function:
 `aura_env.region:SetOverlayColor(additionalProgressKey, r, g, b, a)`
