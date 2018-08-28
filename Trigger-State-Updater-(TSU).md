@@ -61,6 +61,56 @@ A `spellId` or `itemId` is enough to show the tooltip for those spells/items. To
 The only other thing to mention in the `state` settings is that you can add your own fields to the state. These won't be processed by WeakAuras or have any effect in themselves but it attaches some info to that state that you can use in various ways. 
 * `customField = value`
 
+### Example Trigger Function ###
+
+This simple example aims to make a cast bar for any group members that cast a specific spell.
+It would use `custom - event - COMBAT_LOG_EVENT_UNFILTERED` for the trigger settings and the following in the trigger: 
+```lua
+function(allstates, event, _, subEvent, _, _, sourceName, _, _, _, _, _, _, spellID)
+    if subEvent == "SPELL_CAST_START"
+    and UnitExists(sourceName) 
+    and spellID == 123456 
+    -- Is the combat log event one we care about?
+    -- UnitExists(sourceName) is a quick way to see if the caster is in our group 
+    --     since unit names are also unitIDs for group members.
+    then
+        local name, _, _, icon, startMS, endMS = UnitCastingInfo(sourceName)
+        -- We gather the info we need
+        if name then -- quick nil check
+            -- calculate the duration info we'll need
+            local duration = (endMS - startMS) / 1000
+            local expiration = endMS / 1000
+            -- and this is the TSU bit! 
+            -- We're making a new subTable in `allstates` using the sourceName as the table key.
+            allstates[sourceName] = {
+                show = true,
+                changed = true,
+                progressType = "timed",
+                duration = duration,
+                expirationTime = expiration,
+                name = name,
+                icon = icon,
+                caster = sourceName,
+                autoHide = true,
+                additionalProgress = {
+                    {
+                        min = 0,
+                        max = 20
+                    },
+                    {
+                        direction = "forward",
+                        width = 50,
+                        offset = 20
+                    },
+                }
+            }
+        end
+    end
+    return true
+    -- and once we return true, WA will process the additions to `allstates` and create the new clone. 
+end
+```
+
 ## Custom Variables ##
 
 A code block is available below the trigger function on a TSU function and this allows us to specify state fields in the Conditions tab. It is also used to specify whether the trigger will be using any Overlays, enabling colour-pickers for the Overlays in the Display tab. 
@@ -124,55 +174,6 @@ All these approaches to settings can be mixed and matched as you need.
 }
 ```
 
-### Example Trigger Function ###
-
-This simple example aims to make a cast bar for any group members that cast a specific spell.
-It would use `custom - event - COMBAT_LOG_EVENT_UNFILTERED` for the trigger settings and the following in the trigger: 
-```lua
-function(allstates, event, _, subEvent, _, _, sourceName, _, _, _, _, _, _, spellID)
-    if subEvent == "SPELL_CAST_START"
-    and UnitExists(sourceName) 
-    and spellID == 123456 
-    -- Is the combat log event one we care about?
-    -- UnitExists(sourceName) is a quick way to see if the caster is in our group 
-    --     since unit names are also unitIDs for group members.
-    then
-        local name, _, _, icon, startMS, endMS = UnitCastingInfo(sourceName)
-        -- We gather the info we need
-        if name then -- quick nil check
-            -- calculate the duration info we'll need
-            local duration = (endMS - startMS) / 1000
-            local expiration = endMS / 1000
-            -- and this is the TSU bit! 
-            -- We're making a new subTable in `allstates` using the sourceName as the table key.
-            allstates[sourceName] = {
-                show = true,
-                changed = true,
-                progressType = "timed",
-                duration = duration,
-                expirationTime = expiration,
-                name = name,
-                icon = icon,
-                caster = sourceName,
-                autoHide = true,
-                additionalProgress = {
-                    {
-                        min = 0,
-                        max = 20
-                    },
-                    {
-                        direction = "forward",
-                        width = 50,
-                        offset = 20
-                    },
-                }
-            }
-        end
-    end
-    return true
-    -- and once we return true, WA will process the additions to `allstates` and create the new clone. 
-end
-```
 ### State Table Keys ###
 
 Controlling the table key you use when you create a state gives control over how States are altered, overwritten, or when more clones are made.     
