@@ -74,7 +74,7 @@ function(allstates, event, _, subEvent, _, _, sourceName, _, _, _, _, _, _, spel
     -- UnitExists(sourceName) is a quick way to see if the caster is in our group 
     --     since unit names are also unitIDs for group members.
     then
-        local name, _, _, icon, startMS, endMS = UnitCastingInfo(sourceName)
+        local name, _, icon, startMS, endMS = UnitCastingInfo(sourceName)
         -- We gather the info we need
         if name then -- quick nil check
             -- calculate the duration info we'll need
