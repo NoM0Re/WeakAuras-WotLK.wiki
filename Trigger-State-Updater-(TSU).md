@@ -27,7 +27,7 @@ can be set by either setting `progressType` to `"static"` or `"timed"`:
   * `total = number`
  
 Other "progress" related fields:
-* `resort = boolean`: Set to true if you want changes to a state's expirationTime to affect the sorting. 
+* `resort = boolean`: Set to true if you want changes to a state's `index` (or `expirationTime` if no `index`) to affect the sorting. 
 * `autoHide = boolean`: Set to `true` to make the display automatically hide after `expirationTime`.
 
 ***Overlays***
