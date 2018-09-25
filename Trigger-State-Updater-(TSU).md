@@ -38,6 +38,7 @@ can be added to TSU bars.
     * `max = number`      
 
 `min` and `max` go together as a pair. Their values should be relative to the main bar's total/duration. They define the left and right point of the overlay on the bar.     
+
     * `direction` = string`    
     * `width = `number`    
     * `offset = number`    
