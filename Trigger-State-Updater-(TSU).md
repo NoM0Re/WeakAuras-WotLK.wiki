@@ -31,18 +31,18 @@ Other "progress" related fields:
 * `autoHide = boolean`: Set to `true` to make the display automatically hide after `expirationTime` is passed.
 
 ***Overlays***
-can be added to TSU bars.
-* `additionalProgress = table`: This is a more complex field than the others but allows you to create "Overlays" on bars that you make using TSU.
-  * The `additionalProgress` table can have as many index-keyed subTables as you like. Each of those subTables contains the positional info for that overlay. 
-    * `min = number`
-    * `max = number`  
+can be added to TSU bars.    
+* `additionalProgress = table`: This is a more complex field than the others but allows you to create "Overlays" on bars that you make using TSU.    
+  * The `additionalProgress` table can have as many index-keyed subTables as you like. Each of those subTables contains the positional info for that overlay.     
+    * `min = number`    
+    * `max = number`      
 
-`min` and `max` go together as a pair. Their values should be relative to the main bar's total/duration. They define the left and right point of the overlay on the bar. 
-    * `direction` = string`
-    * `width = `number`
-    * `offset = number`
+`min` and `max` go together as a pair. Their values should be relative to the main bar's total/duration. They define the left and right point of the overlay on the bar.     
+    * `direction` = string`    
+    * `width = `number`    
+    * `offset = number`    
 
-`direction` and `width` go together as a pair and define the position of the Overlay relative to the moving edge of the bar. `direction` should be either `"forward"` or `"backward"`, dictating whether the Overlay will go ahead or behind the moving edge. `width` is a number relative to the total/duration.    
+`direction` and `width` go together as a pair and define the position of the Overlay relative to the moving edge of the bar. `direction` should be either `"forward"` or `"backward"`, dictating whether the Overlay will go ahead or behind the moving edge. `width` is a number relative to the total/duration.        
 `offset` is optional but can only be used with `direction` and `width` and is a simple offset from the bar's moving edge.    
 
 _See the example below for how these would be used in an actual trigger_
