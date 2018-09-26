@@ -80,12 +80,18 @@ For **Custom Stack Info** a number must be returned.
 ## Custom Overlays
 Custom Overlays can be added to custom triggers in the trigger tab in a similar way to a trigger's other Dynamic Info. When you make a custom trigger there will be a button in the trigger settings called "Add Overlay". When pressed this will create a custom function box for that overlay and create a Colour Picker for the Overlay in the Display tab. You can press this button multiple times to create multiple Overlays, each will have their own custom function and Colour Picker. 
 
-The Custom Overlay function always expects 2 returns but can be in two formats. 
+The Custom Overlay function expects returns in one of two formats. 
 
-The first is simply a left and right point for the overlay. The values given for these points should be relative to the Duration Info's `total` (static) or `duration` (timed) value. 
-For example, on a 20 second timer, if you wanted an Overlay to show the final 5 seconds you would use `return 0, 5`.
-On a Mana Bar if you wanted to show the top 200k then you might use `return UnitPowerMax("player")-200000, UnitPowerMax("player")`
+The first is simply a left and right point for the overlay. The values given for these points should be relative to the Duration Info's `total` (static) or `duration` (timed) value.     
+For example, on a 20 second timer, if you wanted an Overlay to show the final 5 seconds you would use     
+```return 0, 5```    
+On a Mana Bar if you wanted to show the top 200k then you might use    
+```return UnitPowerMax("player")-200000, UnitPowerMax("player")```
 
-The other way to use Overlays is to have the Overlay section attached to the moving edge of the progress. Two values are still expected but the first should be a string, either `"forward"` or `"backward"`. "forward" showing in front of the progress, "backward" behind. The second value should be a width for the Overlay, relative to the Duration Info in the same way as above. 
-For example, if you want to show a second of time on a timed bar you would use `return "backward", 1`
+The second way to use Overlays is to have the Overlay section anchored to the moving edge of the progress. Three values are expected: 
+* The first should be a string, either `"forward"` or `"backward"`.     
+"forward" showing in front of the progress, "backward" behind. 
+* The second value should be a width for the Overlay, relative to the Duration Info in the same way as above.     
+For example, if you want to show a second of time on a timed bar you would use `return "backward", 1`    
 If you wanted to show 100k mana over your current mana value then you'd use `return "forward", 100000`
+* The third value should be the offset. This value is also relative to the bar's total duration and sets the Overlay away from the moving edge of the bar by the given amount.
