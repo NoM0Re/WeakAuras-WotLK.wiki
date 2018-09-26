@@ -27,7 +27,7 @@ can be set by either setting `progressType` to `"static"` or `"timed"`:
   * `total = number`
  
 Other "progress" related fields:
-* `resort = boolean`: Set to true if you want changes to the states to be reflected in the container group's sorting. 
+* `resort = boolean`: Set to true if you want changes to the states to be reflected in the container group's sorting. This needs to be reset along with resetting `changed` upon any changes to the index or expiration. 
 * `autoHide = boolean`: Set to `true` to make the display automatically hide after `expirationTime` is passed.
 
 ***Overlays***
