@@ -160,12 +160,8 @@ Honourable mentions for range checking go to:
 This snippet is for use in a custom text function and will return a player name with class colouring.
 ```LUA
 function()
-    if aura_env.state and aura_env.state.sourceName then
-        if UnitExists(aura_env.state.sourceName) then
-            local _, class = UnitClass(aura_env.state.sourceName)
-            local colour = select(4, GetClassColor(class))
-            return WrapTextInColorCode(aura_env.state.sourceName, colour)
-        end
+    if aura_env.state and aura_env.state.sourceName and UnitExists(aura_env.state.sourceName) then
+        return WA_ClassColorName(aura_env.state.sourceName)
     end
 end
 ```    
@@ -260,12 +256,6 @@ Paste the following into `Actions - On Init - Custom` and adjust the 4 values in
 ```LUA
 aura_env.region.cooldown:SetSwipeTexture([[Interface\AddOns\WeakAuras\Media\Textures\Square_White]])
 aura_env.region.cooldown:SetSwipeColor(0.17,0,0,0.8)
-```
-### Colouring text based on class
-This will edit the text to be class coloured. Replace unit with a valid UnitID and text with whatever you wish to be coloured
-```lua
-local col = RAID_CLASS_COLORS[select(2, UnitClass(unit))].colorStr
-return WrapTextInColorCode(text, col)
 ```
 
 ### Adding an additional centre text to a Progress Bar
