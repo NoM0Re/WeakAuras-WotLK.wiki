@@ -82,12 +82,14 @@ Custom Overlays can be added to custom triggers in the trigger tab in a similar 
 
 The Custom Overlay function expects returns in one of two formats. 
 
+#### Absolute
 The first is simply a left and right point for the overlay. The values given for these points should be relative to the Duration Info's `total` (static) or `duration` (timed) value.     
-For example, on a 20 second timer, if you wanted an Overlay to show the final 5 seconds you would use     
+For example, on a 20 second timer, if you wanted an Overlay to show the final 5 seconds you would use:     
 ```return 0, 5```    
-On a Mana Bar if you wanted to show the top 200k then you might use    
+On a Mana Bar if you wanted to show the top 200k then you might use:    
 ```return UnitPowerMax("player")-200000, UnitPowerMax("player")```
 
+#### Relative
 The second way to use Overlays is to have the Overlay section anchored to the moving edge of the progress. Three values are expected: 
 * The first should be a string, either `"forward"` or `"backward"`.     
 "forward" showing in front of the progress, "backward" behind. 
