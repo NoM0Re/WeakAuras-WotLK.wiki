@@ -2,9 +2,9 @@ All elements within the WoW interface are called frames. These frames can contai
 
 Each WeakAura contains one or more regions. Most of the options available to these regions are included in the WeakAuras interface, but advanced users can tweak additional settings or change things dynamically through custom code.
 
-All regions can be accessed from within the Aura with `aura_env.region` or from outside with `WeakAuras.regions["aura name"].region`. 
+All regions can be accessed from within the Aura with `aura_env.region` or from outside with `WeakAuras.GetRegion(id, cloneId)`. 
 
-Note: WeakAuras.regions["aura name"].region is a internal data structure of WeakAuras, it might change in future versions and you might get strange results for some calls.
+Note: You may see some auras which access `WeakAuras.regions`. This is a internal data structure of WeakAuras and is subject to change without prior warnings. Use `GetRegion` as a mildly safer alternative.
 
 ## Some Basic Examples
 ```lua
