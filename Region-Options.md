@@ -26,6 +26,7 @@ All used with `aura_env.region:FunctionName()`
   * Main colour output of the aura. Icon colour for Icons, bar colour for Progress Bars, etc.
 * `SetAnchor(anchorPoint, relativeTo, relativePoint)`
 * `SetOffset(x,y)`
+* `SetOffsetAnim(x,y)`
 * `SetDesaturated(bool)`
 * `SetDurationInfo(duration, expirationTime, static, inverse)`
     * Overrides the current cooldown/progress information of the aura. See [here](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#duration-info) for more.
