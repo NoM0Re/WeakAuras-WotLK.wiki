@@ -1,3 +1,4 @@
+# The Contest is now over! Thanks to everyone who participated!
 Announcing the first WeakAuras Art Contest
 
 With Battle for Azeroth on the horizon, the WeakAuras team is running the first ever Art Contest for WeakAuras to update our built-in textures and sounds for the new expansion set.
