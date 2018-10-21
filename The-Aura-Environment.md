@@ -13,8 +13,8 @@ To use `aura_env` for your own variables, simply assign it as a prefix to your v
 ```Lua
 --Custom Trigger Function
 function()
-    -- Select the icon for either Moonkin form or Bear form.
-    aura_env.icon = select(3, UnitBuff("player", "Moonkin Form")) or select(3, UnitBuff("player", "Bear Form"))
+    -- Select the icon for either Moonkin form or Bear form.   
+    aura_env.icon = select(2, AuraUtil.FindAuraByName("Moonkin Form","player")) or select(2, AuraUtil.FindAuraByName("Bear form","player"))
     return aura_env.icon -- If an icon is present, this will return true.
 end
 
