@@ -67,15 +67,24 @@ The most commonly useful part of this table is the `triggers` table. The current
             
 For example, `WeakAuras.triggerState[aura_env.id].triggers[3]` returns `true` if the third trigger in the WeakAura is active. 
 
+### `WeakAuras.GetActiveConditions(aura_env.id,aura_env.cloneId)`
+
+Very similar to the "triggers" table mentioned above, but this function returns a table containing booleans for each Condition your Aura contains. 
+
+For example,
+```LUA
+local conditions = WeakAuras.GetActiveConditions(aura_env.id,aura_env.cloneId)
+if conditions[2] and not conditions[3] then
+```
+This would run the following code if the second Condition on the Aura were active while the third was not. 
+
 ### `WeakAuras.CurrentEncounter`
 `WeakAuras.CurrentEncounter` is a table that holds some encounter information for a fight. You can access the information via the following internal variables:
 * `id = encounter_id`
 * `zone_id = ZoneMapID`
 * `boss_guids = {}`
 
-
 ***
-
 
 ## Functions
 
@@ -101,6 +110,9 @@ else
     --Do normal code when the options is not open.
 end
 ```
+
+### `WeakAuras.GetNumSetItemsEquipped(setID)`
+If given a valid [setID](https://www.wowhead.com/item-sets) then it will return the number of items from that set that are currently equipped. 
 
 ### `WeakAuras.GetAuraTooltipInfo()`
 `WeakAuras.GetAuraTooltipInfo()` is a function within WeakAuras that parses an aura's (buff/debuff) tooltip to fetch information that can otherwise be difficult to acquire. 
