@@ -20,7 +20,7 @@
 * [Custom Animation Functions](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions)
 * [Editing Aura Regions](https://github.com/WeakAuras/WeakAuras2/wiki/Editing-Aura-Regions)
 * [Custom Actions](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Actions)
-* [Trigger State Updater (TSU)](https://github.com/WeakAuras/WeakAuras2/wiki/Trigger-State-Updater-(TSU)) (Custom cloning Aura)
+* [Trigger State Updater (TSU)](https://github.com/WeakAuras/WeakAuras2/wiki/Trigger-State-Updater-(TSU)) (Custom cloning Auras)
 
 ##### Related
 
