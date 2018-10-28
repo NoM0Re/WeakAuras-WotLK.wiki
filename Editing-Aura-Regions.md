@@ -1,10 +1,8 @@
-All elements within the WoW interface are called frames. These frames can contain regions; each region contains a piece of displayed content. It's important to note that content within a region can not have mixed formatting; any formatting you do is applied to the region as a whole, not pieces of the content.
+"Region" is a general term in the WoW UI for a type of frame that can hold content. On this page, however, "Region" will refer specifically to the base frame of any Aura. For the most part WeakAuras provides settings in its config for changes you might want to make to Aura regions or their child frames, but advanced users can tweak additional settings or change things dynamically through custom code. It should be noted that doing so is moving out of "supported" uses of WeakAuras, so there can be no guarantee that changes made in future development won't affect work you do. 
 
-Each WeakAura contains one or more regions. Most of the options available to these regions are included in the WeakAuras interface, but advanced users can tweak additional settings or change things dynamically through custom code.
+All regions can be accessed from within the Aura with `aura_env.region` (which will return the specific clone region if called from code within a clone) or from outside with `WeakAuras.GetRegion(id, cloneId)`. 
 
-All regions can be accessed from within the Aura with `aura_env.region` or from outside with `WeakAuras.GetRegion(id, cloneId)`. 
-
-Note: You may see some auras which access `WeakAuras.regions`. This is a internal data structure of WeakAuras and is subject to change without prior warnings. Use `GetRegion` as a mildly safer alternative.
+_Note: You may see some auras which access `WeakAuras.regions`. This is a internal data structure of WeakAuras and is subject to change without prior warnings. Use `GetRegion` as a mildly safer alternative._
 
 ## Some Basic Examples
 ```lua
@@ -18,7 +16,7 @@ aura_env.region:SetHeight(150)
 aura_env.region:SetSize(100, 150)
 ```
 
-## Common/important Region functions
+## Common/useful Region functions
 
 All used with `aura_env.region:FunctionName()`
 
