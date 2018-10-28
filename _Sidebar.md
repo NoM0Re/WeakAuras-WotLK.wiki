@@ -24,4 +24,4 @@
 
 ##### Related
 
-* [Live Help](https://discord.gg/wa2) - This is the official WeakAuras Discord (chat). It contains masses of resources as well as many experienced WeakAuras users who are happy to help and share their knowledge.
+* [Live Help (Discord server)](https://discord.gg/wa2)
