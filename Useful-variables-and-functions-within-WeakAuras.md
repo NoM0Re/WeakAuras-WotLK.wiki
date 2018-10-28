@@ -61,8 +61,10 @@ _The rest of this article covers elements of WeakAuras that were not specificall
 
 `WeakAuras.triggerState[aura_env.id]`     
 The `triggerState` table for each Aura contains all the state information for the triggers in an Aura, including any clone states they might carry.     
+
 `WeakAuras.triggerState[aura_env.id].triggers`        
-The most commonly useful part of this table is the `triggers` table. The current status of each of the Aura's triggers are saved in this table as a Boolean (true/false) value.            
+The most commonly useful part of this table is the `triggers` table. The current status of each of the Aura's triggers are saved in this table as a Boolean (true/false) value.
+            
 For example, `WeakAuras.triggerState[aura_env.id].triggers[3]` returns `true` if the third trigger in the WeakAura is active. 
 
 ### `WeakAuras.CurrentEncounter`
