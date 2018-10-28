@@ -136,7 +136,7 @@ function()
     return IsItemInRange(33278, "target")
 end
 ```
-####Example of Use    
+#### Example of Use    
 Say you want a trigger to check if there are 3 or more nameplates in range:
 ```LUA
 function()
