@@ -6,8 +6,8 @@ With WoW API 8.0's change to the way auras (buffs / debuffs) can be queried, Wea
 
 #### Buff/debuff querying
 
-`WA_GetUnitAura(unit, spell, filter)`
-`WA_GetUnitBuff(unit, spell, filter)`
+`WA_GetUnitAura(unit, spell, filter)`    
+`WA_GetUnitBuff(unit, spell, filter)`    
 `WA_GetUnitDebuff(unit, spell, filter)`
 
 ##### Args
