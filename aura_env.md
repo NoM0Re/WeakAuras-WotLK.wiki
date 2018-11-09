@@ -1,5 +1,5 @@
 ### `aura_env`
-`aura_env` is a built-in local table at the top of each aura declaration. This table allows you to set variables that are local to the entire aura it is in. This essentially allows you to make 'global' variables that other functions in your aura can access while also hiding the information from other auras.
+`aura_env` is a built-in local table at the top of each aura declaration. Variables declared in this table will have their scope limited to the containing aura. `aura_env` can be accessed as global variables by functions within the current aura while remaining invisible to other auras.
 
 To use `aura_env` for your own variables, simply assign it as a prefix to your variable name. An example of its use would be:
 ```Lua
