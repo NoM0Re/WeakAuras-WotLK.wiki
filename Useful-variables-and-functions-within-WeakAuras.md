@@ -127,3 +127,43 @@ If given a valid [setID](https://www.wowhead.com/item-sets) then it will return 
 * tooltipText - All the text in the main area of the tooltip.    
 * debuffType - Curse, Disease, Magic, Poison if applicable.    
 * tooltipSize - In most cases this will be the most useful value. The function strips out other text and returns the main number value on the tooltip. 
+
+### Custom Glows
+Custom glow functions are contained within a library. To access the library use:
+`local LCG = LibStub("LibCustomGlow-1.0")`
+#### Pixel Glow
+`LCG.PixelGlow_Start(frame[, color[, N[, frequency[, length[, th[, xOffset[, yOffset[, border[ ,key]]]]]]]])`
+##### Aurguments
+* frame - target frame to set glowing;
+* color - {r,g,b,a}, color of lines and opacity, from 0 to 1. Defaul value is {0.95, 0.95, 0.32, 1};
+* N - number of lines. Defaul value is 8;
+* frequency - frequency, set to negative to inverse direction of rotation. Default value is 0.25;
+* length - length of lines. Default value depends on region size and number of lines;
+* th - thickness of lines. Default value is 2;
+* xOffset,yOffset - offset of glow relative to region border;
+* border - set to true to create border under lines;
+* key - key of glow, allows for multiple glows on one frame;
+To stop glow with set `key` use `LCG.PixelGlow_Stop(frame[, key])`
+
+#### Autocast Shine
+`LCG.AutoCastGlow_Start(frame[, color[, N[, frequency[, scale[, xOffset[, yOffset[, key]]]]]]])`
+##### Aurguments
+* frame - target frame to set glowing;
+* color - {r,g,b,a}, color of particles and opacity, from 0 to 1. Defaul value is {0.95, 0.95, 0.32, 1};
+* N - number of particle groups. Each group contains 4 particles. Defaul value is 4;
+* frequency - frequency, set to negative to inverse direction of rotation. Default value is 0.125;
+* scale - scale of particles;
+* xOffset,yOffset - offset of glow relative to region border;
+* key - key of glow, allows for multiple glows on one frame;
+To stop glow with set `key` use `LCG.AutoCastGlow_Stop(frame[, key])`
+
+#### Action Button Glow
+This glow looks like the default glow
+`LCG.ButtonGlow_Start(frame[, color[, frequency]]])`
+##### Arguments
+* frame - target frame to set glowing;
+* color - {r,g,b,a}, color of glow and opacity, from 0 to 1. Defaul value is {0.95, 0.95, 0.32, 1};
+* frequency - frequency. Default value is 0.125;
+To stop glow use `LCG.ButtonGlow_Stop(frame)`
+
+
