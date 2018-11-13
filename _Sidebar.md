@@ -14,6 +14,7 @@
 
 ##### Custom Stuff
 
+* **New!** [Custom Options](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Options)
 * [Custom Triggers](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Triggers)
 * [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env)
 * [Useful Variables and Functions within WeakAuras](https://github.com/WeakAuras/WeakAuras2/wiki/Useful-variables-and-functions-within-WeakAuras)
