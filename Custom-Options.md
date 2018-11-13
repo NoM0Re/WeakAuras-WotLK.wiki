@@ -6,42 +6,42 @@ WeakAuras version 2.10 and later supports custom option panels. This allows auth
 
 ## Author Mode
 
-To begin making your own options, open `WeakAuras Options` to the aura you wish to add custom options, click on the `Custom Options` tab, and then click on `Enter Author Mode` to enter Author Mode. In Author Mode, you will be presented with a list of options which you can edit to suit your needs. At first, you will only have the ability to Enter User Mode, or Add an Option. Enter User Mode toggles back into User Mode, while Add Option ... *adds* an option. The first option you add will look something like this in Author Mode:
+To begin making your own options, open `WeakAuras Options` to the aura you wish to add custom options, click on the `Custom Options` tab, and then click on `Enter Author Mode` to enter `Author Mode`. In `Author Mode`, you will be presented with a list of options which you can edit to suit your needs. At first, you will only have the ability to `Enter User Mode`, or `Add Option`. `Enter User Mode` toggles back into `User Mode`, while `Add `Option` ... *adds* an option. The first option you add will look something like this in `Author Mode`:
 
 ![babbys_first_option](https://i.imgur.com/KAmVL15.png)
 
 ### Option Controls
 
-Each of these controls will change how the option is rendered and behaves while in User Mode. Since a comprehensive User Mode option panel generally takes a lot of options to create, there are some basic Quality of Life style controls in the header, which you can see at the top of the above image:
+Each of these controls will change how the option is rendered and behaves while in `User Mode`. Since a comprehensive `User Mode` option panel generally takes a lot of options to create, there are some basic Quality of Life style controls in the header, which you can see at the top of the above image:
 
 - The chevron on the left of the Title is a toggle button, which will collapse the option entry for ease of navigation. While collapsed, only the option header is visible.
-- The up and down arrows will move the option up and down, respectively. The order of the options in Author Mode determines the order in which they are shown in User Mode, so you can use this to fine tune the design of your options panel.
+- The up and down arrows will move the option up and down, respectively. The order of the options in `Author Mode` determines the order in which they are shown in `User Mode`, so you can use this to fine tune the design of your options panel.
 - Finally, the red X will **delete** the option. *Note that currently, this cannot be undone*, so take care to not accidentally click that button!
 
 ----
 
 #### Common Option Fields
 
-Below the option header are several inputs which control the behavior and appearance of the option in User Mode. Some of these are common to all option types:
+Below the option header are several inputs which control the behavior and appearance of the option in `User Mode`. Some of these are common to all option types:
 
-- Display Name - The title that the user will see for this option in User Mode.
+- Display Name - The title that the user will see for this option in `User Mode`.
 - Option Key - The key by which you can access the user's choice for this option in custom code. This is *always* interpreted as a string valued key. **Warning: WeakAuras does not check to ensure that the option key is unique. If you have duplicate option keys in your Options, then the value that you will access will not be well defined.** Always ensure that all of the option key values in a given aura are unique.
-- Option Type - The type of widget which the user will see. This also determine any additional controls which appear in the user mode. See [Option Types](#Option_Types) for details on what each option type supports and expects.
+- Option Type - The type of widget which the user will see. This also determine any additional controls which appear in the `User Mode`. See [Option Types](#option-types) for details on what each option type supports and expects.
 - Width - The width of the option. WeakAuras uses AceConfigDialog to render Custom Options (and most of the rest of the options interface, for the record). A width of 1 represents *half* of the width of the panel, and a width of 2 represents the whole width. Think of it as 2 columns, side by side. If the remaining width in one row is insufficient for an option, then it will be rendered on the next row.
-- Default - The default value. In User Mode, once the user has begun to modify the controls, a button labeled `Reset To Default` will appear. Clicking it will reset all of the values to the default that you choose here.
-- Tooltip - These two options (the toggle and the text input) determine what tooltip will be shown when the user mouses over the option in User Mode. Toggling the tooltip checkbox off will disable the tooltip; while toggled on, you can edit the text which will be shown. This is best used for explaining what an option does when the Display Name is insufficient to explain on its own.
+- Default - The default value. In `User Mode`, once the user has begun to modify the controls, a button labeled `Reset To Default` will appear. Clicking it will reset all of the values to the default that you choose here.
+- Tooltip - These two options (the toggle and the text input) determine what tooltip will be shown when the user mouses over the option in `User Mode`. Toggling the tooltip checkbox off will disable the tooltip; while toggled on, you can edit the text which will be shown. This is best used for explaining what an option does when the Display Name is insufficient to explain on its own.
 
 ----
 
 #### Option Types
 
-Each option type adds its own controls to Author Mode, representing the special values which it requires in order to function properly. They are listed here:
+Each option type adds its own controls to `Author Mode`, representing the special values which it requires in order to function properly. They are listed here:
 
 ##### Description
 
 ![description_preview](https://i.imgur.com/Y9kYAOt.png)
 
-This option type will place a non-interactive chunk of text of your choice into User Mode. Since it is non-interactive, the Option Key, Option Name, Default, and Tooltip controls are irrelevant and not shown.
+This option type will place a non-interactive chunk of text of your choice into `User Mode`. Since it is non-interactive, the Option Key, Option Name, Default, and Tooltip controls are irrelevant and not shown.
 
 ###### Description Fields
 
@@ -76,11 +76,11 @@ A simple string input.
 
 ![number_preview](https://i.imgur.com/OucuSbT.png)
 
-A simple number input. In User Mode, this is identical in appearance to the string option type, but it will only accept inputs which can be evaluated into a number.
+A simple number input. In `User Mode`, this is identical in appearance to the string option type, but it will only accept inputs which can be evaluated into a number.
 
 ###### Number Fields
 
-Note that all of these values can be unset if you do not wish to restrict the user's choice in User Mode.
+Note that all of these values can be unset if you do not wish to restrict the user's choice in `User Mode`.
 
 - Min - The minimum acceptable input. Inputs below this minimum are adjusted to the minimum. Defaults to 0.
 - Max - The maximum acceptable input. Works the same as Min, but on values larger than what is deemed acceptable. Defaults to 1.
@@ -111,11 +111,11 @@ A Dropdown Menu. This option type is more complex than the other basic option ty
 
 - Default - The default value control here is a dropdown menu, whose options are determined by the values you enter into the controls below. **Note: in custom code, the value you get will be an integer (starting at 1) which represents the user choice.** So, if you have `{'val1', 'val2', 'val3'}` as choices in a dropdown menu option, and the user picks `'val2'`, then you will see `2` as the value chosen in custom code.
 - Value controls - Each existing value in the dropdown menu will be on its own row. You can edit the string which the user will see, or delete the entry by clicking the red X, or by entering an empty string into the input field.
-- New Value - Enter a value here to add a new option to the dropdown menu. The controls in Author Mode will extend to accomodate it.
+- New Value - Enter a value here to add a new option to the dropdown menu. The controls in `Author Mode` will extend to accomodate it.
 
 ## User Mode
 
-In User Mode, you get to see all the fruits of your labor. Here is an example for you to play with:
+In `User Mode`, you get to see all the fruits of your labor. Here is an example for you to play with:
 
 ```compressedstring
 !DA1wVTTnu4)lDyaTangYxKDYEln1zRfjozrkTVPAgjkzUrrQsr6KSh0V99DiLKDAlWkwUyZRNZ357CJztZsZsQZskO)WqTZkfkEwYn3NE1h2SolPuRSjI)HNTz6SSKNUPSSLBZU8KtxghppE(8txoF5zrZNNvEYIyifrBJK9Ck)jBwYVMNLK7AT66W8sNk3k0Qx)MUp2Tn8RHBDgv32x)QR0gED3wrtRdFvOLAt32wHTBlRMBFB32CTQLNBPlG1kenI2CHQQBlxkSt62EHH1IjUUT1IE5Gv)KypR2HnaUY5ggKxj3uZvwVAeSAi6V6e4e1AjV1k4DBLbSK7mT0vDK4)GYYnf0L4qg1mCwhRGbXb8HdXYX)4mJMqJrutIvOOZ4Yfp4Ajar64bN0FeTXcjSNSGbuy5sjPuaxHsWa6u88VX61fcnihhiGgVTFoxXzksNCRWDGgD2aBSJRkmCJG4rAT9ozJZYi0wZQumIe5IsCkiS)e44RoSvRUGmtmG1i4q8T8IrxJvOYffoLDK)oIxhmIAM1kiR(wdJ3InH1GOayDCnUN1iaz41fVIO1arqJXULg4EfsjZ7AKKkyMChK2gNFvpN8vh5tT86gVRYqgZEHLbzACwJpi4(GqBTueIzNwLtNLjjvt03gw9bgGiCpK2RLoBdBewLCxLGMk6dfWntigjy(bTfmWjV6n)wR7Hxp9TZIq0oj1p(9)ML88qc1ILtxD2sKoDw0IfRqQuiFYWRqct6ZniN06tIGnxkQ8jRnuY0QSnZIgMCA2MXXtrk7WyiPf4NHPlX1XMBIMmd3o7Y4zZwTkA1PrZwfpD58fq5XlY2m3FOf0N2HRol7D0KdP133uGWOSex)3mh2Gzf5Fwuy3LLCoMJv9j(TeSHtWyXaifeF3pQedB35hJziSOQIBAdWmDCbAyb)bxzzGr(J1xD7L3Ff23pL5mmuKQTbbFFOOniz4f47rGxcUL4PSKVCX5jPFjj987GWCeasOkwq4Jh9wd3F0KBxFfeUFnOmotsgKIs3hqkc)hHMFbYq3ZtdlETUafopzAKFhv(oT5wTGe2fR3KU(oIbqKKIj)eSwqqzBoll5Va3kkFol5Q1xs8fxw2FR3DtA6nxJBH61)oY4ncKjDHUUrYFcd8(eula0aXOpXlc(aeGGOIsdaoysML5Jmc45sA1aBMCXDRxVH2qqoqGMJ8w9uSstDhkGgOd8LWIOUKwb(giSMju)8NE0R)ZDEIVjt)SOy5BUdEJwxwYJAtXNnSMSKppocXGW0UPziMRpiQxCsugLIJqnzP1tfKlnl59gDtH(ruM7AUcs(V5pFixkzpt649cJMmLYCObZiC9yGOPefS8OYk4T5gHxedAjGQUT)Y8xOH5d53P789mOYtOu7H77RprLxrHrQgul6ajrnjnvtTfDOPUpOw0oMSSBRhptoQ9DI)8JanAsmb15)CqDXlG6IbOEoPp7)fEjWy353wYmv8JX8B7bDH29GK)JGT)kJWM4AuqAe0wDvLKpG3u)SUT30BfhH5zhC4V7LER4dstOqpreJ1YFpSJxCWXB3xh9irhpOEQkLQcqMRQOBTiqQKl13M9jQRhTf6FRoM4wmXR0Rc3JQVUz5buLtTBh0XfHEV)alC5bm()O4(XmYkFEVU0EnYLb)0JddtrEIJyhysqcrurcEJNLcI5YLRWJdp7SflMgfhhAMfdpqnjVX0TePOGBO3v5zDVcjbop6OKtQ12rg5QdukrC6(iTh1ojIIEa0CLwxqrygkye1wHo9VrSYODnHGUjKrE6rvDC1pqL))wlB6GHfnjk(4ybVDenyh3kz0l824LYbxZOj8sl40blyJ2)urKR(SgpzLtnc8jjOi4jQEHTJBOCelfa5JodbmIkfEGAXKqnrkzjl5sJ4FONUXkOk8DBtt9VvOqmueeNrQz(N5JoK5(x(dakg6CLlzTTF3QeH9TlAhckdbA(kH0NViKIUlQPY3JIKyLfZOfZ(3d
@@ -129,7 +129,7 @@ It will look like this:
 
 ## aura_env.config
 
-In order to read the values which your user chose, you must index `aura_env.config` in custom code. This is a table which WeakAuras provides to you. For each option you built in Author Mode (except Description elements), there will be a corresponding value at `aura_env.config[optionKey]`, where `optionKey` is the value that you wrote in the Option Key input field. So, if you had a toggle option which looked like this:
+In order to read the values which your user chose, you must index `aura_env.config` in custom code. This is a table which WeakAuras provides to you. For each option you built in `Author Mode` (except Description elements), there will be a corresponding value at `aura_env.config[optionKey]`, where `optionKey` is the value that you wrote in the Option Key input field. So, if you had a toggle option which looked like this:
 
 ![optionKey_preview](https://i.imgur.com/83fgJFW.png)
 
