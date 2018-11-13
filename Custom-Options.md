@@ -6,7 +6,7 @@ WeakAuras version 2.10 and later supports custom option panels. This allows auth
 
 ## Author Mode
 
-To begin making your own options, open `WeakAuras Options` to the aura you wish to add custom options, click on the `Custom Options` tab, and then click on `Enter Author Mode` to enter `Author Mode`. In `Author Mode`, you will be presented with a list of options which you can edit to suit your needs. At first, you will only have the ability to `Enter User Mode`, or `Add Option`. `Enter User Mode` toggles back into `User Mode`, while `Add `Option` ... *adds* an option. The first option you add will look something like this in `Author Mode`:
+To begin making your own options, open `WeakAuras Options` to the aura you wish to add custom options, click on the `Custom Options` tab, and then click on `Enter Author Mode` to enter `Author Mode`. In `Author Mode`, you will be presented with a list of options which you can edit to suit your needs. At first, you will only have the ability to `Enter User Mode`, or `Add Option`. `Enter User Mode` toggles back into `User Mode`, while `Add Option` ... *adds* an option. The first option you add will look something like this in `Author Mode`:
 
 ![babbys_first_option](https://i.imgur.com/KAmVL15.png)
 
