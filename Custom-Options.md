@@ -2,6 +2,15 @@
 
 WeakAuras version 2.10 and later supports custom option panels. This allows authors of complex auras with lots of code to let users modify the behavior of those auras, without having to worry about the user editing code. **Please note that WeakAuras only provides a space for you to build this panel of options, and does not assist you in designing your GUI to look presentable, or be easy to understand for your users.**
 
+## Table of Contents
+
+- [Author Mode](#author-mode)
+- [Common Option Fields](#common-option-fields)
+- [Option Types](#option-types)
+- [User Mode](#user-mode)
+- [aura_env.config](#aura_envconfig)
+- [Tips & Tricks](#tips-and-tricks)
+
 ----
 
 ## Author Mode
