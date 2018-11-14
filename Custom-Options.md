@@ -57,6 +57,16 @@ This option type will place a non-interactive chunk of text of your choice into 
 - Description Text - The text to be shown. This can support multiple lines of text, so you are given a large editbox to write your text into.
 - Font Size - The font size to be used. Currently, only `Small`, `Medium`, and `Large` are supported.
 
+##### Space
+
+![space_preview](https://i.imgur.com/Kv6RH7z.png)
+
+This option qype will create a space in the UI. This renders in `User Mode` to a description element with no text, but is helpful to provide here as an easy shortcut to create space quickly.
+
+###### Space Fields
+
+- Variable Size - If the toggle box is unchecked, then the space will fill the remainder of the line that it falls on. Otherwise, it will have a width as set by the slider.
+
 ##### Toggle
 
 ![toggle_preview](https://i.imgur.com/5FKtI3T.png)
