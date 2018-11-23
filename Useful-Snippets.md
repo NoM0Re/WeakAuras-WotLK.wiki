@@ -48,10 +48,10 @@ end
 ```
 
 ### To get a spell's cost:   
-`GetSpellPowerCost(spellid)` returns a table.  
-Cost is found at:  
-`GetSpellPowerCost(spellid)[1].cost`
-And example of how this could be used would be a custom function that you can call by sending the spellID and get the cost returned:
+`GetSpellPowerCost(spellid)` returns a table.      
+Cost is found at:      
+`GetSpellPowerCost(spellid)[1].cost`    
+An example of how this could be used would be a custom function that you can call by sending the spellID and get the cost returned:
 ```LUA
 aura_env.GetCost = function(spellID, powerType)
     if not spellID then return end
