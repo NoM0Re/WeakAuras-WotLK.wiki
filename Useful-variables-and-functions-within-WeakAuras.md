@@ -129,42 +129,52 @@ If given a valid [setID](https://www.wowhead.com/item-sets) then it will return 
 * tooltipSize - In most cases this will be the most useful value. The function strips out other text and returns the main number value on the tooltip. 
 
 ### Custom Glows
-Custom glow functions are contained within a library. To access the library use:
+Custom glow functions are contained within a library. 
+
+To access the library use:    
 `local LCG = LibStub("LibCustomGlow-1.0")`
 #### Pixel Glow
-`LCG.PixelGlow_Start(frame[, color[, N[, frequency[, length[, th[, xOffset[, yOffset[, border[ ,key]]]]]]]])`
-##### Aurguments
-* frame - target frame to set glowing;
-* color - {r,g,b,a}, color of lines and opacity, from 0 to 1. Defaul value is {0.95, 0.95, 0.32, 1};
-* N - number of lines. Defaul value is 8;
-* frequency - frequency, set to negative to inverse direction of rotation. Default value is 0.25;
-* length - length of lines. Default value depends on region size and number of lines;
-* th - thickness of lines. Default value is 2;
-* xOffset,yOffset - offset of glow relative to region border;
-* border - set to true to create border under lines;
-* key - key of glow, allows for multiple glows on one frame;
-To stop glow with set `key` use `LCG.PixelGlow_Stop(frame[, key])`
+```
+LCG.PixelGlow_Start(frame[, color[, numberOfLines[, speed[, length[, thickness[, xOffset[, yOffset[, border[ ,key]]]]]]]])
+```
+##### Arguments
+* `frame` - **UI element** - Target frame to set glowing.
+* `color` - **table** - `{red,green,blue,alpha}`, Color and opacity of lines, from 0 to 1. Default value is `{0.95, 0.95, 0.32, 1}`.
+* `numberOfLines` - **number** - Number of lines. Default value is **8**.
+* `speed` - **number** - Speed of the animation, set to negative to invert direction of rotation. Default value is **0.25**.
+* `length` - **number** - The length of the lines, in pixels. If not set then the default value will automatically adjust depending on region size and number of lines.
+* `thickness` - **number** Thickness of lines in pixels. Default value is 2.
+* `xOffset` - **number** - Horizontal offset of glow relative to region border, in pixels.
+* `yOffset` - **number** - Vertical offset of glow relative to region border, in pixels.
+* `border` - **boolean** - set to true to create border under lines. Defaults to `true`.
+* `key` - An arbitrary "key" for this specific glow. This allows for multiple glows on one frame, so you can specify stopping the glow, using this key.
+
+To stop the glow use `LCG.PixelGlow_Stop(frame[, key])` (key optional)
 
 #### Autocast Shine
-`LCG.AutoCastGlow_Start(frame[, color[, N[, frequency[, scale[, xOffset[, yOffset[, key]]]]]]])`
-##### Aurguments
-* frame - target frame to set glowing;
-* color - {r,g,b,a}, color of particles and opacity, from 0 to 1. Defaul value is {0.95, 0.95, 0.32, 1};
-* N - number of particle groups. Each group contains 4 particles. Defaul value is 4;
-* frequency - frequency, set to negative to inverse direction of rotation. Default value is 0.125;
-* scale - scale of particles;
-* xOffset,yOffset - offset of glow relative to region border;
-* key - key of glow, allows for multiple glows on one frame;
-To stop glow with set `key` use `LCG.AutoCastGlow_Stop(frame[, key])`
+```
+LCG.AutoCastGlow_Start(frame[, color[, numberOfParticleGroups[, speed[, scale[, xOffset[, yOffset[, key]]]]]]])
+```
+##### Arguments
+* `frame` - **UI element** - Target frame to set glowing.
+* `color` - **table** - `{red,green,blue,alpha}`, Color and opacity of lines, from 0 to 1. Default value is `{0.95, 0.95, 0.32, 1}`.
+* `numberOfParticleGroups` - **number** - Number of *groups* of particles, each of which contain 4 particles. Default value is **4**.
+* `speed` - **number** - Speed of the animation, set to negative to inverse direction of rotation. Default value is **0.125**.
+* `scale` - **number** - The scale of particles. Defaults to **1**
+* `xOffset` - **number** - Horizontal offset of glow relative to region border, in pixels.
+* `yOffset` - **number** - Vertical offset of glow relative to region border, in pixels.
+* `key` - An arbitrary "key" for this specific glow. This allows for multiple glows on one frame, so you can specify stopping the glow, using this key.
+
+To stop the glow use `LCG.AutoCastGlow_Stop(frame[, key])` (key optional)
 
 #### Action Button Glow
-This glow looks like the default glow
-`LCG.ButtonGlow_Start(frame[, color[, frequency]]])`
+This glow looks like the default glow    
+```
+LCG.ButtonGlow_Start(frame[, color[, speed]]])
+```    
 ##### Arguments
-* frame - target frame to set glowing;
-* color - {r,g,b,a}, color of glow and opacity, from 0 to 1. Defaul value is {0.95, 0.95, 0.32, 1};
-* frequency - frequency. Default value is 0.125;
+* `frame` - **UI element** - Target frame to set glowing.
+* `color` - **table** - `{red,green,blue,alpha}`, Color and opacity of lines, from 0 to 1. Default value is `{0.95, 0.95, 0.32, 1}`.
+* `speed` - **number** - Speed of the animation, set to negative to inverse direction of rotation. Default value is **0.125**.
    
 To stop glow use `LCG.ButtonGlow_Stop(frame)`
-
-
