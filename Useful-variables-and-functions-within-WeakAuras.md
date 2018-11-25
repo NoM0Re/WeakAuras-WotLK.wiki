@@ -177,4 +177,4 @@ LCG.ButtonGlow_Start(frame[, color[, speed]]])
 * `color` - **table** - `{red,green,blue,alpha}`, Color and opacity of lines, from 0 to 1. Default value is `{0.95, 0.95, 0.32, 1}`.
 * `speed` - **number** - Speed of the animation, set to negative to inverse direction of rotation. Default value is **0.125**.
    
-To stop glow use `LCG.ButtonGlow_Stop(frame)`
+To stop glow the use `LCG.ButtonGlow_Stop(frame)`
