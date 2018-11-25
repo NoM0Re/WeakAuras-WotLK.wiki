@@ -163,7 +163,8 @@ This glow looks like the default glow
 ##### Arguments
 * frame - target frame to set glowing;
 * color - {r,g,b,a}, color of glow and opacity, from 0 to 1. Defaul value is {0.95, 0.95, 0.32, 1};
-* frequency - frequency. Default value is 0.125;     
+* frequency - frequency. Default value is 0.125;
+   
 To stop glow use `LCG.ButtonGlow_Stop(frame)`
 
 
