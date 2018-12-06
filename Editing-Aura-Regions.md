@@ -39,7 +39,7 @@ All used with `aura_env.region:FunctionName()`
 * `SetOrientation("HORIZONTAL"|"HORIZONTAL_INVERSE"|"VERTICAL"|"VERTICAL_INVERSE")`
     * Progress Bar orientation.
 
-The functions listed above are all specific to WeakAuras and it's outputs. A full list of the methods inherited by a basic frame can be found [here](http://wowprogramming.com/docs/widgets/Frame).
+The functions listed above are all specific to WeakAuras and it's outputs. A full list of the methods inherited by a basic frame can be found [here](http://wowprogramming.com/docs/widgets/FontString.html).
 
 ## Examples of use:
 
