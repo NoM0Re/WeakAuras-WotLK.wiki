@@ -41,7 +41,7 @@ end
 `aura_env` currently has 3 values `id`, `cloneId` and `state`. 
 * `id` simply outputs the name of the current aura.
 * `cloneId` is used with "Trigger State Updater" where it will return unique ID for each state
-* `state` is a table that stores information about the current state. This is only used in 'Trigger State Updater'. Use the below for loop to find more information about the state.
+* `state` is a table that stores information about the current state. Use the below for loop to find more information about the state.
   * `for k,v in pairs(aura_env.state) do print(k,v) end`
 
 ### Within `aura_env.state`
