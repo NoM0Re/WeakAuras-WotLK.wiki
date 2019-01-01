@@ -154,7 +154,7 @@ It will look like this:
 
 ## aura_env.config
 
-In order to read the values which your user chose, you must index `aura_env.config` in custom code. This is a table which WeakAuras provides to you. For each option you built in `Author Mode` (except Description elements), there will be a corresponding value at `aura_env.config[optionKey]`, where `optionKey` is the value that you wrote in the Option Key input field. So, if you had a toggle option which looked like this:
+In order to read the values which your user chose, you must index `aura_env.config` in custom code. This is a table which WeakAuras provides to you. For each option you built in `Author Mode` (except Description and Space elements), there will be a corresponding value at `aura_env.config[optionKey]`, where `optionKey` is the value that you wrote in the Option Key input field. So, if you had a toggle option which looked like this:
 
 ![optionKey_preview](https://i.imgur.com/83fgJFW.png)
 
