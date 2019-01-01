@@ -160,6 +160,8 @@ In order to read the values which your user chose, you must index `aura_env.conf
 
 Then you could check if the user wanted to "Show All Debuffs" by checking the value of `aura_env.config["showAllDebuffs"]`.
 
+WeakAuras guarantees that any change in `aura_env.config` will be visible to the custom init action. Custom code that runs after init (so, all of it) is not granted the same guarantee for performance reasons, though in practice you will never encounter a scenario where `aura_env.config` is not the same in a later script, unless you write something to the table or replace it.
+
 ----
 
 ## Tips and Tricks
