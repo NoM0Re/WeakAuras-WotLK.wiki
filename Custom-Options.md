@@ -73,6 +73,12 @@ This option qype will create a space in the UI. This renders in `User Mode` to a
 
 A simple checkbox. There are no additional fields for this option. Values can be the boolean values of `true` (checked) or `false` (unchecked).
 
+##### Toggle List
+
+![multiselect_preview](https://imgur.com/ypMQrGn.png)
+
+A collection of checkboxes. There are no additional fields for this option. This is useful for if you have a lot of toggle options which are similar to each other in purpose. **NOTE**: The user's choices for each checkbox will be found at `aura_env.config[optionKey][index]`, where `index` is a positive integer. So in the screenshot above, the user choice for `val1` would be found at `aura_env.config[optionKey][1]`, since it is the first checkbox in this toggle list.
+
 ##### Color
 
 ![color_preview](https://i.imgur.com/8Wqa4kI.png)
