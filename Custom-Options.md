@@ -25,6 +25,7 @@ Each of these controls will change how the option is rendered and behaves while 
 
 - The chevron on the left of the Title is a toggle button, which will collapse the option entry for ease of navigation. While collapsed, only the option header is visible.
 - The up and down arrows will move the option up and down, respectively. The order of the options in `Author Mode` determines the order in which they are shown in `User Mode`, so you can use this to fine tune the design of your options panel.
+- The icon which looks like 2 stylized pages with an arrow will duplicate the option, and insert the duplicate directly below.
 - Finally, the red X will **delete** the option. *Note that currently, this cannot be undone*, so take care to not accidentally click that button!
 
 ----
