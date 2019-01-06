@@ -2,6 +2,30 @@
 
 This is a documentation of the public-facing API that WeakAuras supports. Functions listed here which do not behave as advertised are worthy of a bug ticket. Since WeakAuras is in fairly rapid development, the API should not be considered frozen. However, we make every reasonable effort to ensure that updates are backwards compatible.
 
+## Commonalities
+
+Every API which WeakAuras publishes will, unless otherwise specified, use its first and second return values to give information about the success or failure of the API call.
+
+```lua
+status, msg = WeakAuras.SomeAPI(...)
+```
+`status` is a simple indication of whether or not the API call succeeded. If it is truthy (either a literal `true`, or some other API-specific value), then the API finished sucessfully. If `status` is `nil`, then the API call failed to execute, and `msg` will be a string value with an explanation of the problem. If `status` is `false`, then the API call successfully executed, but there are one or more warnings, which can be read in `msg`.
+
+```lua
+assert(WeakAuras.RegisterDisplay()) -- assertation failed! "Addon must be a string value."
+```
+
+## RegisterAddon
+
+Registers your addon as a data source. Calling this a second time will update metadata, but not destroy data previously pushed to WeakAuras.
+
+```lua
+WeakAuras.RegisterAddon("rivers", "EmptyRivers", "Data sourced from rivers", "Interface\\Addons\\rivers\\media\\logo.tga")
+```
+
+### Parameters
+
+
 ## GenerateUniqueID
 
 Generates a unique string of characters. This API is intended for creating a unique identifier for display data.
