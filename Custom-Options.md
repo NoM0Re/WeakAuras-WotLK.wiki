@@ -62,11 +62,12 @@ This option type will place a non-interactive chunk of text of your choice into 
 
 ![space_preview](https://i.imgur.com/Kv6RH7z.png)
 
-This option qype will create a space in the UI. This renders in `User Mode` to a description element with no text, but is helpful to provide here as an easy shortcut to create space quickly.
+This option type will create a space in the UI. This renders in `User Mode` to a description element with no text, but is helpful to provide here as an easy shortcut to create space quickly.
 
 ###### Space Fields
 
-- Variable Size - If the toggle box is unchecked, then the space will fill the remainder of the line that it falls on. Otherwise, it will have a width as set by the slider.
+- Width - If the toggle box is unchecked, then the space will fill the remainder of the line that it falls on. Otherwise, it will have a width as set by the slider.
+- Height - If the toggle box is unchecked, then the space will occupy only the line that it falls on. Otherwise, it will span across the number of lines set in the slider.
 
 ##### Toggle
 
