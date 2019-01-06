@@ -2,6 +2,21 @@
 
 This is a documentation of the public-facing API that WeakAuras supports. Functions listed here which do not behave as advertised are worthy of a bug ticket. Since WeakAuras is in fairly rapid development, the API should not be considered frozen. However, we make every reasonable effort to ensure that updates are backwards compatible.
 
+## GenerateUniqueID
+
+Generates a unique string of characters. This API is intended for creating a unique identifier for display data.
+```lua
+data.uid = WeakAuras.GenerateUniqueID()
+```
+
+### Paramters
+
+- None
+
+### Return Values
+
+GenerateUniqueID returns a representation of an 11 digit random number in base-64. No checking is done to ensure that it actually is random, since there are about 73 quintillion possible values for uid.
+
 ## Import
 
 Prepares aura data to be imported into WeakAuras.
