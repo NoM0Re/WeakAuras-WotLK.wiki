@@ -144,10 +144,14 @@ To include your own custom state fields in the Conditions settings you need to t
 * `"number"` - Provides a dropdown with comparators (`<`, `>=`, etc.) along with a box to enter a numbers to compare to.
 * `"timer"` - Provides the same controls as "number" but compares against the remaining duration on that given timer. The value used for this kind of condition needs to be relative to the value of `GetTime()`
 
+Example:
 ```LUA
-var1 = "bool",
-var2 = "number",
+{
+    var1 = "bool",
+    var2 = "number",
+}
 ```
+
 #### Complex Custom Conditions:
 
 Instead of simply setting the type of variable you can use a sub-table. This table can be used to set a specific display name for the Condition, and access the "select" Condition type. The "select" type lets you define a series of optional values which will appear as a dropdown selection. These should be defined in a further sub-table with each table Key being the value set on the State and the table Value being what should be visible to users in Conditions. 
