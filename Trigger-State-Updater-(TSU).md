@@ -118,24 +118,24 @@ A code block is available below the trigger function on a TSU trigger and this a
 
 The code block doesn't expect a function like most code blocks in WA. All we're doing is defining a table, so the info you give it will be enclosed inside `{ }` and the various settings we create are members of that table. 
 
-***Overlays***    
+### Overlays    
 `additionalProgress = number` : This number sets how many Colour-pickers should be added to the Display tab and should, of course, be set to the maximum number of "additionalProgress" tables you will be using in your trigger. 
 
-***Conditions***    
+### Conditions    
 Conditions can be set in slightly different ways depending on the complexity required.    
-****Standard Conditions:****    
+#### Standard Conditions:    
 If you want to include "standard" conditions from your TSU clones then you can simple declare them to be true:
 ```LUA
 expirationTime = true,
 stacks = true,
 ```
-****Custom Conditions:****    
+####Custom Conditions:    
 To include your own custom state fields in the Conditions settings you need to tell WA the type of variable that field represents. The options are `"bool"`, `"string"`, `"number"`. 
 ```LUA
 var1 = "bool",
 var2 = "number",
 ```
-****Complex Custom Conditions:****    
+####Complex Custom Conditions:    
 Instead of simply setting the type of variable you can use a sub-table. This table can be used to set a specific display name for the Condition, and access the "select" Condition type. The "select" type lets you define a series of optional values which will appear as a dropdown selection. These should be defined in a further sub-table with each table Key being the value set on the State and the table Value being what should be visible to users in Conditions. 
 
 ```LUA
@@ -154,8 +154,8 @@ var2 = {
 }
 ```
 
-****Custom Tests****     
-All the above methods allow you create a Condition that simply compares against a single value that exists on the State. A final method is available where the user provides a custom function to decide the Condition's state. This function is sent the State table of the state to be evaluated followed by the "needle" value(s) (that is the chosen Condition value(s)), and evaluates the resulting Condition's outcome using code.    
+All the above methods allow you create a Condition that simply compares against a single value that exists on the State. Complex Custom Conditions can also allow the user provide a custom function to decide the Condition's state. This function, called `test`, is sent the State table of the State to be evaluated followed by the "needle" value(s) (that is value(s) chosen by users in the Conditions tab), and evaluates the resulting Condition's outcome using code.    
+
 A simple example:
 ```LUA
 isMoving = {
@@ -170,11 +170,11 @@ isMoving = {
 }
 ```
 
-So you can see that we're defining a function that simply checks the API function `IsPlayerMoving()` and compares it to the "needle" provided by the selection made in the Conditions tab.    
+So you can see that we're defining a function in the table, which must be called `test`, that simply checks the API function `IsPlayerMoving()` and compares it to the "needle" provided by the selection made in the Conditions tab.    
 
 *A note on the "needle"*: Remember that a "bool" type Condition is a dropdown selection so the values selected there provide `1` or `2`, not `true` or `false` (or even `"true"` or `"false"`) as might be intuitive. Also note that depending on the type of Condition being used there may be more than one needle value sent in. For example if you set a "number" type Condition then there will be two needle args sent in to the function, a value and a comparison (e.g. `3` and `">="`). Be sure to catch all needle args. 
 
-We're also providing events on which this Condition will be assessed. This is only necessary if your trigger is not handling all the events needed to update the Condition. All Conditions are evaluated when the trigger returns true so in this example case if our trigger were handling those "MOVING" events then specifying them wouldn't be necessary.
+We're also providing an `events` variable, an array containing any game events on which this Condition will be assessed. This is only necessary if your trigger is not handling all the events needed to update the Condition. All Conditions are evaluated when the trigger returns true so in this example case if our trigger were handling those "MOVING" events then specifying them wouldn't be necessary.
 
 This is, of course, a very simple example but you have access to all the State table's values along with the whole API so the possibilities are almost endless. 
 
