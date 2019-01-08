@@ -283,7 +283,7 @@ for _, state in pairs(allstates) do
 end
 ```
 
-**If I use multiple TSU triggers in an Aura do they share an `allstates` table?
+**If I use multiple TSU triggers in an Aura do they share an `allstates` table?**
 
 No. All TSU triggers have separate tables.     
 A good way to think of States is that they're the "Dynamic Info" (see [this wiki page](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information) if you're not confident about that) of that specific trigger. So just as with normal triggers, if you change where the Dynamic Info is coming from, from one trigger to another and the Aura's output changes. With TSU triggers, however,  instead of the Aura just updating to show different info, the trigger's clones are displayed.    
