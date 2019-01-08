@@ -271,8 +271,11 @@ Imagine that instead of a simple string "Red" you instead sent a small table of 
 
 Also worth noting that all field in the State can be outputted in text directly using `%fieldName`. In the full Trigger function example above the custom field "caster" is added to the State. Without needing any custom text function the value of that field, the caster's name, can be outputted, using `%caster` 
 
-### Other bits and bobs ###
-To remove existing states you can't simply clear the `allstates` table. You need to tell WA to update those states, even just to clear them. The snippet below achieves that. 
+### TSU - FAQ ###
+
+**How do I clear out all current clones?**
+
+To remove existing states you **can't** simply clear the `allstates` table. You need to tell WA to update those states, even just to clear them. The snippet below achieves that: 
 ```LUA
 for _, state in pairs(allstates) do
     state.show = false;
@@ -280,5 +283,8 @@ for _, state in pairs(allstates) do
 end
 ```
 
-To set Overlay Colours in code you can to run the function:
-`aura_env.region:SetOverlayColor(additionalProgressKey, r, g, b, a)`
+**If I use multiple TSU triggers in an Aura do they share an `allstates` table?
+
+No. All TSU triggers have separate tables.     
+A good way to think of States is that they're the "Dynamic Info" (see [this wiki page](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information) if you're not confident about that) of that specific trigger. So just as with normal triggers, if you change where the Dynamic Info is coming from, from one trigger to another and the Aura's output changes. With TSU triggers, however,  instead of the Aura just updating to show different info, the trigger's clones are displayed.    
+If you feel like you want access to one trigger's `allstates` table from inside another trigger then you're probably handling events in different triggers and perhaps you haven't noticed that you can handle as many events as you want in the main trigger.  
