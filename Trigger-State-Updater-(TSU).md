@@ -123,19 +123,23 @@ The code block doesn't expect a function like most code blocks in WA. All we're 
 
 ### Conditions    
 Conditions can be set in slightly different ways depending on the complexity required.    
+
 #### Standard Conditions:    
+
 If you want to include "standard" conditions from your TSU clones then you can simple declare them to be true:
 ```LUA
 expirationTime = true,
 stacks = true,
 ```
-####Custom Conditions:    
+#### Custom Conditions:    
+
 To include your own custom state fields in the Conditions settings you need to tell WA the type of variable that field represents. The options are `"bool"`, `"string"`, `"number"`. 
 ```LUA
 var1 = "bool",
 var2 = "number",
 ```
-####Complex Custom Conditions:    
+#### Complex Custom Conditions:
+
 Instead of simply setting the type of variable you can use a sub-table. This table can be used to set a specific display name for the Condition, and access the "select" Condition type. The "select" type lets you define a series of optional values which will appear as a dropdown selection. These should be defined in a further sub-table with each table Key being the value set on the State and the table Value being what should be visible to users in Conditions. 
 
 ```LUA
@@ -180,7 +184,7 @@ This is, of course, a very simple example but you have access to all the State t
 
 I think it is worth mentioning however, that everything that can be done with Custom Tests can be done in the trigger and carried through to Conditions via a simple Custom Condition. If we take the "Player moving" example above, you could add the necessary events to your trigger, use them to iterate existing states and update a simple variable like `state.moving = true` which could then be defined for use in Conditions. The method used can come down to just what you find easiest or most intuitive.  
 
-***
+### Custom Variables Conclusion :
 
 All these approaches to settings can be mixed and matched as you need.    
 ****A Full Example:****
@@ -217,6 +221,8 @@ All these approaches to settings can be mixed and matched as you need.
     },
 }
 ```
+
+*** 
 
 ### State Table Keys ###
 
