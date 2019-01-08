@@ -126,14 +126,24 @@ Conditions can be set in slightly different ways depending on the complexity req
 
 #### Standard Conditions:    
 
-If you want to include "standard" conditions from your TSU clones then you can simple declare them to be true:
+If you want to include "standard" conditions from your TSU clones then you can simple declare them to be true. All the default Conditions available to use in this way are:    
 ```LUA
-expirationTime = true,
-stacks = true,
+{
+    expirationTime = true,
+    duration = true,
+    value = true,
+    total = true,
+    stacks = true,
+}
 ```
 #### Custom Conditions:    
 
-To include your own custom state fields in the Conditions settings you need to tell WA the type of variable that field represents. The options are `"bool"`, `"string"`, `"number"`. 
+To include your own custom state fields in the Conditions settings you need to tell WA the type of variable that field represents. The options are:    
+* `"bool"` - Provides a dropdown with true or false
+* `"string"` - Provides a dropdown for "Is Exactly", "Contains", and "Matches (pattern)", along with a text box to enter a string to compare to.
+* `"number"` - Provides a dropdown with comparators (`<`, `>=`, etc.) along with a box to enter a numbers to compare to.
+* `"timer"` - Provides the same controls as "number" but compares against the remaining duration on that given timer. The value used for this kind of condition needs to be relative to the value of `GetTime()`
+
 ```LUA
 var1 = "bool",
 var2 = "number",
