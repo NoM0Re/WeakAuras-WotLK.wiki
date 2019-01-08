@@ -1,6 +1,6 @@
 ### Introduction ###
 
-At its core the Trigger State Updater trigger type (referred to as "TSU") provides a way to create "states", in common parlance these are sometimes called "clones". That is many separate regions with their own separate Dynamic Info from a single trigger. If you're familiar with `event` type triggers or "full scan" aura triggers that provide the "auto-clone" option then you'll understand the concept. The clones will all take their general settings from the Aura's main settings so positioning them will usually require a Dynamic Group or some intricate coding. Likewise all other settings. All clones will share the colour set in the Display tab, the text settings, sizing and so on, unless you specifically code around it. 
+At its core the Trigger State Updater trigger type (referred to as "TSU") provides a way to create "states", in common parlance these are sometimes called "clones". That is many separate regions with their own separate Dynamic Info from a single trigger. If you're familiar with `event` type triggers or "full scan" aura triggers that provide the "auto-clone" option then you'll understand the concept. The clones will all take their general settings from the Aura's main settings so positioning them will usually require a Dynamic Group or some potentially intricate coding. Likewise all other settings will be shared across all clones; the colour set in the Display tab, the text settings, sizing and so on, unless you specifically use Conditions or Animations to alter them. 
 
 ### The "allstates" table ###
 
@@ -111,6 +111,8 @@ function(allstates, event, _, subEvent, _, _, sourceName, _, _, _, _, _, _, spel
     -- and once we return true, WA will process the additions to `allstates` and create the new clone. 
 end
 ```
+
+A common mistake is returning false or nil out of the function early, usually after evaluating an event to be non-pertinent to the Aura being made. Remember that you're handling the show/hide state of your clones individually via the `allstates` table. So, with that handled, all the return from the function is doing is deciding whether or not the trigger as a whole should evaluate as true for Activation (the "Required for Activation" trigger setting) and whether the Aura's Dynamic Info should stop displaying clones and, instead, show the Dynamic Info from another trigger. This could be very useful in come circumstances but is pretty rarely what people want to do. 
 
 ## Custom Variables ##
 
@@ -271,9 +273,9 @@ Imagine that instead of a simple string "Red" you instead sent a small table of 
 
 Also worth noting that all field in the State can be outputted in text directly using `%fieldName`. In the full Trigger function example above the custom field "caster" is added to the State. Without needing any custom text function the value of that field, the caster's name, can be outputted, using `%caster` 
 
-### TSU - FAQ ###
+### TSU - Frequently asked questions and some frequently made mistakes ###
 
-**How do I clear out all current clones?**
+**Q: How do I clear out all current clones?**
 
 To remove existing states you **can't** simply clear the `allstates` table. You need to tell WA to update those states, even just to clear them. The snippet below achieves that: 
 ```LUA
@@ -283,7 +285,7 @@ for _, state in pairs(allstates) do
 end
 ```
 
-**If I use multiple TSU triggers in an Aura do they share an `allstates` table?**
+**Q: If I use multiple TSU triggers in an Aura do they share an `allstates` table?**
 
 No. All TSU triggers have separate tables.     
 A good way to think of States is that they're the "Dynamic Info" (see [this wiki page](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information) if you're not confident about that) of that specific trigger. So just as with normal triggers, if you change where the Dynamic Info is coming from, from one trigger to another and the Aura's output changes. With TSU triggers, however,  instead of the Aura just updating to show different info, the trigger's clones are displayed.    
