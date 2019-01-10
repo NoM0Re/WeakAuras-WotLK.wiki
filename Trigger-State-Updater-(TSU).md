@@ -112,6 +112,8 @@ function(allstates, event, _, subEvent, _, _, sourceName, _, _, _, _, _, _, spel
 end
 ```
 
+#### `return`, `show`, `changed` ###
+
 The returned value from a TSU trigger does not affect the Activation state of the trigger, the trigger will be activated as long as any of its states are set to `show = true`. So all the return value does is tell WeakAuras to check the states for updates (`changed = true`). As such, common mistakes are setting updates to the states' info but not returning true to tell WeakAuras to show that updated info, or making changes, returning true, but *not* setting `changed = true` on the states that need updating. 
 
 ## Custom Variables ##
