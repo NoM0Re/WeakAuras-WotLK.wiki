@@ -112,7 +112,7 @@ function(allstates, event, _, subEvent, _, _, sourceName, _, _, _, _, _, _, spel
 end
 ```
 
-A common mistake is returning false or nil out of the function early, usually after evaluating an event to be non-pertinent to the Aura being made. Remember that you're handling the show/hide state of your clones individually via the `allstates` table. So, with that handled, all the return from the function is doing is deciding whether or not the trigger as a whole should evaluate as true for Activation (the "Required for Activation" trigger setting) and whether the Aura's Dynamic Info should stop displaying clones and, instead, show the Dynamic Info from another trigger. This could be very useful in come circumstances but is pretty rarely what people want to do. 
+The returned value from a TSU trigger does not affect the Activation state of the trigger, the trigger will be activated as long as any of its states are set to `show = true`. So all the return value does is tell WeakAuras to check the states for updates (`changed = true`). As such, common mistakes are setting updates to the states' info but not returning true to tell WeakAuras to show that updated info, or making changes, returning true, but *not* setting `changed = true` on the states that need updating. 
 
 ## Custom Variables ##
 
