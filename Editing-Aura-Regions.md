@@ -7,13 +7,10 @@ _Note: You may see some auras which access `WeakAuras.regions`. This is a intern
 ## Some Basic Examples
 ```lua
 -- Set the width
-aura_env.region:SetWidth(100)
+aura_env.region:SetRegionWidth(100)
 
 -- Set the height
-aura_env.region:SetHeight(150)
-
--- Set the width and height
-aura_env.region:SetSize(100, 150)
+aura_env.region:SetRegionHeight(150)
 ```
 
 ## Common/useful Region functions
