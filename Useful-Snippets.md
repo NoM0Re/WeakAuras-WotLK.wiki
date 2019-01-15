@@ -152,6 +152,9 @@ function()
     return count >= 3 -- change as needed
 end
 ```
+
+https://wago.io/SimpleRangeChecker - An example Aura using the above function.
+
 Honourable mentions for range checking go to:     
   • `UnitInRange("unit")` which checks a generic distance for group members only (generally, are people close enough to be healed?)    
   • `CheckInteractDistance("unit", distIndex)` which can be used to check some set distances like within range to trade/follow etc.    
