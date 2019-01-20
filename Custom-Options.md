@@ -150,7 +150,7 @@ In `User Mode`, you get to see all the fruits of your labor. Here is an example 
 
 It will look like this:
 
-![playground](https://i.imgur.com/i0ZkJhZ.png)
+![playground](https://i.imgur.com/mJO0VIF.png)
 
 ----
 
