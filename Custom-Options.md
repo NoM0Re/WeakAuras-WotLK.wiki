@@ -69,6 +69,16 @@ This option type will create a space in the UI. This renders in `User Mode` to a
 - Width - If the toggle box is unchecked, then the space will fill the remainder of the line that it falls on. Otherwise, it will have a width as set by the slider.
 - Height - If the toggle box is unchecked, then the space will occupy only the line that it falls on. Otherwise, it will span across the number of lines set in the slider.
 
+##### Separator
+
+![separator_preview](https://i.imgur.com/9YxVDpu.png)
+
+This option type creates a horizontal line to separate sections, with optional text to accompany it.
+
+##### Separator Fields
+
+- Separator Text - If the toggle box is checked, then the text provided in the input field will be inserted into the center of the separator. Otherwise, a continuous line will be rendered.
+
 ##### Toggle
 
 ![toggle_preview](https://i.imgur.com/5FKtI3T.png)
