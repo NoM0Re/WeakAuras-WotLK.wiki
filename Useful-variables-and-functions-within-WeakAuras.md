@@ -137,6 +137,10 @@ To access the library use:
 ```
 LCG.PixelGlow_Start(frame[, color[, numberOfLines[, speed[, length[, thickness[, xOffset[, yOffset[, border[ ,key]]]]]]]])
 ```
+#### Auto Cast Shine
+```
+LCG.AutoCastGlow_Start(frame[, color[, numberOfLines[, speed[, length[, thickness[, xOffset[, yOffset[, border[ ,key]]]]]]]])
+```
 ##### Arguments
 * `frame` - **UI element** - Target frame to set glowing.
 * `color` - **table** - `{red,green,blue,alpha}`, Color and opacity of lines, from 0 to 1. Default value is `{0.95, 0.95, 0.32, 1}`.
