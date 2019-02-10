@@ -1,12 +1,35 @@
-### Introduction ###
+- [Introduction](#introduction)
+- [The "allstates" table](#the-allstates-table)
+- [States and Settings](#states-and-settings)
+    - [Progress information](#progress-information)
+    - [Overlays](#overlays)
+    - [Tooltips](#tooltips)
+    - [Custom fields](#custom-fields)
+- [Example Trigger Function](#example-trigger-function)
+    - [`return`, `show`, `changed`](#return-show-changed)
+- [Custom Variables ##](#custom-variables)
+  - [Overlays](#overlays)
+  - [Conditions](#conditions)
+    - [Standard Conditions:](#standard-conditions)
+    - [Custom Conditions:](#custom-conditions)
+    - [Complex Custom Conditions:](#complex-custom-conditions)
+  - [Custom Variables Conclusion :](#custom-variables-conclusion)
+- [State Table Keys](#state-table-keys)
+- ["aura_env.state"](#aura_envstate)
+- [State Fields and Text Output](#state-fields-and-text-output)
+- [A very important note about making changes to clone regions](#a-very-important-note-about-making-changes-to-clone-regions)
+- [TSU - Frequently asked questions and some frequently made mistakes](#tsu-frequently-asked-questions-and-some-frequently-made-mistakes)
+
+
+## Introduction
 
 At its core the Trigger State Updater trigger type (referred to as "TSU") provides a way to create "states", in common parlance these are sometimes called "clones". That is many separate regions with their own separate Dynamic Info from a single trigger. If you're familiar with `event` type triggers or "full scan" aura triggers that provide the "auto-clone" option then you'll understand the concept. The clones will all take their general settings from the Aura's main settings so positioning them will usually require a Dynamic Group or some potentially intricate coding. Likewise all other settings will be shared across all clones; the colour set in the Display tab, the text settings, sizing and so on, unless you specifically use Conditions or Animations to alter them. 
 
-### The "allstates" table ###
+## The "allstates" table
 
 So how do you make a new State/Clone? When you make a new trigger with the Trigger State Updater type, WeakAuras will send the `allstates` table into that function as the first arg. You make a new State by adding a subTable to `allstates` containing some specific settings, then returning `true` from the function. 
 
-## States and Settings ##
+## States and Settings
 
 When creating your `state` subTable in `allstates` the following settings can be used:
 * `changed = boolean`: Always set this to true for states that were changed, otherwise those changes won't become visible
@@ -17,7 +40,8 @@ When creating your `state` subTable in `allstates` the following settings can be
 * `stacks = number`: The stack count, returned by %s
 * `index = number or string`: Sets the order the output will display in a dynamic group (if sorting is set to "none" on the group). Strings **or** numbers are fine but DO NOT MIX TYPES!
 
-***Progress information*** 
+#### Progress information 
+
 can be set by either setting `progressType` to `"static"` or `"timed"`:
 * `progressType = "timed"`
   * `expirationTime = number`: relative to `GetTime()`
@@ -30,7 +54,8 @@ Other "progress" related fields:
 * `resort = boolean`: Set to true if you want changes to the states to be reflected in the container group's sorting. This needs to be reset along with resetting `changed` upon any changes to the index or expiration. 
 * `autoHide = boolean`: Set to `true` to make the display automatically hide after `expirationTime` is passed.
 
-***Overlays***
+#### Overlays
+
 can be added to TSU bars.    
 * `additionalProgress = table`: This is a more complex field than the others but allows you to create "Overlays" on bars that you make using TSU.    
   * The `additionalProgress` table can have as many index-keyed subTables as you like. Each of those subTables contains the positional info for that overlay.     
@@ -48,7 +73,8 @@ can be added to TSU bars.
 
 _See the example below for how these would be used in an actual trigger_
 
-***Tooltips***    
+#### Tooltips
+    
 TSU triggers have the "Tooltip on Mouseover" option available by default in the Display tab. However you need to provide specific information in the state in order for the tooltip you want to show. With that option ticked you need to use:    
 * `spellId = number`: To show a spell's tooltip    
 * `itemId = number` : To show an item's tooltip    
@@ -58,11 +84,12 @@ TSU triggers have the "Tooltip on Mouseover" option available by default in the 
 
 A `spellId` or `itemId` is enough to show the tooltip for those spells/items. To show a buff/debuff both the `unit` and the index must be given. _The buff/debuff "index" is not the spellID of the buff but the index!_
 
-***Custom fields***    
+#### Custom fields
+    
 The only other thing to mention in the `state` settings is that you can add your own fields to the state. These won't be processed by WeakAuras or have any effect in themselves but it attaches some info to that state that you can use in various ways. 
 * `customField = value`
 
-### Example Trigger Function ###
+## Example Trigger Function
 
 This simple example aims to make a cast bar for any group members that cast a specific spell.
 It would use `custom - event - COMBAT_LOG_EVENT_UNFILTERED` for the trigger settings and the following in the trigger: 
@@ -112,7 +139,7 @@ function(allstates, event, _, subEvent, _, _, sourceName, _, _, _, _, _, _, spel
 end
 ```
 
-#### `return`, `show`, `changed` ###
+#### `return`, `show`, `changed`
 
 The returned value from a TSU trigger does not affect the Activation state of the trigger, the trigger will be activated as long as any of its states are set to `show = true`. So all the return value does is tell WeakAuras to check the states for updates (`changed = true`). As such, common mistakes are setting updates to the states' info but not returning true to tell WeakAuras to show that updated info, or making changes, returning true, but *not* setting `changed = true` on the states that need updating. 
 
@@ -242,13 +269,13 @@ All these approaches to settings can be mixed and matched as you need.
 
 *** 
 
-### State Table Keys ###
+## State Table Keys
 
 Controlling the table key you use when you create a state gives control over how States are altered, overwritten, or when more clones are made.     
 Overwriting an existing state table with new info will change that existing state. If you always used `allstates["state"]` as your only key then you would never make more clones, and will always overwrite the first. If you used `allstates[#allstates+1]` then you'd *always* make new clones. However if you know which clones you will want to show and when, then overwriting is actually useful.     
 Say, using the above example function, you wanted to track casts of 3 given spellIDs, but only ever wanted to show the most recent use of each of the spells no matter who cast it. You could use the spellID as the State key and the overwriting will handle itself. 
 
-### "aura_env.state" ###
+## "aura_env.state"
 
 All the info that is put into a state in the trigger function is also passed into the various custom code functions around the Aura (e.g. Animations, Custom Text, On Show/Hide, etc.). You can access this info using the `aura_env.state` variable.
 
@@ -271,11 +298,11 @@ end
 Each variable that you save in the state can be accessed like this and will run these scripts for each state.
 Imagine that instead of a simple string "Red" you instead sent a small table of RGB values. `colour = {1,0.25,0}`. Then your animation function can simply output the RGB values from that table. The possibilities that are opened up with custom fields are massive. 
 
-### State Fields and Text Output ###
+## State Fields and Text Output
 
 Also worth noting that all field in the State can be outputted in text directly using `%fieldName`. In the full Trigger function example above the custom field "caster" is added to the State. Without needing any custom text function the value of that field, the caster's name, can be outputted, using `%caster` 
 
-### A very important note about making changes to clone regions ###
+## A very important note about making changes to clone regions
 
 In WoW's UI, frames once created, can not be destroyed and a UI reload is the only thing that will reset all the frames that have been made. As such, any well-made addon that creates frames programmatically will use some method (usually a "pool") to reuse old frames and prevent infinite creation of more and more. WeakAuras uses this method for its clone regions. When a trigger needs to make a new clone it first checks if any old ones are in the pool, available for reuse, before creating an additional one.     
 
@@ -285,7 +312,7 @@ Other common examples of similar mistakes are using SetScript to make the region
 
 The temptation might be to just use On Hide to undo anything you did, however On Hide is not run in all circumstances, such as when opening WA config. The recommendation really is to just avoid making changes to the region that could "pollute" the pool. For anchoring the solution is to avoid SetPoint but instead use `region:SetAnchor(point, frame, framePoint)` and `region:SetOffset(x, y)`. 
 
-### TSU - Frequently asked questions and some frequently made mistakes ###
+## TSU - Frequently asked questions and some frequently made mistakes
 
 **Q: How do I clear out all current clones?**
 
