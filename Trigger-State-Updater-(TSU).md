@@ -275,6 +275,16 @@ Imagine that instead of a simple string "Red" you instead sent a small table of 
 
 Also worth noting that all field in the State can be outputted in text directly using `%fieldName`. In the full Trigger function example above the custom field "caster" is added to the State. Without needing any custom text function the value of that field, the caster's name, can be outputted, using `%caster` 
 
+### A very important note about making changes to clone regions ###
+
+In WoW's UI frames, once created, can not be destroyed and a UI reload is the only thing that will reset all the frames that have been made. As such, any well-made addon that creates frames programmatically will use some method (usually a "pool") to reuse old frames and prevent infinite creation of more and more. WeakAuras uses this method for its clone regions. When a trigger needs to make a new clone it first checks if any old ones are available for reuse before creating an additional one.     
+
+Now, with all of that in mind, how does this impact using TSUs?     
+Any change you make to a clone region that isn't automatically reset by WeakAuras when the clone returns to the clone pool will continue to affect other Auras that use that clone type. For example, if you're making a progress bar TSU and you want a central text you might be tempted to add an additional fronString frame (as is the recommendation when not using clones). However, WeakAuras does not know that this has been added to the clone region and so next time the region is used there will be an extra text in the middle, stuck showing whatever text it was last given.     
+Other common examples of similar mistakes are using SetScript to make the regions clickable, adding "tick" textures, and using SetPoint to re-anchor. 
+
+The temptation might be to just use On Hide to undo anything you did, however On Hide is not run in all circumstances, such as when opening WA config. The recommendation really is to just avoid making changes to the region that could "pollute" the pool. For anchoring the solution is to avoid SetPoint but instead use `region:SetAnchor(point, frame, framePoint)` and `region:SetOffset(x, y)`. 
+
 ### TSU - Frequently asked questions and some frequently made mistakes ###
 
 **Q: How do I clear out all current clones?**
@@ -292,3 +302,4 @@ end
 No. All TSU triggers have separate tables.     
 A good way to think of States is that they're the "Dynamic Info" (see [this wiki page](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information) if you're not confident about that) of that specific trigger. So just as with normal triggers, if you change where the Dynamic Info is coming from, from one trigger to another and the Aura's output changes. With TSU triggers, however,  instead of the Aura just updating to show different info, the trigger's clones are displayed.    
 If you feel like you want access to one trigger's `allstates` table from inside another trigger then you're probably handling events in different triggers and perhaps you haven't noticed that you can handle as many events as you want in the main trigger.  
+
