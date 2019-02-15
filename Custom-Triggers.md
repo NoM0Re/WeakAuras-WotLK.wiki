@@ -8,11 +8,11 @@ Custom triggers are a way for you to trigger a WeakAuras display using *any* arb
 
 ### Status
 
-Status type custom triggers are based on the assumption that they will be used to check a value that can always be determined. Status type custom triggers can be set to be checked on certain events, or simply every frame. Either way, the main ways they differ from Event type custom triggers is that they will be forced to update at certain times even when their specified events do not occur - e.g., when you close the WeakAuras configuration window.
+"Status" type Custom Triggers are based on the assumption that they will be used to check a value that can always be determined. They _can_ be set to be checked on certain events, or simply every frame. The main way they differ from "Event" type Custom Triggers is that they receive a dummy (no args) version of any listed events when doing things like logging in, reloading, or exiting WA config. These dummy events let you check the current status of whatever you're showing. 
 
 ### Event
 
-Event type custom triggers are based on the assumption that they will be used with events that pass relevant information. As such, the main way in which they differ from Status type custom triggers is that they will not be forced to update at time when Status type custom triggers would. Event type custom triggers can be set to hide on a timer, or they can have a custom untrigger.
+"Event" type Custom Triggers are based on the assumption that they will be used with events that pass relevant information. As such, the main way in which they differ from Status type custom triggers is that they will not be forced to update at time when Status type custom triggers would. Event type custom triggers can be set to hide on a timer, or they can have a custom untrigger.
 
 To use events that you specify in the `Event(s)` field you need to set up your functions in a specific way.  Say for example you wanted to check on events `ENCOUNTER_START` and `ENCOUNTER_END` and you want to use these events in your trigger function:
 
