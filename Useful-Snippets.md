@@ -100,12 +100,6 @@ Lastly ensure that this new trigger is not required for activation of the overal
 This will anchor the WA to your target's nameplate, or if they're off screen it will hide it. To alter the position of the WA relative to the nameplate adjust the arguments in SetPoint() (https://wow.gamepedia.com/API_Region_SetPoint)     
 To avoid Every Frame you could use the events "Event - `PLAYER_TARGET_CHANGED, NAME_PLATE_UNIT_ADDED, NAME_PLATE_UNIT_REMOVED, NAME_PLATE_CREATED`". To avoid all issues though you would, in some situations, need to add a `WeakAuras.ScanEvents("NAMEPLATE_ANCHOR")` to Actions - On Show - Custom, then add `NAMEPLATE_ANCHOR` to the list of events. 
 
-### Calculate the GCD when it's not currently up.  
-Works on all classes and specs.  
-```LUA
-local gcd = UnitPowerType("player") == 3 and (WA_GetUnitBuff("player",13750) and .8 or 1) or max(1.5/(1 + .01 * UnitSpellHaste("player")), WA_GetUnitBuff("player", 194249) and .67 or .75)
-```
-
 ### Range checking:
 #### UPDATE for added WeakAuras functionality
 WeakAuras now has a default trigger `status - Range Check` that allows for range checks to specified units. If you do need to do some range checking in custom functions then you can also use the WeakAuras functions to simplify things:    
