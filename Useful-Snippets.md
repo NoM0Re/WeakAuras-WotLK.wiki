@@ -1,7 +1,9 @@
-## This page will be a repository of potentially useful snippets of code that don't find a clear home elsewhere.
+# Useful Snippets
 
-### Limit the # of clones in a TSU by structuring your TSU trigger like so:
+## Limit the # of clones in a TSU
+
 This will also allow a parent dynamic group to sort them by order of creation.
+
 ```lua
 function(allstates, ...)
   --do some stuff
@@ -11,21 +13,20 @@ function(allstates, ...)
     show = true,
     index = 0, --this bit is important
   }
-  tinsert(allstates, newState) 
+  tinsert(allstates, newState)
   --this functions as a queue; the oldest clones will be deleted first
-  for _,v in pairs(allstates) do 
+  for _,v in pairs(allstates) do
     v.index = v.index + 1
     v.changed = true
     if v.index > cloneLimit then --where cloneLimit is some number > 0
       v.show = false
-    end 
+    end
   end
   return true
 end
 ```
 
-
-### Easy iteration through group members:
+## Easy iteration through group members
 
 ```LUA
 for unit in WA_IterateGroupMembers() do
@@ -33,11 +34,14 @@ for unit in WA_IterateGroupMembers() do
 end
 ```
 
-### To get a spell's cost:   
-`GetSpellPowerCost(spellid)` returns a table.      
-Cost is found at:      
-`GetSpellPowerCost(spellid)[1].cost`    
+## Get a spell's cost
+
+`GetSpellPowerCost(spellid)` returns a table.
+
+Cost is found at:
+`GetSpellPowerCost(spellid)[1].cost`
 An example of how this could be used would be a custom function that you can call by sending the spellID and get the cost returned:
+
 ```LUA
 aura_env.GetCost = function(spellID, powerType)
     if not spellID then return end
@@ -51,18 +55,23 @@ aura_env.GetCost = function(spellID, powerType)
     end
 end
 ```
-```
+
+```Lua
 aura_env.GetCost(spellID [, powerType])
 ```
+
 An example of this function's use in a Weak Aura: [Link](https://wago.io/EJlriNM7X)
 
-### Acquiring the correct nameplate frame for a unit   
-If you're looking to attach an aura to a specific unit's nameplate, then use the following to get the correct frame.  
+## Acquire the correct nameplate frame for a unit
+
+If you're looking to attach an aura to a specific unit's nameplate, then use the following to get the correct frame.
+
 ```LUA
 C_NamePlate.GetNamePlateForUnit(unitID)
 ```
 
-### Anchoring a WA to a nameplate
+## Anchor a WA to a nameplate
+
 Using the above call we can get the nameplate for a specific unit and anchor a WA frame to it. Here's an example of how you might do that, in this case to attach a WA to our target's nameplate.
 
 In the On Show Action:
@@ -75,100 +84,123 @@ if plate then
 end
 ```
 
-### Range checking:
-#### UPDATE for added WeakAuras functionality
-WeakAuras now has a default trigger `status - Range Check` that allows for range checks to specified units. If you do need to do some range checking in custom functions then you can also use the WeakAuras functions to simplify things:    
+## Range checking
+
+### UPDATE for added WeakAuras functionality
+
+WeakAuras now has a default trigger `status - Range Check` that allows for range checks to specified units. If you do need to do some range checking in custom functions then you can also use the WeakAuras functions to simplify things:
+
 ```LUA
 WeakAuras.IsSpellInRange(spellId | spellName, unit)
-``` 
-This is very similar to the regular Blizzard function but allows the use of spellIDs or spell names. Returns a single value of nil, 0, or 1 for invalid target, out of range, in range respectively.     
+```
+
+This is very similar to the regular Blizzard function but allows the use of spellIDs or spell names. Returns a single value of nil, 0, or 1 for invalid target, out of range, in range respectively.
+
 ```LUA
 WeakAuras.GetRange(unit)
-``` 
-Since there's no way to get precise range info this is as close as it gets. Returns two number values for min and max possible distance from the given unit.     
+```
+
+Since there's no way to get precise range info this is as close as it gets. Returns two number values for min and max possible distance from the given unit.
+
 ```LUA
 WeakAuras.CheckRange(unit, range, operator)
-``` 
-Allows to check if in or out of a given distance from the target. Give a unit, range number and either ">=" or "<=". Returns boolean. 
+```
 
-#### General info on range checking without using WeakAuras-specific functions.
+Allows to check if in or out of a given distance from the target. Give a unit, range number and either ">=" or "<=". Returns boolean.
+
+### General info on range checking without using WeakAuras-specific functions
+
 With precise Unit positions being locked in meaningful content we're limited in the functions we can use to check ranges. The main options are `IsItemInRange()` and `IsSpellInRange()`. Although they seem very similar IsSpellInRange requires a spell **name** and a unit, while IsItemInRange will accept an item name, ID or Link, along with the unit. Also while IsItemInRange returns a simple boolean, IsSpellInRange returns a 1/0/nil for true/false/invalid.
 A simple spell range check would look like:
+
 ```LUA
 function()
     return IsSpellInRange((GetSpellInfo(203782)), "target") == 1
 end
 ```
+
 While a simple item range check would be:
+
 ```LUA
 function()
     return IsItemInRange(33278, "target")
 end
 ```
-#### Example of Use    
+
+### Example
+
 Say you want a trigger to check if there are 3 or more nameplates in range:
+
 ```LUA
 function()
     local count = 0
     for i = 1, 40 do
         local unit = "nameplate"..i
-        if UnitCanAttack("player", unit) 
-        and WeakAuras.CheckRange(unit, 8, "<=")  
+        if UnitCanAttack("player", unit)
+        and WeakAuras.CheckRange(unit, 8, "<=")
         then
             count = count + 1
         end
-    end 
+    end
     return count >= 3 -- change as needed
 end
 ```
 
-https://wago.io/SimpleRangeChecker - An example Aura using the above function.
+[https://wago.io/SimpleRangeChecker](https://wago.io/SimpleRangeChecker) - An example Aura using the above function.
 
-Honourable mentions for range checking go to:     
-  • `UnitInRange("unit")` which checks a generic distance for group members only (generally, are people close enough to be healed?)    
-  • `CheckInteractDistance("unit", distIndex)` which can be used to check some set distances like within range to trade/follow etc.    
-    
-### Class-coloured player names
+Honourable mentions for range checking go to:
+  • `UnitInRange("unit")` which checks a generic distance for group members only (generally, are people close enough to be healed?)
+  • `CheckInteractDistance("unit", distIndex)` which can be used to check some set distances like within range to trade/follow etc.
+
+## Class-coloured player names
+
 This snippet is for use in a custom text function and will return a player name with class colouring.
+
 ```LUA
 function()
     if aura_env.state and aura_env.state.sourceName and UnitExists(aura_env.state.sourceName) then
         return WA_ClassColorName(aura_env.state.sourceName)
     end
 end
-```    
+```
+
 This example uses `aura_env.state.sourceName` which is something that `event - combat log - spell - cast success` triggers might produce, and would work when the source of the event was someone in your group. The 4th, 5th and 6th lines are the important ones and they just need a valid [UnitId](https://wow.gamepedia.com/UnitId).
 
-### Manually get tooltip info:  
+## Get Tooltip Data
+
 ```LUA
 tooltipText, debuffType, tooltipSize = WeakAuras.GetAuraTooltipInfo(unit, index, filter)
 -- index is the actual aura index, not spellID etc.
 -- tooltipSize is probably formatted with commas if a large number
 ```
 
-### Get WeakAuras to help you track CDs:   
+## Get WeakAuras to help you track CDs
+
 ```LUA
 WeakAuras.WatchSpellCooldown(id)
--- Once initialised, will fire "events" for the spell on: 
-SPELL_COOLDOWN_READY 
-SPELL_COOLDOWN_STARTED 
-SPELL_COOLDOWN_CHANGED
+-- Once initialised, will fire "events" for the spell on:
+SPELL_COOLDOWN_READY -- Used for the cooldown ready trigger
+SPELL_COOLDOWN_CHANGED -- Used for the cooldown progress (spell) trigger
 ```
+
 These events all carry the spellID of the CD that's changing as their first arg.
 
-### Acquiring the region of a WeakAuras clone  
+## Acquiring the region of a WeakAuras clone
 
-*NOTE* - `aura_env.region` now returns the correct region for clones as well as normal Auras. this makes the following much less frequently needed. 
+*NOTE* - `aura_env.region` now returns the correct region for clones as well as normal Auras. this makes the following much less frequently needed.
 
-Especially useful for TSU auras. 
+Especially useful for TSU auras.
+
 ```LUA
 WeakAuras.GetRegion(auraID, cloneID)
 ```
+
 If this is being used within a code block that's specific to the clone (i.e. Custom Text, Custom Animations, On Show/Hide) then you can simply use `WeakAuras.GetRegion(aura_env.id, aura_env.cloneId)`
 
+## GCD Lookup
 
-### Checking the GCD
 Specifically this is for checking against a spell's CD to ensure that it is on CD and not just showing the global.
+
 ```LUA
 local gcdSTART, gcdDUR = GetSpellCooldown(61304) -- GCD
 local GCD_expirationTime = gcdSTART + gcdDUR
@@ -179,8 +211,9 @@ elseif spell_expirationTime > GCD_expirationTime then
     --we ARE on CD.
 end
 ```
-This can also be done with the assistance of a couple of WeakAuras functions:  
-Putting `WeakAuras.WatchGCD()` in an Aura's "On Init" gives access to:
+
+This can also be done with the assistance of a couple of WeakAuras functions. Putting `WeakAuras.WatchGCD()` in an Aura's "On Init" gives access to:
+
 ```LUA
 local start, duration = GetSpellCooldown(spellId)
 if duration > 0 and duration ~= WeakAuras.gcdDuration() then
@@ -190,8 +223,10 @@ else
 end
 ```
 
-### Formatting PercentHealth output text
-If using a `status - health` or `status - power` trigger, a variable will be available for percentages. However the placeholders `%percenthealth` and `%percentpower` are unformatted, and generally return many decimal places. To round it and add a percent sign you can use `%c` in the text box to open a custom code block, then paste: 
+## Format PercentHealth output text
+
+If using a `status - health` or `status - power` trigger, a variable will be available for percentages. However the placeholders `%percenthealth` and `%percentpower` are unformatted, and generally return many decimal places. To round it and add a percent sign you can use `%c` in the text box to open a custom code block, then paste:
+
 ```LUA
 function()
     if aura_env.state and aura_env.state.percenthealth then
@@ -200,19 +235,22 @@ function()
 end
 ```
 
-### Changing the colour of the CD "sweep"
+## Change the colour of the CD "sweep"
+
 Paste the following into `Actions - On Init - Custom` and adjust the 4 values in brackets for the required colour and opacity - (red, green, blue, alpha)
+
 ```LUA
 aura_env.region.cooldown:SetSwipeTexture([[Interface\AddOns\WeakAuras\Media\Textures\Square_White]])
 aura_env.region.cooldown:SetSwipeColor(0.17,0,0,0.8)
 ```
 
-### Adding an additional centre text to a Progress Bar
+## Add an additional centre text to a Progress Bar
+
 Add this to a code block that runs every frame (e.g. Custom Text), and set the `text` variable to what you want it to show (handles placeholders)
+
 ```LUA
 function()
     local text = "%p"
-    
     local r = aura_env.region
     if not r.text3 then
         local text3 = r.bar:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
@@ -224,8 +262,10 @@ function()
 end
 ```
 
-### Getting Boss Units (e.g on council fights)
+## Getting Boss Units (e.g on council fights)
+
 Put this into Actions - On Init - custom
+
 ```LUA
 local aura_env = aura_env
 local GetBossInfo = function()
@@ -243,35 +283,36 @@ local spawnChecker = CreateFrame("Frame")
 spawnChecker:RegisterEvent("INSTANCE_ENCOUNTER_ENGAGE_UNIT")
 spawnChecker:SetScript("OnEvent", GetBossInfo)
 ```
-This will give you a table of Boss unit IDs accessible via their NPC ID throughout your Aura. 
-e.g. `UnitIsUnit("player", aura_env.bossUnit[123456].."target")`
 
-### Getting dynamic info from non-active triggers
+This will give you a table of Boss unit IDs accessible via their NPC ID throughout your Aura, e.g. `UnitIsUnit("player", aura_env.bossUnit[123456].."target")`.
+
+## Getting dynamic info from non-active triggers
 
 ```LUA
 aura_env.GetTriggerState = function(trigger, field, aura, clone)
     if not clone then clone = aura_env.cloneId or "" end
-    if not aura then 
+    if not aura then
         if aura_env.id then
-            aura = aura_env.id 
+            aura = aura_env.id
         else
-            return false 
+            return false
         end
     end
     if WeakAuras.triggerState[aura]
     and WeakAuras.triggerState[aura][trigger]
     and WeakAuras.triggerState[aura][trigger][clone] then
-        return field and WeakAuras.triggerState[aura][trigger][clone][field] 
+        return field and WeakAuras.triggerState[aura][trigger][clone][field]
         or WeakAuras.triggerState[aura][trigger][clone]
     end
 end
 ```
 
-`GetTriggerState = function(trigger[, field[, aura[, clone]]])`    
-* `trigger` : number - trigger number as it appears in the trigger tab
-* `field` : string - a valid key in the state table
-* `aura` : string - aura_env.id
-* `clone` : string or number - aura_env.cloneId
+`GetTriggerState = function(trigger[, field[, aura[, clone]]])`
+
+- `trigger` : number - trigger number as it appears in the trigger tab
+- `field` : string - a valid key in the state table
+- `aura` : string - aura_env.id
+- `clone` : string or number - aura_env.cloneId
 
 e.g.
 `GetTriggerState(4, "expirationTime")`
@@ -279,8 +320,10 @@ Would try to fetch the expirationTime value from trigger 4
 `GetTriggerState(2, nil, "New 3")`
 Would try to get the whole state table from the Aura called "New 3"'s trigger2
 
-### Useful reference info on the Global table:
+## Useful reference info on the Global table
+
 Use `/dump VAR_NAME` in game to check their contents.
-* `ICON_LIST`: Raid target marker texture paths
-* `RAID_CLASS_COLORS`: Default colour info for classes
-* `COMBATLOG_DEFAULT_COLORS.schoolColoring` : Default colour info for damage schools
+
+- `ICON_LIST`: Raid target marker texture paths
+- `RAID_CLASS_COLORS`: Default colour info for classes
+- `COMBATLOG_DEFAULT_COLORS.schoolColoring` : Default colour info for damage schools
