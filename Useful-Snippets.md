@@ -33,20 +33,6 @@ for unit in WA_IterateGroupMembers() do
 end
 ```
 
-### Using GetSpellInfo() to differentiate between spells with the same name but different IDs:
-
-The `GetSpellinfo()` API call is not idempotent when used on a spellid (to my knowledge, it _is_ idempotent when you pass localized spell names, however)   
-`GetSpellInfo(GetSpellInfo(spellid)) == GetSpellInfo(spellid)` is not necessarily true.   
-You can use this to your advantage in situations where you have one spell that replaces another, such as with New/Half/Full Moon for balance druids, or Blunderbuss/Pistol Shot for outlaw rogues. You can use the following script to detect when a spell has been replaced:  
-```LUA
-local spellid = 123 --replace 123 with the appropriate spellid
-if select(7,GetSpellInfo(GetSpellInfo(spellid))) ~= spellid then --that spell has been replaced
-    --do something here
-else --the spell has not been replaced
-    --do something else here
-end
-```
-
 ### To get a spell's cost:   
 `GetSpellPowerCost(spellid)` returns a table.      
 Cost is found at:      
