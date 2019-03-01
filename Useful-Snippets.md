@@ -187,20 +187,6 @@ SPELL_COOLDOWN_CHANGED
 ```
 These events all carry the spellID of the CD that's changing as their first arg.
 
-### Edit your aura options programmatically
-Some aura settings (several in the display tab) can't be easily adjusted from within custom functions. In these instances you can use the following to acquire the aura's settings, adjust them, then save them back again. 
-```LUA
--- Get the aura data
-local data = WeakAuras.GetData(aura_env.id)
-local region = aura_env.region
-local regionType = WeakAuras.regions[aura_env.id].regionType
--- Make alterations
-data.inverse = not data.inverse -- this is an example of a change that could be made
--- Save the altered aura data
-WeakAuras.regionTypes[regionType].modify( WeakAurasFrame, region, data)
-```   
-_This is an expensive function, so call it sparingly._
-
 ### Acquiring the region of a WeakAuras clone  
 
 *NOTE* - `aura_env.region` now returns the correct region for clones as well as normal Auras. this makes the following much less frequently needed. 
