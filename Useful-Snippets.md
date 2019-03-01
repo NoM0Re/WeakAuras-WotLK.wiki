@@ -65,26 +65,15 @@ C_NamePlate.GetNamePlateForUnit(unitID)
 ### Anchoring a WA to a nameplate
 Using the above call we can get the nameplate for a specific unit and anchor a WA frame to it. Here's an example of how you might do that, in this case to attach a WA to our target's nameplate.
 
-Starting with whatever regular trigger you're using to show the info you want, add a trigger using the settings:     
-Custom - status - Every Frame
-and in the trigger paste the code:    
+In the On Show Action:
+
 ```LUA
-function()
-    local region = aura_env.region
-    local plate = C_NamePlate.GetNamePlateForUnit("target")
-    if plate then
-        region:ClearAllPoints()
-        region:SetPoint("BOTTOM", plate, "TOP", 0, 0)
-        return true
-    else
-        return false
-    end
+local region = aura_env.region
+local plate = C_NamePlate.GetNamePlateForUnit("target")
+if plate then
+    region:SetAnchor("BOTTOM", plate, "TOP")
 end
 ```
-Lastly ensure that this new trigger is not required for activation of the overall WA by using ANY at the top of the trigger tab. (If your WA requires multiple triggers before adding this new one then you may need to use Custom trigger logic to exclude this new one - https://github.com/WeakAuras/WeakAuras2/wiki/Aura-Activation-and-Deactivation#custom)
-
-This will anchor the WA to your target's nameplate, or if they're off screen it will hide it. To alter the position of the WA relative to the nameplate adjust the arguments in SetPoint() (https://wow.gamepedia.com/API_Region_SetPoint)     
-To avoid Every Frame you could use the events "Event - `PLAYER_TARGET_CHANGED, NAME_PLATE_UNIT_ADDED, NAME_PLATE_UNIT_REMOVED, NAME_PLATE_CREATED`". To avoid all issues though you would, in some situations, need to add a `WeakAuras.ScanEvents("NAMEPLATE_ANCHOR")` to Actions - On Show - Custom, then add `NAMEPLATE_ANCHOR` to the list of events. 
 
 ### Range checking:
 #### UPDATE for added WeakAuras functionality
