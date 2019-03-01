@@ -1,5 +1,25 @@
 # Useful Snippets
 
+## Table of Content
+
+* [Limit the # of clones in a TSU](#limit-the---of-clones-in-a-tsu)
+* [Easy iteration through group members](#easy-iteration-through-group-members)
+* [Get a spell's cost](#get-a-spell-s-cost)
+* [Acquire the correct nameplate frame for a unit](#acquire-the-correct-nameplate-frame-for-a-unit)
+* [Anchor a WA to a nameplate](#anchor-a-wa-to-a-nameplate)
+* [Range checking](#range-checking)
+* [Class-coloured player names](#class-coloured-player-names)
+* [Get Tooltip Data](#get-tooltip-data)
+* [Get WeakAuras to help you track CDs](#get-weakauras-to-help-you-track-cds)
+* [Acquiring the region of a WeakAuras clone](#acquiring-the-region-of-a-weakauras-clone)
+* [GCD Lookup](#gcd-lookup)
+* [Format PercentHealth output text](#format-percenthealth-output-text)
+* [Change the colour of the CD "sweep"](#change-the-colour-of-the-cd--sweep-)
+* [Add an additional centre text to a Progress Bar](#add-an-additional-centre-text-to-a-progress-bar)
+* [Getting Boss Units (e.g on council fights)](#getting-boss-units--eg-on-council-fights-)
+* [Getting dynamic info from non-active triggers](#getting-dynamic-info-from-non-active-triggers)
+* [Useful reference info on the Global table](#useful-reference-info-on-the-global-table)
+
 ## Limit the # of clones in a TSU
 
 This will also allow a parent dynamic group to sort them by order of creation.
