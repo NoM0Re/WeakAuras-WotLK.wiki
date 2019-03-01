@@ -1,6 +1,6 @@
 # Useful Snippets
 
-## Table of Content
+## Table of Contents
 
 * [Limit the # of clones in a TSU](#limit-the--of-clones-in-a-tsu)
 * [Easy iteration through group members](#easy-iteration-through-group-members)
