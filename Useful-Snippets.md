@@ -166,15 +166,6 @@ WeakAuras.GetRegion(auraID, cloneID)
 ```
 If this is being used within a code block that's specific to the clone (i.e. Custom Text, Custom Animations, On Show/Hide) then you can simply use `WeakAuras.GetRegion(aura_env.id, aura_env.cloneId)`
 
-### Useful adjustments to a WeakAura's DurationInfo
-To set a progress bar to start full, even with a trigger that uses a "remaining" value that's less than max, you can use this in Actions > On Show > Custom:
-```LUA
-aura_env.region:SetDurationInfo(aura_env.state.expirationTime - GetTime(), aura_env.state.expirationTime)
-```  
-To invert a progress bar programmatically (can now be done in Conditions if you don't need it to be in code) you can use:  
-```LUA
-aura_env.region:SetDurationInfo(aura_env.state.duration, aura_env.state.expirationTime, nil, true)
-```
 
 ### Checking the GCD
 Specifically this is for checking against a spell's CD to ensure that it is on CD and not just showing the global.
