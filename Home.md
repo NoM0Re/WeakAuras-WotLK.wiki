@@ -1,4 +1,4 @@
-Welcome to the WeakAuras documentation.
+Welcome to the WeakAuras wiki.
 
 WeakAuras is a framework that is intended to give you the power to display all sorts of information on your screen in useful and aesthetically pleasing ways. You have many options regarding what auras and events will trigger your displays, what your displays will look like, and what information they will show you. The purpose of this documentation is to explain these options to you, so that you can use the framework to its fullest extent.
 
