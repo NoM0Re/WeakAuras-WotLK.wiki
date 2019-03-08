@@ -1,4 +1,5 @@
 - [Introduction](#introduction)
+- [Video Tutorials](#video-tutorials)
 - [The "allstates" table](#the-allstates-table)
 - [States and Settings](#states-and-settings)
     - [Progress information](#progress-information)
@@ -24,6 +25,24 @@
 ## Introduction
 
 At its core the Trigger State Updater trigger type (referred to as "TSU") provides a way to create "states", in common parlance these are sometimes called "clones". That is many separate regions with their own separate Dynamic Info from a single trigger. If you're familiar with `event` type triggers or "full scan" aura triggers that provide the "auto-clone" option then you'll understand the concept. The clones will all take their general settings from the Aura's main settings so positioning them will usually require a Dynamic Group or some potentially intricate coding. Likewise all other settings will be shared across all clones; the colour set in the Display tab, the text settings, sizing and so on, unless you specifically use Conditions or Animations to alter them. All TSU triggers are effectively ["Status"](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Triggers#status) type triggers, and will receive the dummy events just as normal Status triggers do. 
+
+## Video Tutorials
+
+A few video tutorials have been made over the last few expansions. While they don't always include features that have been added since then, everything in them is still relevant and useful info.    
+
+**Pre-Legion:**
+
+* Short version by Hamsda - https://youtu.be/2_eioP-ecDc
+* Long version by Krazyito - https://youtu.be/Vwb10DG51aU
+
+**Late-Legion:**
+
+* Long version by Asakawa - https://youtu.be/P_kCDo5aefQ
+* Even longer version by Asakawa - https://youtu.be/ir0xP4kXvAI
+
+**BFA:**
+
+* Specific tutorial on TSU's "Custom Variables" by Asakawa - https://youtu.be/O0lNW2vxwGA
 
 ## The "allstates" table
 
