@@ -8,7 +8,7 @@
     - [Custom fields](#custom-fields)
 - [Example Trigger Function](#example-trigger-function)
     - [`return`, `show`, `changed`](#return-show-changed)
-- [Custom Variables ##](#custom-variables)
+- [Custom Variables](#custom-variables)
   - [Overlays](#overlays)
   - [Conditions](#conditions)
     - [Standard Conditions:](#standard-conditions)
