@@ -19,14 +19,15 @@
 
 ## Custom Code
 
-* **New!** [Custom Options](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Options)
+* [Custom Options](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Options)
 * [Custom Triggers](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Triggers)
 * [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env)
 * [Useful Variables and Functions within WeakAuras](https://github.com/WeakAuras/WeakAuras2/wiki/Useful-variables-and-functions-within-WeakAuras)
+* **New!** [Custom Dynamic Group Functions](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group)
 * [Custom Animation Functions](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions)
 * [Editing Aura Regions](https://github.com/WeakAuras/WeakAuras2/wiki/Editing-Aura-Regions)
 * [Custom Actions](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Actions)
-* [Trigger State Updater (TSU)](https://github.com/WeakAuras/WeakAuras2/wiki/Trigger-State-Updater-(TSU)) (Custom cloning Auras)
+* [Trigger State Updater (TSU)](https://github.com/WeakAuras/WeakAuras2/wiki/Trigger-State-Updater-(TSU))
 
 ## Related
 

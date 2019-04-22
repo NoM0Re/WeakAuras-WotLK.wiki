@@ -1,14 +1,17 @@
-## Normal Display Types
+# Normal Display Types
+
 Types which actually provide information and can be seen on the screen.
 
 ----
 
-### Texture
+## Texture
+
 The Texture type is one of the simplest displays. It shows a custom graphic which can be changed in color, shape, and rotation.
 
 Textures support both **Scale** and **Rotate** animations.
 
-#### Display options:
+### Display options
+
 * **Texture**: The graphic file that will be used. You can enter a custom file path in this field, or you can use the "Choose" button to open a texture picker.
 * **Color**: A color that will be applied to the texture. If the texture is white by default, this option will apply uniformly. If the texture has color by default, setting this option to pure white will maintain the textures default colors, and setting it to any other color will attempt to blend that color into the texture.
 * **Blend Mode**: WoW is able to draw textures to the screen in two different ways, and this is called the texture's Blend Mode. If you set the Blend Mode to "Opaque", the texture will be drawn to the screen normally. If you set the Blend Mode to "Glow", any blackness in the texture (including blackness added by the Color option) will be re-interpreted as transparency. This means a texture that is completely black would be invisible in "Glow" Blend Mode, and a texture with varying darkness will instead be drawn with varying transparency. Some textures are drawn on a black background with the expectation that you will use the "Glow" Blend Mode.
@@ -19,12 +22,14 @@ Textures support both **Scale** and **Rotate** animations.
 
 ----
 
-### Progress Texture
+## Progress Texture
+
 The Progress Texture type is a more advanced version of the Texture type. It combines two textures (usually from the same file, but with one greyed out) to form a foreground and a background, which are used to display the progress of the display's trigger (e.g., the duration of its aura).
 
 Progress Textures support **Scale** animations, but cannot be rotated.
 
-#### Display Options:
+### Display Options
+
 * **Foreground Texture**: The graphic file that will be used for the foreground.
 * **Background Texture**: The graphic file that will be used for the background. By default, this is automatically the same as the foreground.
 * **Mirror**: Mirrors both the foreground and the background textures horizontally.
@@ -42,12 +47,14 @@ Progress Textures support **Scale** animations, but cannot be rotated.
 
 ----
 
-### Progress Bar
+## Progress Bar
+
 The Progress Bar type is much like bars you have seen in other addons. It combines a bar texture, a name, a timer, and an icon to give you a maximal amount of information.
 
 Progress Bars support **Scale** animations, but cannot be rotated.
 
-#### Display Options:
+### Display Options
+
 * **Bar Texture**: The texture for the actual bar. These bar textures are provided by LibSharedMedia, so if you want a large selection, make sure you have [SharedMedia](http://www.wowace.com/addons/sharedmedia/) installed.
 * **Timer**: Toggles whether the bar's timer is visible.
 * **Text**: Toggles whether the bar's name is visible.
@@ -68,12 +75,14 @@ Progress Bars support **Scale** animations, but cannot be rotated.
 
 ----
 
-### Icon
+## Icon
+
 The Icon type shows a spell icon. It can also have a radial cooldown overlay.
 
 Icons support **Scale** animations, but cannot be rotated.
 
-#### Display Options:
+### Display Options
+
 * **Cooldown**: Toggles whether the cooldown overlay will be shown.
 * **Inverse**: Enabling this option will inverse the direction that the cooldown overlay is shown. That is, it will cause the progress to go from empty when an aura is at maximum duration to full when the aura is almost finished.
 * **Alpha**: Controls the transparency of the icon.
@@ -91,12 +100,14 @@ Note: many triggers will not specify a stack count, in which case the display's 
 
 ----
 
-### Text
+## Text
+
 The Text type is one of the simplest displays. It allows you to show a custom text message.
 
 Texts cannot be scaled or rotated.
 
-#### Display Options:
+### Display Options
+
 * **Display Text**: Allows you to specify a custom text message. This field supports multi-line text.
 * **Justify**: The justification of the text message.
 * **Text Color**: The color of the custom message.
@@ -106,8 +117,9 @@ Texts cannot be scaled or rotated.
 * [Default Position Options](#default-position-options)
 
 ----
+<!-- 
+## Timer
 
-### Timer
 The Timer type shows the remaining time of its trigger. Some triggers do not provide remaining time, in which case the timer will read "Inf". See [[Dynamic Information]] for more information.
 
 Timers cannot be scaled or rotated.
@@ -119,9 +131,10 @@ Timers cannot be scaled or rotated.
 * **Size**: The font size of the custom message. Unfortunately, WoW does not support font sizes larger than 25.
 * [Default Position Options](#default-position-options)
 
-----
+---- -->
 
 ## Group Display Types
+
 As opposed to normal display types, group display types do not provide information and cannot be seen. Instead, they are methods of organization for other displays. Putting normal displays in a group will allow those displays' options to all be set simultaneously. A group can also organize the positioning of its children. The behavior of that position organization depends on the type of the group.
 
 Note that the term "group" is used to refer to the Group and Dynamic Group types collectively, whereas the term "Group" is used to refer to the Group type specifically.
@@ -129,11 +142,13 @@ Note that the term "group" is used to refer to the Group and Dynamic Group types
 ----
 
 ### Group
+
 The normal Group type allows its children to be positioned anywhere. It provides a single anchor point to which children are anchored. The benefit is that moving the Group will move all of the Group's children to the same relative positions.
 
 The display options (aside from the default position options) of the Group are different than the display options of any other display type, because they are not actually saved in memory. Instead, they simply act upon, and detect, the positioning of the Group's children. This means that if you use one of the Group's display options, that setting can be unset by another one of the Group's options, or by moving any of the children of the Group.
 
-#### Display Options:
+### Display Options
+
 * **Horizontal Align**: Sets the horizontal coordinate of all the Group's children. "Left" aligns all their left edges to the Group's anchor point, "Center" aligns all their centers, and "Right" aligns all their right edges.
 * **Vertical Align**: Sets the vertical coordinate of all the Group's children. "Top" aligns all their left edges to the Group's anchor point, "Center" aligns all their centers, and "Bottom" aligns all their bottom edges.
 * **Distribute Horizontally**: Distributes the Group's children at regular intervals away from the Group's anchor point horizontally. For example, setting "Distribute Horizontally" to 100 will cause the first child's horizontal coordinate to be set to 0, the second child's horizontal coordinate to 100, the third to 200, etc. Setting this to 0 will have no effect.
@@ -144,11 +159,14 @@ The display options (aside from the default position options) of the Group are d
 
 ----
 
-### Dynamic Group
+## Dynamic Group
+
 The Dynamic Group type differs from the normal Group type because it explicitly controls the positioning of its children, and will change their positions dynamically based on which children are visible. The children will always be displayed in the same order (the order is defined by their order in the configuration sidebar), but children that are not currently visible will be "collapsed" and take up no space in the order.
 
-#### Display Options:
+### Display Options
+
 * **Grow**: Controls the direction in which the group's children will be displayed when they become visible. "Left", "Right", "Up", and "Down" all perform as you would expect. "Centered Horizontally" and "Centered Vertically" act like "Right" and "Down", respectively, except the center of the entire group always remains in the same place.
+* **Sort**: Controls how children are sorted within the Group. "None" will preserve the ordering which exists within the options panel. "Ascending" and "Descending" will sort by the progress information of the child, and finally "Hybrid" will allow you to specify one or more children which should be separated from the rest of the children and sorted as their own sub-list. Finally, "custom" allows you to write your own sort function, see [Custom Sort]()
 * **Align**: Controls whether the children will be aligned by their center or by an edge. The edges available for alignment are always perpendicular to the direction of growth.
 * **Space**: Controls how far away each successive child is from the child before it.
 * **Stagger**: Allows the Alignment of the group's children to be staggered, creating a stairstep-like appearance.
