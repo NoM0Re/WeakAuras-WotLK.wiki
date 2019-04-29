@@ -20,6 +20,8 @@ regionData = {
 }
 ```
 
+**Note: regionData objects are intended to be read only, but for performance reasons this is not enforced. Writing to the regionData object will result in undefined behavior.**
+
 ## Custom Sort
 
 Custom Sort is the more straightforward of the two new functions. You are given two regionData objects, and are expected to return true if the second must be sorted before the first:
