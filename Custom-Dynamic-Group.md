@@ -40,7 +40,7 @@ WeakAuras uses a perturbative insertion sort to maintain order. This means that 
 
 ## Custom Grow
 
-Custom Grow is slightly more involved, but still straightforward. You are given 2 parameters. The first is an empty table which is expected to be filled with positioning data, and the seconds is a table containing all active children, in sorted order (note that positioning always occurs after sorting). You are not expected to return anything, and anything you do return from this function are ignored.
+Custom Grow is slightly more involved, but still straightforward. You are given 2 parameters. The first is an empty table which is expected to be filled with positioning data, and the second's is a table containing the regionData of all active children, in sorted order (note that positioning always occurs after sorting). You are not expected to return anything, and anything you do return from this function are ignored.
 
 ```lua
 function(newPositions, activeRegions)
