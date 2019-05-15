@@ -17,6 +17,9 @@ regionData = {
     dataIndex = 1, -- number which indicates the order the child appears in the options Pane, starting at 1.
     data = {...}, -- table containing data with which to construct the child's aura
     region = {...}, -- the region object which was built from the data for this child.
+    xOffset = 0, -- x offset from previous layout function execution. This may be nil on the first layout.
+    yOffset = 0, -- y offset from previous layout function execution. This may be nil on the first layout.
+    show = true, -- Boolean indicating if the region was allowed to be shown (note that this is not the same as a region being active)
 }
 ```
 
