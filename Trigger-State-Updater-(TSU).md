@@ -24,7 +24,7 @@
 
 ## Introduction
 
-At its core the Trigger State Updater trigger type (referred to as "TSU") provides a way to create "states", in common parlance these are sometimes called "clones". That is many separate regions with their own separate Dynamic Info from a single trigger. If you're familiar with `event` type triggers or "full scan" aura triggers that provide the "auto-clone" option then you'll understand the concept. The clones will all take their general settings from the Aura's main settings so positioning them will usually require a Dynamic Group or some potentially intricate coding. Likewise all other settings will be shared across all clones; the colour set in the Display tab, the text settings, sizing and so on, unless you specifically use Conditions or Animations to alter them. All TSU triggers are effectively ["Status"](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Triggers#status) type triggers, and will receive the dummy events just as normal Status triggers do. 
+At its core the Trigger State Updater custom trigger type (referred to as "TSU") provides a way to create "clones". That is many separate regions with their own separate Dynamic Info from a single trigger. If you're familiar with `event` type triggers or `aura` triggers that provide the "auto-clone" option then you'll understand the concept. The clones will all take their general settings from the Aura's main settings so positioning them will usually require a Dynamic Group or some potentially intricate coding. Likewise all other settings will be shared across all clones; the colour set in the Display tab, the text settings, sizing and so on, unless you specifically use Conditions or Animations to alter them. All TSU triggers are effectively ["Status"](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Triggers#status) type triggers, and will receive the dummy events just as normal Status triggers do. 
 
 ## Video Tutorials
 
@@ -46,7 +46,9 @@ A few video tutorials have been made over the last few expansions. While they do
 
 ## The "allstates" table
 
-So how do you make a new State/Clone? When you make a new trigger with the Trigger State Updater type, WeakAuras will send the `allstates` table into that function as the first arg. You make a new State by adding a subTable to `allstates` containing some specific settings, then returning `true` from the function. 
+So how do you make a new State/Clone? When you make a new trigger with the Trigger State Updater type, WeakAuras will send the `allstates` table into that function as the first arg (followed by the event name and the event's own args, as normal). You make a new State by adding a subTable to `allstates` containing some specific settings, then returning `true` from the function. 
+
+A good way to conceptualise TSU is to think of the `allstates` table as the way that you can communicate with the WA addon and tell it what clones you want it to make, change, or remove. And to think of a separation between "states" and "clones". The WA addon reads the table of "states" that you give it and creates "clones" based on them. But, for instance, you can't simply change a "state" you previously made to `nil` and expect the associated "clone" to be removed. You need to change the `state.show = false` and let WA remove the clone. WA will also then remove the state table for you at that point. (Also, see [below](#return-show-changed) for relevant info on the importance of using `changed`) 
 
 ## States and Settings
 
@@ -315,7 +317,7 @@ function()
 end
 ```
 Each variable that you save in the state can be accessed like this and will run these scripts for each state.
-Imagine that instead of a simple string "Red" you instead sent a small table of RGB values. `colour = {1,0.25,0}`. Then your animation function can simply output the RGB values from that table. The possibilities that are opened up with custom fields are massive. 
+Imagine that instead of a simple string "Red" you instead sent a small table of RGB values. `colour = {1,0.25,0}`. Then your animation function can simply output the RGB values from that table. The possibilities that are opened up with custom fields are great. 
 
 ## State Fields and Text Output
 
