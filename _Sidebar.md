@@ -3,7 +3,7 @@
 ## Main Pages
 
 * [Home](https://github.com/WeakAuras/WeakAuras2/wiki)
-* [Api Documentation](https://github.com/WeakAuras/WeakAuras2/wiki/api-doc)
+* [Api Documentation](https://github.com/WeakAuras/WeakAuras2/wiki/API-Documentation)
 * [Getting Involved](https://github.com/WeakAuras/WeakAuras2/blob/master/CONTRIBUTING.md)
 * Setting up a [Lua Dev Environment](https://github.com/WeakAuras/WeakAuras2/wiki/Lua-Dev-Environment)
 * [Useful Snippets](https://github.com/WeakAuras/WeakAuras2/wiki/Useful-Snippets)
