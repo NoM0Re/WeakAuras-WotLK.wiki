@@ -49,7 +49,9 @@ See the [TSU Wiki page](https://github.com/WeakAuras/WeakAuras2/wiki/Trigger-Sta
 Only available for Status type custom triggers. When set to `Every Frame`, the trigger will not require any events, but will instead be checked using an OnUpdate script.
 
 #### Event(s)
-A list of events which will cause the custom trigger function to be called (as well as the untrigger function, if the trigger function returns false). Multiple events can be separated by whitespace and/or commas.
+A list of events which will cause the custom trigger function to be called (as well as the untrigger function, if the trigger function returns false). Multiple events can be separated by whitespace and/or commas. As of WeakAuras 2.12.4, you can do some filtering within this field such as `UNIT_TARGET:boss1:boss2:boss3:boss4:boss5`  This will filter out any events that are not related to that unitid.  
+
+For `COMBAT_LOG_EVENT_UNFILTERED` you can also filter subevents: `COMBAT_LOG_EVENT_UNFILTERED:SPELL_CAST_START` as well as abbreviate it: `CLEU:SPELL_CAST_START:SPELL_AURA_APPLIED`
 
 #### Custom Trigger
 The custom trigger field should be an anonymous function which returns true if the trigger should become active. The function will be passed all the arguments that are specified for the event that triggered, starting with the name of the event. If the function returns false, nil, or nothing, the trigger will not automatically become inactive - instead, failure of the trigger function will cause the untrigger function to be called. For trigger state updater triggers, please refer to the section at the bottom.
