@@ -7,6 +7,7 @@ WeakAuras version 2.10 and later supports custom option panels. This allows auth
 - [Author Mode](#author-mode)
 - [Common Option Fields](#common-option-fields)
 - [Option Types](#option-types)
+- [Option Groups](#option-groups)
 - [User Mode](#user-mode)
 - [aura_env.config](#aura_envconfig)
 - [Tips & Tricks](#tips-and-tricks)
@@ -35,9 +36,12 @@ Each of these controls will change how the option is rendered and behaves while 
 Below the option header are several inputs which control the behavior and appearance of the option in `User Mode`. Some of these are common to all option types:
 
 - Display Name - The title that the user will see for this option in `User Mode`.
-- Option Key - The key by which you can access the user's choice for this option in custom code. See [aura_env.config](#aura_envconfig) for details. This is *always* interpreted as a string valued key. **Warning: If you have duplicate option keys in your Options, then the value that you will access will not be well defined.** If you have duplicate keys, then WeakAuras will warn you by highlighting the affected options' key fields red, and the mouseover tooltip of the Option Key will tell you which other options have identical keys.
+- Option Key - The key by which you can access the user's choice for this option in custom code. See [aura_env.config](#aura_envconfig) for details. This is *always* interpreted as a string valued key.
+  - **NOTE**: It is illegal to have multiple options on the same aura with duplicate keys. Attempting to do so will cause the new key you are writing to be rejected. This is done for the sake of your sanity. ;)
 - Option Type - The type of widget which the user will see. This also determines any additional controls which appear in `Author Mode`. See [Option Types](#option-types) for details on what each option type supports and expects.
-- Width - The width of the option. WeakAuras uses AceConfigDialog to render Custom Options (and most of the rest of the options interface, for the record). A width of 1 represents *half* of the width of the panel, and a width of 2 represents the whole width. Think of it as 2 columns, side by side. If the remaining width in one row is insufficient for an option, then it will be rendered on the next row.
+- Width - The width of the option.
+  - A width of 1 represents *half* of the width of the panel, and a width of 2 represents the whole width. Think of it as 2 columns, side by side.
+  - If the remaining width in one row is insufficient for an option, then it will be rendered on the next row.
 - Default - The default value. In `User Mode`, once the user has begun to modify the controls, a button labeled `Reset To Default` will appear. Clicking it will reset all of the values to the default that you choose here.
 - Tooltip - These two options (the toggle and the text input) determine what tooltip will be shown when the user mouses over the option in `User Mode`. Toggling the tooltip checkbox off will disable the tooltip; while toggled on, you can edit the text which will be shown. This is best used for explaining what an option does when the Display Name is insufficient to explain on its own.
 
@@ -149,6 +153,36 @@ A Dropdown Menu. This option type is more complex than the other basic option ty
 - Default - The default value control here is a dropdown menu, whose options are determined by the values you enter into the controls below. **Note: in custom code, the value you get will be an integer (starting at 1) which represents the user choice.** So, if you have `{'val1', 'val2', 'val3'}` as choices in a dropdown menu option, and the user picks `'val2'`, then you will see `2` as the value chosen in custom code.
 - Value controls - Each existing value in the dropdown menu will be on its own row. You can edit the string which the user will see, or delete the entry by clicking the red X, or by entering an empty string into the input field.
 - New Value - Enter a value here to add a new option to the dropdown menu. The controls in `Author Mode` will extend to accomodate it.
+
+## Option Groups
+
+WeakAuras 2.13 and later supports the formation of Option Groups, which are designed to allow authors to create complex option UIs, with better organization. An option group is, at its core, an option with other options nested inside. The value of the option group in aura_env.config is always a table, and the group type determines how the table is arranged.
+
+![option_group_preview](https://i.imgur.com/OJjwXjk.png)
+
+**NOTE**: WeakAuras supports arbitrary nesting of option groups, and it is ultimately up to you how far you wish to nest things. However, deep nesting of groups does not always make sense from a UI/UX perspective, so some degree of caution is recommended, so that you do not accidentally make a horrifically complicated UI.
+
+### Option Group Fields
+
+- Display Name
+  - The title of the option group. This is displayed in the collapseible header.
+- Group Key
+  - The location within the config table where this option group exists. The behavior of this field is identical to that of non-group options, and duplicate keys are still forbidden.
+- Collapsible Group
+  - if this option is checked, then the group will be rendered in `User Mode` with a text button which toggles visibility of its children when pressed, similar to `Author Mode`.
+- Start Collapsed
+  - Determines if the group is collapsed in its default state. Has no effect if the group is not collapsible.
+- Group Type
+  - Currently, `Simple` and `Array` are supported as option group types:
+    1. `Simple` groups have their sub options' values located directly in the group's table. So, if you have an simple group with a key `foo`, and that group has a option toggle with a key `bar`, then you can find the value of `bar` at `aura_env.config.foo.bar`.
+    2. `Array` groups have copies of their sub options' values in an array of 0 or more subtables of the group's table. This allows the user to make multiple similar entries with similar data (quite handy for e.g. setting up an interrupt rotation). If you have an array with key `foo`, and a sub option in that array with key `bar`, then you may find the values of `bar` at `aura_env.config.foo[index].bar`, where `index` is an integer which represents the...index of the entry you are searching. Entries into an array always constitute a contiguous range from 1 to `#aura_env.config[key]`, where `key` is the key of an array group.
+- Number of Entries
+  - Dropdown menu, with 3 options. Controls how the entries in an array are limited. Has no effect on simple groups:
+    - Unlimited - array has no limit on # of entries, and the user may create and delete entries at willl.
+    - Limited - array may not have more than the # of entries specified in the `Entry Limit` slider. The user will be blocked from adding entries which exceed this limit.
+    - Fixed Size - like `Limited`, but array may not have fewer than the # of specified entries, either. The user will be blocked from creating *or* deleting entries for this array.
+- Entry Limit
+  - Slider, which specifies the size of the array. Has no effect if the array is unlimited.
 
 ## User Mode
 
