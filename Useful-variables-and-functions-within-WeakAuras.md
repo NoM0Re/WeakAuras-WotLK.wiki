@@ -57,6 +57,13 @@ _The rest of this article covers elements of WeakAuras that were not specificall
 
 ## Variables
 
+### Self Variables
+Sometimes, when writing custom code, the coder will want to store a varaible that has eitehr the user's name, or GUID to make sure that a specific event was performed by the player.  While you can store these yourself with no issues, WeakAuras already provides variables you can use yourself.
+
+`WeakAuras.me = GetUnitName("player", true)` and `WeakAuras.myGUID = UnitGUID("player")`
+
+The first one will provide the player name, while the second will provide your GUID.
+
 ### `TriggerState`
 
 `WeakAuras.triggerState[aura_env.id]`     
