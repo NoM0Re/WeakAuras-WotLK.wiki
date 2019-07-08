@@ -60,9 +60,9 @@ _The rest of this article covers elements of WeakAuras that were not specificall
 ### Self Variables
 Sometimes, when writing custom code, the coder will want to store a variable that has either the user's name, or GUID to make sure that a specific event was performed by the player.  While you can store these yourself with no issues, WeakAuras already provides variables you can use yourself.
 
-`WeakAuras.me = GetUnitName("player", true)` and `WeakAuras.myGUID = UnitGUID("player")`
+`WeakAuras.me` will provide the player name, which you can find implemented [here](https://github.com/WeakAuras/WeakAuras2/blob/a753a5da919a1ee3aefb1db24d16d6b439f61179/WeakAuras/BuffTrigger.lua#L77), while `WeakAuras.myGUID` will provide your GUID, which you can find implemented [here](https://github.com/WeakAuras/WeakAuras2/blob/a753a5da919a1ee3aefb1db24d16d6b439f61179/WeakAuras/BuffTrigger.lua#L898)
 
-The first one will provide the player name, while the second will provide your GUID.
+
 
 ### `TriggerState`
 
