@@ -19,7 +19,7 @@
 - ["aura_env.state"](#aura_envstate)
 - [State Fields and Text Output](#state-fields-and-text-output)
 - [A very important note about making changes to clone regions](#a-very-important-note-about-making-changes-to-clone-regions)
-- [TSU - Frequently asked questions and some frequently made mistakes](#tsu-frequently-asked-questions-and-some-frequently-made-mistakes)
+- [TSU - Frequently asked questions and some frequently made mistakes](#tsu---frequently-asked-questions-and-some-frequently-made-mistakes)
 
 
 ## Introduction
