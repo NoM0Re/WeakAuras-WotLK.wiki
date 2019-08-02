@@ -1,6 +1,6 @@
 - [Introduction](#introduction)
 - [Video Tutorials](#video-tutorials)
-- [The "allstates" table](#the-allstates-table)
+- [The "allstates" table](#the-%22allstates%22-table)
 - [States and Settings](#states-and-settings)
     - [Progress information](#progress-information)
     - [Overlays](#overlays)
@@ -9,14 +9,14 @@
 - [Example Trigger Function](#example-trigger-function)
     - [`return`, `show`, `changed`](#return-show-changed)
 - [Custom Variables](#custom-variables)
-  - [Overlays](#overlays)
+  - [Overlays](#overlays-1)
   - [Conditions](#conditions)
     - [Standard Conditions:](#standard-conditions)
     - [Custom Conditions:](#custom-conditions)
     - [Complex Custom Conditions:](#complex-custom-conditions)
   - [Custom Variables Conclusion :](#custom-variables-conclusion)
 - [State Table Keys](#state-table-keys)
-- ["aura_env.state"](#aura_envstate)
+- ["aura_env.state"](#%22auraenvstate%22)
 - [State Fields and Text Output](#state-fields-and-text-output)
 - [A very important note about making changes to clone regions](#a-very-important-note-about-making-changes-to-clone-regions)
 - [TSU - Frequently asked questions and some frequently made mistakes](#tsu---frequently-asked-questions-and-some-frequently-made-mistakes)
@@ -72,7 +72,6 @@ can be set by either setting `progressType` to `"static"` or `"timed"`:
   * `total = number`
  
 Other "progress" related fields:
-* `resort = boolean`: Set to true if you want changes to the states to be reflected in the container group's sorting. This needs to be reset along with resetting `changed` upon any changes to the index or expiration. 
 * `autoHide = boolean`: Set to `true` to make the display automatically hide after `expirationTime` is passed.
 
 #### Overlays
