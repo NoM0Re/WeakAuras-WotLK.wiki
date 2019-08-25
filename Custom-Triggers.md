@@ -67,3 +67,7 @@ The status and event custom triggers can return dynamic information by implement
 
 ## OPTIONS event
 Each aura that is displayed in the Options receives a fake "OPTIONS" event. Custom auras can react to this event and setup states that are useful while the options are open. These states are automatically cleared on closing the options. 
+
+If a trigger does not provide any states in response to the OPTIONS event, fake states are automatically created.
+
+Note, that due to legacy concerns, errors from triggers while reacting to the OPTIONS event are currently silently ignored.
