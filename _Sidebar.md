@@ -24,6 +24,7 @@
 * [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env)
 * [Useful Variables and Functions within WeakAuras](https://github.com/WeakAuras/WeakAuras2/wiki/Useful-variables-and-functions-within-WeakAuras)
 * **New!** [Custom Dynamic Group Functions](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group)
+* **New!** [Custom Anchor Function](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Anchor)
 * [Custom Animation Functions](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions)
 * [Editing Aura Regions](https://github.com/WeakAuras/WeakAuras2/wiki/Editing-Aura-Regions)
 * [Custom Actions](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Actions)
