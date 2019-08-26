@@ -10,3 +10,5 @@ function()
     end
 end
 ```
+
+For dynamically anchoring multiple auras to multiple frames, refer to dynamic group [Custom Grow Functions](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#custom-grow) and [Group by Frame](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#group-by-frame)
