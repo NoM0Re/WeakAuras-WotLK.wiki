@@ -2,6 +2,8 @@
 
 WeakAuras 2.12 introduces the ability to write custom functions for a dynamic group's Grow and Sort options, which will allow you to define what your group should look like very precisely.
 
+WeakAuras 2.14 extended it to group and anchor regions by frames.
+
 ## aura_env
 
 In a dynamic group, `aura_env` has a slightly different meaning. There is no state information, so `aura_env.state` is always nil. Additionally, there is no such thing as a cloned group, so `aura_env.cloneId` is always nil. There is a new value which is provided to you, which can be accessed at `aura_env.child_envs`. This is a table which contains all of the `aura_env` tables of the group's children, in dataIndex order.
@@ -56,3 +58,58 @@ end
 ```
 
 If a child is not given any position data, then it is hidden, and moved to position 0, 0. You may hide a child at a particular spot other than 0, 0 (useful if you use the animated expand/collapse option) by setting the third value in the position data to `false`.
+
+
+Since WeakAuras 2.14 Custom Grow function can also be used to group and anchor children per frame
+
+```lua
+function(newPositions, activeRegions)
+    -- make a list of regionData for each frame
+    local frames = {}
+    for _, regionData in ipairs(activeRegions) do
+        local unit = regionData.region.state and regionData.region.state.unit
+        if unit then
+            local frame = C_NamePlate.GetNamePlateForUnit(unit)
+            if frame then
+                frames[frame] = frames[frame] or {}
+                tinsert(frames[frame], regionData)
+            end
+        end
+    end
+    for frame, regionsData in pairs(frames) do
+        local totalWidth = #regionsData - 1
+        for _, regionData in ipairs(regionsData) do
+            totalWidth = totalWidth + (regionData.data.width or regionData.region.width)
+        end
+        local x, y = - totalWidth/2, - (#regionsData - 1)/2
+        newPositions[frame] = {}
+        for i, regionData in ipairs(regionsData) do
+            x = x + (regionData.data.width or regionData.region.width) / 2
+            newPositions[frame][regionData] = { x, y }
+            x = x + (regionData.data.width or regionData.region.width) / 2
+        end
+    end
+end
+```
+
+## Group by Frame
+
+The Group by Frame option use pre-built growers functions to group and anchor regions to frames.
+`Nameplates` to nameplates found from `state.unit`. 
+`Unit Frames` to unit frames found from `state.unit`. 
+`Custom Frames` give you control over which frame each region should be anchored to.
+
+```lua
+function(frames, activeRegions)
+    for _, regionData in ipairs(activeRegions) do
+        local unit = regionData.region.state and regionData.region.state.destUnit
+        if unit then
+            local frame = C_NamePlate.GetNamePlateForUnit(unit)
+            if frame then
+                frames[frame] = frames[frame] or {}
+                tinsert(frames[frame], regionData)
+            end
+        end
+    end
+end
+```
