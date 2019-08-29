@@ -4,4 +4,4 @@ This page will document features we remove or change that are no longer backward
 
 ## Aura Bars
 
-In 2.14 we deprecated the `Sticky Duration` option. If you were using it in combination with custom code that used `SetDurationInfo`, setting `Maximum Progress` to the value should achieve the same result.
+In 2.14 we removed the `Sticky Duration` option. If you were using it in combination with custom code that used `SetDurationInfo`, setting `Maximum Progress` to the value should achieve the same result.
