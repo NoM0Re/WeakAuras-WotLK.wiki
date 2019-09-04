@@ -19,6 +19,8 @@ function(expirationTime, rawDuration, progress, formatedDuration, name, icon, st
 end
 ```
 
+#### Note:
+
 If you directly follow a text replacement with more text instead of a space you can break WA's ability to catch the placeholder. In cases like this you can let WA know which is the text replacement bit by using curly brackets. For example:
 
 * `%{p}seconds`
