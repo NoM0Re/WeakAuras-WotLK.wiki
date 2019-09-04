@@ -18,7 +18,33 @@ function(expirationTime, rawDuration, progress, formatedDuration, name, icon, st
   return "some", "strings", "in", "a", "list", "like", "this"
 end
 ```
+
 ***
+
+### Info from specific triggers
+
+You can display any of the text replacements available on triggers, even if the trigger in question isn't currently supplying Dynamic Info to your Aura using the trigger number, then a dot, then the replacement string. For example:
+
+* `%2.p`
+* `%4.health`
+* `%3.unitName`
+
+These values can also be accessed via the custom text function using the `aura_env.states` table, accessing trigger 2's stacks value like so:
+
+```LUA
+function()
+    if aura_env.states and aura_env.states[2] then
+    --Just the normal nil checking required, 
+    -- as you would always need to when digging into a table's children
+        return aura_env.states[2].stacks
+    end
+end
+```
+
+Custom text functions set to update on "Trigger Update" will fire when any trigger's values change. 
+
+***
+
 ### Additional Replacement Patterns
 
 Some triggers will supply additional information which is available to be used as a text replacement. You will be able to see what is supplied by hovering over a text field (a tooltip will explain what's available, [like so](https://i.imgur.com/aZTKH5n.png). These are not ever formatted, so they may not be particularly pretty. For example, the `%percenthealth` replacement  will have full precision, which is usually around 8 decimal places. You can format these values yourself, if you use a `%c` pattern instead, with a function like this:
