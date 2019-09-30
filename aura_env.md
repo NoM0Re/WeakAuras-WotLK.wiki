@@ -15,26 +15,6 @@ function()
     -- Return the Icon we found. (Moonkin, Bear, or None)
     return aura_env.icon
 end
-
-```
-
-If you are still confused on how `aura_env` is initialized here is a quick example of what it may look like
-```Lua
--- Combined Display function
-function()
-  -- Localized variables that are available across all Display functions
-  local aura_env = {
-    id = AURA_NAME
-  } -- example
-
-  local trigger_function = function()
-    -- Trigger code
-  end
-
-  local untrigger_function = function()
-    -- Untrigger code
-  end
-end
 ```
 
 ### Within `aura_env`
