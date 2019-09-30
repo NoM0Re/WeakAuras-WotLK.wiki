@@ -66,13 +66,13 @@ Sometimes, when writing custom code, the coder will want to store a variable tha
 
 ### `TriggerState`
 
-`WeakAuras.triggerState[aura_env.id]`     
-The `triggerState` table for each Aura contains all the state information for the triggers in an Aura, including any clone states they might carry.     
+There are situations where you cannot use `aura_env.state` as it hasn't been formed yet. For those situations you may access the trigger state externally as such:
 
-`WeakAuras.triggerState[aura_env.id].triggers`        
-The most commonly useful part of this table is the `triggers` table. The current status of each of the Aura's triggers are saved in this table as a Boolean (true/false) value.
-            
-For example, `WeakAuras.triggerState[aura_env.id].triggers[3]` returns `true` if the third trigger in the WeakAura is active. 
+`local triggerState = WeakAuras.GetTriggerStateForTrigger(auraID, triggernum)`     
+
+This will return a table of the states for a trigger. If the trigger is **not** a cloning aura, you may access the state through `triggerState[""]`.
+
+A state value you may find useful here is `show`.
 
 ### `WeakAuras.GetActiveConditions(aura_env.id,aura_env.cloneId)`
 
