@@ -17,7 +17,7 @@
 * [Change the colour of the CD "sweep"](#change-the-colour-of-the-cd--sweep-)
 * [Add an additional centre text to a Progress Bar](#add-an-additional-centre-text-to-a-progress-bar)
 * [Getting Boss Units (e.g on council fights)](#getting-boss-units--eg-on-council-fights-)
-* [## Adjusting 3D Models](#adjusting-3d-models)
+* [Adjusting 3D Models](#adjusting-3d-models)
 * [Getting dynamic info from non-active triggers](#getting-dynamic-info-from-non-active-triggers)
 * [Useful reference info on the Global table](#useful-reference-info-on-the-global-table)
 
