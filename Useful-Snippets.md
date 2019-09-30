@@ -264,24 +264,6 @@ aura_env.region.cooldown:SetSwipeTexture([[Interface\AddOns\WeakAuras\Media\Text
 aura_env.region.cooldown:SetSwipeColor(0.17,0,0,0.8)
 ```
 
-## Add an additional centre text to a Progress Bar
-
-Add this to a code block that runs every frame (e.g. Custom Text), and set the `text` variable to what you want it to show (handles placeholders)
-
-```LUA
-function()
-    local text = "%p"
-    local r = aura_env.region
-    if not r.text3 then
-        local text3 = r.bar:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-        r.text3 = text3
-        r.text3:SetFont(r.text:GetFont()) -- reload UI if you need this to update
-        r.text3:SetPoint("CENTER", r.bar)
-    end
-    r.text3:SetText(WeakAuras.ReplacePlaceHolders(text, r))
-end
-```
-
 ## Getting Boss Units (e.g on council fights)
 
 Put this into Actions - On Init - custom
