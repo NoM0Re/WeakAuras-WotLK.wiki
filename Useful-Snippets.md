@@ -6,7 +6,6 @@
 * [Easy iteration through group members](#easy-iteration-through-group-members)
 * [Get a spell's cost](#get-a-spell-s-cost)
 * [Acquire the correct nameplate frame for a unit](#acquire-the-correct-nameplate-frame-for-a-unit)
-* [Anchor a WA to a nameplate](#anchor-a-wa-to-a-nameplate)
 * [Range checking](#range-checking)
 * [Class-coloured player names](#class-coloured-player-names)
 * [Get Tooltip Data](#get-tooltip-data)
@@ -15,7 +14,6 @@
 * [GCD Lookup](#gcd-lookup)
 * [Format PercentHealth output text](#format-percenthealth-output-text)
 * [Change the colour of the CD "sweep"](#change-the-colour-of-the-cd--sweep-)
-* [Add an additional centre text to a Progress Bar](#add-an-additional-centre-text-to-a-progress-bar)
 * [Getting Boss Units (e.g on council fights)](#getting-boss-units--eg-on-council-fights-)
 * [Adjusting 3D Models](#adjusting-3d-models)
 * [Getting dynamic info from non-active triggers](#getting-dynamic-info-from-non-active-triggers)
@@ -89,20 +87,6 @@ If you're looking to attach an aura to a specific unit's nameplate, then use the
 
 ```LUA
 C_NamePlate.GetNamePlateForUnit(unitID)
-```
-
-## Anchor a WA to a nameplate
-
-Using the above call we can get the nameplate for a specific unit and anchor a WA frame to it. Here's an example of how you might do that, in this case to attach a WA to our target's nameplate.
-
-In the On Show Action:
-
-```LUA
-local region = aura_env.region
-local plate = C_NamePlate.GetNamePlateForUnit("target")
-if plate then
-    region:SetAnchor("BOTTOM", plate, "TOP")
-end
 ```
 
 ## Range checking
