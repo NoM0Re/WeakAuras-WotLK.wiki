@@ -46,7 +46,7 @@ local region = aura_env.region
 region:Color(1,0,0,0.5) 
     -- Sets the aura to red and half opacity
 
-region:SetAnchor("BOTTOMLEFT", WeakAuras.regions["Other Aura"].region, "TOPRIGHT")
+region:SetAnchor("BOTTOMLEFT", WeakAuras.GetRegion("Other Aura"]), "TOPRIGHT")
     -- Anchors the aura to another aura.
 
 region:SetOffset(0, 10)
@@ -64,8 +64,7 @@ regions:SetGlow(true)
     -- Makes the aura glow
 
 region:SetIcon(132089)
-region:SetIcon([[interface/icons/ability_ambush.blp]])
-    -- Sets the aura's icon to the Rogue's Stealth icon. https://www.wowhead.com/icons can help find icon IDs or icon Paths.
+    -- Sets the aura's icon to the Rogue's Stealth icon. https://www.wowhead.com/icons can help find icon IDs.
  
 region:SetInverse(true)
    -- Inverts the progress direction
@@ -82,7 +81,7 @@ region:SetOrientation("VERTICAL")
 
 ## Specific frames within the aura regions
 
-These frames inherit all the expected methods of their types. For example, a FontString frame will have the methods listed [here](http://wowprogramming.com/docs/widgets/FontString).
+These frames inherit all the expected methods of their types. For example, a FontString frame will have the methods listed [here](https://wow.gamepedia.com/Widget_API#FontString).
 
 ### ICONS
 
