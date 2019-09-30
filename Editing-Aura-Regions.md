@@ -46,7 +46,7 @@ local region = aura_env.region
 region:Color(1,0,0,0.5) 
     -- Sets the aura to red and half opacity
 
-region:SetAnchor("BOTTOMLEFT", WeakAuras.GetRegion("Other Aura"]), "TOPRIGHT")
+region:SetAnchor("BOTTOMLEFT", WeakAuras.GetRegion("Other Aura"), "TOPRIGHT")
     -- Anchors the aura to another aura.
 
 region:SetOffset(0, 10)
@@ -146,6 +146,16 @@ aura_env.region.model:SetScript("OnUpdate", function(self, elaps)
         self:SetSequenceTime(0, elapsed);
 end);
 ```
+
+# Sub elements
+
+Elements that can be added or removed in the Display tab are a new type of frame called a sub element. Currently there are 3 types of sub elements:
+
+* `subtext` (FontString)
+* `border` (Frame)
+* `barmodel` (PlayerModel)
+
+These may be accessed through `aura_env.region.subregions`, a table containing all of the elements listed in the Display tab of an aura.
 
 # Clones
 
