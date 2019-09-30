@@ -1,8 +1,10 @@
 "Region" is a general term in the WoW UI for a type of frame that can hold content. On this page, however, "Region" will refer specifically to the base frame of any Aura. For the most part WeakAuras provides settings in its config for changes you might want to make to Aura regions or their child frames, but advanced users can tweak additional settings or change things dynamically through custom code. It should be noted that doing so is moving out of "supported" uses of WeakAuras, so there can be no guarantee that changes made in future development won't affect work you do. 
 
-All regions can be accessed from within the Aura with `aura_env.region` (which will return the specific clone region if called from code within a clone) or from outside with `WeakAuras.GetRegion(id, cloneId)`. 
+Aura base regions can be accessed from within the Aura with `aura_env.region` (which will return the specific clone region if called from code within a clone) or from outside with `WeakAuras.GetRegion(id, cloneId)`. 
 
-_Note: You may see some auras which access `WeakAuras.regions`. This is a internal data structure of WeakAuras and is subject to change without prior warnings. Use `GetRegion` as a mildly safer alternative._
+_Note: Editing Aura regions in code can be very useful but should always be viewed as a last resort. Most properties that you might adjust in code can be adjusted via the Conditions tab and that should always be the method used if at all possible._
+
+_Note2: You may see some auras which access `WeakAuras.regions`. This is a internal data structure of WeakAuras and is subject to change without prior warnings. Use `GetRegion` as a mildly safer alternative._
 
 ## Some Basic Examples
 ```lua
@@ -79,89 +81,27 @@ region:SetOrientation("VERTICAL")
     -- Changes the progress bar's orientation to be vertical.
 ```
 
-## Specific frames within the aura regions
+### Sub-elements
 
-These frames inherit all the expected methods of their types. For example, a FontString frame will have the methods listed [here](https://wow.gamepedia.com/Widget_API#FontString).
+Additional frames can be added to the base Aura in the display tab via the "Sub-elements" section. These can be reordered to control how these frames layer
 
-### ICONS
+* `subtext` (text frame)
+* `subborder` (border frame)
+* `subbarmodel` (model frame)
 
-* `cooldown` (Cooldown frame)
-* `icon` (Texture)
-* `stacks` (FontString)
-    * This is the primary text.
-* `text2` (FontString)
-    * Secondary text frame.
-
-### Progress Bars
-
-* `border` (Frame)
-* `bar` (sub-region)
-    * `fg` (Texture - foreground)
-    * `bg` (Texture - background)
-    * `spark` (Texture - spark)
-* `icon` (Texture)
-* `stacks` (FontString - text _on icon_)
-* `text` (FontString - Left Text)
-* `timer` (FontString - Right Text)
-
-### Texture
-
-* `texture` (Texture)
-
-### Text
-
-* `text` (FontString)
-
-### Progress Texture
-
-* `background` (Texture)
-* `foreground` (Texture)
-
-### Model
-
-* `Border` (Frame)
-* `model` (PlayerModel)
-
-### 3D Model function
-3D model type regions have a few unique functions and the region can be modified at `aura_env.region.model`.
-
-```lua
--- Set the display positioning of the model (z, x, y)
-aura_env.region.model:SetPosition(-5, 0, 10);
-
--- Set the rotation of the model in radians
-aura_env.region.model:SetFacing(rad(180));
-aura_env.region.model:SetFacing(3.14); -- these do the same thing
-
--- Change the model (note that you may need to adjust the z, x, y positioning)
-aura_env.region.model:SetModel("Creature\\Arthaslichking\\arthaslichking.m2")
-
--- Change the model to match a unitID
-aura_env.region.model:SetUnit("target")
-
--- Change animation speed
-local elapsed=0
-aura_env.region.model:SetScript("OnUpdate", function(self, elaps)
-        elapsed = elapsed + (elaps * 500); -- the important bit is right here: 1000 = normal speed, 500 = half speed, etc
-        self:SetSequenceTime(0, elapsed);
-end);
+These may be accessed via `aura_env.region.subRegions`, an array containing all of the elements listed in the Display tab of an aura. 
+The order of the elements in the array reflects the order in Display tab, but to serve as a quick example of using the subRegions table, you could find a text element like so:
+```LUA
+for i, subregion in ipairs(aura_env.subRegions) do
+    if subregion.type == "subtext" then
+        -- do stuff
+    end
+end
 ```
 
-# Sub elements
+### Clones
 
-Elements that can be added or removed in the Display tab are a new type of frame called a sub element. Currently there are 3 types of sub elements:
-
-* `subtext` (FontString)
-* `border` (Frame)
-* `barmodel` (PlayerModel)
-
-These may be accessed through `aura_env.region.subregions`, a table containing all of the elements listed in the Display tab of an aura.
-
-# Clones
-
-`aura_env.region` will give the "current" region in cloning Auras too, when used within the clone's functions (custom text, animations, Actions, etc.) "Cloning Auras" being those that use `auto-clone` options in their triggers (aura-group/multitrigger, some event triggers etc.) or custom triggers that use the Trigger State Updater to create multiple outputs. If you ever need to acquire clone regions and `aura_env.region` isn't an option then you can use: 
+`aura_env.region` will give the "current" region in a "cloning Aura" when used within the clone's functions (custom text, animations, Actions, etc.) _"Cloning Auras" being those that use `auto-clone` options in their triggers (aura-group/multitrigger, some event triggers etc.) or custom triggers that use the Trigger State Updater to create multiple outputs._ If you ever need to acquire clone regions and `aura_env.region` isn't an option then you can use: 
 ```LUA
 WeakAuras.GetRegion("Aura name/ID", "Aura clone ID")
-Within the aura these details are:
-WeakAuras.GetRegion(aura_env.id, aura_env.cloneId)
 ```
