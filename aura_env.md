@@ -22,9 +22,8 @@ end
 * `id` simply outputs the name of the current aura.
 * `cloneId` is used with "Trigger State Updater" where it will return unique ID for each state.
 * `region` is the region of the aura. See [here](https://github.com/WeakAuras/WeakAuras2/wiki/Editing-Aura-Regions) for more.
-* `state` is a table that stores information about the current state. The current state is the one that the aura is pulling dynamic information from. All of the values you can use for text replacements in the tooltip for text in the display tab are state values.
-  * `%percenthealth` would be `aura_env.state.percenthealth`
-* `states` is a table that stores the state information of every trigger, similar to `state`
+* `state` is a table that stores information about the current state. The current state is the one that the aura is pulling dynamic information from. See below for more information.
+* `states` is a table that stores the state information of every trigger, similar to `state`.
   * `aura_env.states[2]` would access the state of the second trigger.
 
 ### Within `aura_env.state` and `aura_env.states`
@@ -35,5 +34,7 @@ Some potentially useful ones are:
 * `aura_env.state.expirationTime`
 * `aura_env.state.icon`
 * `aura_env.state.spellId`
+
+All text replacements are valid state values. These can be found in the tooltip when mousing over the Display Text box in the Display tab. `%percenthealth` would equate to `aura_env.state.percenthealth`, for example.
 
 Be especially careful to catch `nil` values from these variables before using them in things like custom animation functions.
