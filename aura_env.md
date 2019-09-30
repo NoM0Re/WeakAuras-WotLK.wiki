@@ -22,8 +22,8 @@ end
 * `id` simply outputs the name of the current aura.
 * `cloneId` is used with "Trigger State Updater" where it will return unique ID for each state.
 * `region` is the region of the aura. See [here](https://github.com/WeakAuras/WeakAuras2/wiki/Editing-Aura-Regions) for more.
-* `state` is a table that stores information about the current state. Use the below for loop to find more information about the state. The current state is the one that the aura is pulling dynamic information from.
-  * `for k,v in pairs(aura_env.state) do print(k,v) end`
+* `state` is a table that stores information about the current state. The current state is the one that the aura is pulling dynamic information from. All of the values you can use for text replacements in the tooltip for text in the display tab are state values.
+  * `%percenthealth` would be `aura_env.state.percenthealth`
 * `states` is a table that stores the state information of every trigger, similar to `state`
   * `aura_env.states[2]` would access the state of the second trigger.
 
