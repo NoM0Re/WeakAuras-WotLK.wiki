@@ -35,6 +35,6 @@ Some potentially useful ones are:
 * `aura_env.state.icon`
 * `aura_env.state.spellId`
 
-All text replacements are valid state values. These can be found in the tooltip when mousing over the Display Text box in the Display tab. `%percenthealth` would equate to `aura_env.state.percenthealth`, for example.
+All text replacements are valid state values. These can be found in the tooltip when mousing over the Display Text box in the Display tab, as seen [here](https://i.imgur.com/aZTKH5n.png). `%percenthealth` would equate to `aura_env.state.percenthealth`, for example.
 
 Be especially careful to catch `nil` values from these variables before using them in things like custom animation functions.
