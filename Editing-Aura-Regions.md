@@ -92,7 +92,7 @@ Additional frames can be added to the base Aura in the display tab via the "Sub-
 These may be accessed via `aura_env.region.subRegions`, an array containing all of the elements listed in the Display tab of an aura. 
 The order of the elements in the array reflects the order in Display tab, but to serve as a quick example of using the subRegions table, you could find a text element like so:
 ```LUA
-for i, subregion in ipairs(aura_env.subRegions) do
+for i, subregion in ipairs(aura_env.region.subRegions) do
     if subregion.type == "subtext" then
         -- do stuff
     end
