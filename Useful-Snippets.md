@@ -14,7 +14,7 @@
 * [GCD Lookup](#gcd-lookup)
 * [Format PercentHealth output text](#format-percenthealth-output-text)
 * [Change the colour of the CD "sweep"](#change-the-colour-of-the-cd--sweep-)
-* [Getting Boss Units (e.g on council fights)](#getting-boss-units--eg-on-council-fights-)
+* [Getting Boss Units (e.g on council fights)](#getting-boss-units-eg-on-council-fights)
 * [Adjusting 3D Models](#adjusting-3d-models)
 * [Getting dynamic info from non-active triggers](#getting-dynamic-info-from-non-active-triggers)
 * [Useful reference info on the Global table](#useful-reference-info-on-the-global-table)
