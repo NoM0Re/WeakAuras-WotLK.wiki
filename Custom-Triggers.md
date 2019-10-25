@@ -54,7 +54,9 @@ A list of events which will cause the custom trigger function to be called (as w
 As of WeakAuras 2.12.4, you can do some limited filtering on specific events. 
 * On all `UNIT` events you can filter by the unitID the event carries. e.g.:
   * `UNIT_SPELLCAST_SUCCEEDED:player`
-  * `UNIT_TARGET:boss1:boss2:boss3:boss4:boss5`
+  * `UNIT_TARGET:boss1:boss2`
+
+You can also use meta-units `arena`, `boss`, `nameplate` or `group`
 * For `COMBAT_LOG_EVENT_UNFILTERED` you can also filter subevents. e.g.:
   * `COMBAT_LOG_EVENT_UNFILTERED:SPELL_CAST_START` 
   * `CLEU:SPELL_CAST_START:SPELL_AURA_APPLIED` (Note you can use the abbreviated event name "CLEU" too)
