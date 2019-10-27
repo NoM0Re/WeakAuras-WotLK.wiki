@@ -15,12 +15,12 @@ WeakAuras source code (with one exception) does not have any external libraries 
 
 ## Create Symlinks
 
-In order to load your working copy of WeakAuras in WoW, you will need to have the addon "installed" just like if you install any addon in WoW. Fortunately this is fairly simple to set up by creating directory symbolic links in Interface/Addons/ which points to each of the addons in this repository. You will need to create 4 such symlinks for WeakAuras for Battle for Azeroth, and 2 for WeakAuras Classic:
+In order to load your working copy of WeakAuras in WoW, you will need to have the addon "installed" just like if you install any addon in WoW. Fortunately this is fairly simple to set up by creating directory symbolic links in Interface/Addons/ which points to each of the addons in this repository. You will need to create 4 such symlinks for WeakAuras for Retail WoW, and 2 for WeakAuras Classic:
 
 - WeakAuras
 - WeakAurasOptions
-- WeakAurasTemplates (BFA only)
-- WeakAurasModelPaths (BFA only)
+- WeakAurasTemplates (Retail only)
+- WeakAurasModelPaths (Retail only)
 
 Windows:
 
@@ -37,14 +37,14 @@ Currently, the Battle.Net App has a bug where it will occasionally delete any sy
 
 ## Create Multiple Worktrees
 
-This step is optional, and is helpful only if you intend on developing for both WeakAuras Battle For Azeroth and WeakAuras Classic. Since we do not ship the same code for these versions of WeakAuras, the setup is slightly different. Happily, git has a feature which was developed for just this kind of scenario, [git-worktree](https://git-scm.com/docs/git-worktree):
+This step is optional, and is helpful only if you intend on developing for both WeakAuras Retail and WeakAuras Classic. Since we do not ship the same code for these versions of WeakAuras, the setup is slightly different. Happily, git has a feature which was developed for just this kind of scenario, [git-worktree](https://git-scm.com/docs/git-worktree):
 
 ```sh
 # in your WeakAuras repository:
 git worktree add ../WeakAuras-classic
 ```
 
-This will create a new worktree which is attached to the same repository. You can now set this worktree up for Classic development, while still having your original worktree set up for BFA development. Git operations such as push, pull, add, rm, commit all work exactly as you'd normally expect, with the one exception that `git switch` may sometimes fail if the branch you are switching to is already checked out on a different worktree. `git switch --ignore-other-worktrees` may be used to override this.
+This will create a new worktree which is attached to the same repository. You can now set this worktree up for Classic development, while still having your original worktree set up for Retail development. Git operations such as push, pull, add, rm, commit all work exactly as you'd normally expect, with the one exception that `git switch` may sometimes fail if the branch you are switching to is already checked out on a different worktree. `git switch --ignore-other-worktrees` may be used to override this.
 
 ## A proper Editor
 
