@@ -1,10 +1,37 @@
 # Setting up the environment
 
-## Code from Git
+## Clone the Repository
 
-We suggest using a  Git checkout outside of the `Interface\Addons` to develop WeakAuras. The Git repository does contain a few files not related to the addon but to the development of it that you should take advantage of. So checkout the repository to a different path and use `mklink /d` to link from the `Interface\Addons` folder to your Git checkout. 
+Clone the WeakAuras repository anywhere, using your favorite Git Repository app with the URL `https://github.com/WeakAuras/WeakAuras2.git`, or use this command in your favorite CLI: 
+```
+git clone https://github.com/WeakAuras/WeakAuras2.git
+```
 
-*Important*: The checkout does not contain the needed libraries so you will have to either install those separately or copy the `Libs` folder from a WeakAuras package downloaded from Curse/WowAce into you checkout, it will then get ignored by Git and therefore not overwritten when you switch branches etc.
+*Note: we don't recommend cloning the repository anywhere in the World of Warcraft folder directly. See [below](https://github.com/WeakAuras/WeakAuras2/wiki/Lua-Dev-Environment#create-symlinks) for directions on how to load your dev environment in World of Warcraft.*
+
+## Setup Libraries
+
+WeakAuras source code (with one exception) does not have any external libraries checked directly into the repository. Thus you will need to get these libraries and drop them into `./WeakAuras/Libs/` manually. The simplest way to do this is to download a packaged release (e.g. from one of [these links](https://github.com/WeakAuras/WeakAuras2/releases)), and copy the libraries from there into your repository.
+
+## Create Symlinks
+
+In order to load your working copy of WeakAuras in WoW, you will need to have the addon "installed" just like if you install any addon in WoW. Fortunately this is fairly simple to set up by creating directory symbolic links in Interface/Addons/ which points to each of the addons in this repository. You will need to create 4 such symlinks for WeakAuras for Battle for Azeroth, and 2 for WeakAuras Classic:
+
+- WeakAuras
+- WeakAurasOptions
+- WeakAurasTemplates (BFA only)
+- WeakAurasModelPaths (BFA only)
+
+Windows:
+
+```
+> mklink /d "path\to\World of Warcraft\_retail_\Interface\Addons\WeakAuras" "path\to\repository\WeakAuras"
+symbolic link created for WeakAuras <<===>> path\to\repositoy\WeakAuras
+```
+
+### Battle.Net Workaround
+
+Currently, the Battle.Net App has a bug where it will occasionally delete any symlinks you've created in the WoW directory. This happens on every game update, and as of October 2019 remains unfixed. This can be worked around by editing the icon of the symlink. If you use [CurseBreaker](https://github.com/AcidWeb/CurseBreaker), then the `symlink_protection` command will set this up in one step for you.
 
 
 ## A proper Editor
