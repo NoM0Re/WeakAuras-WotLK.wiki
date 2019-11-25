@@ -5,12 +5,12 @@ For a list of all commands that interact with the WoW client, see [the WoW API](
 
 For more information on Lua syntax, see [Programming in Lua](http://www.lua.org/pil/).
 
-There is a special variable provided by WeakAuras that holds the [UnitID](http://www.wowpedia.org/UnitId) of the unit currently being scanned for auras. This is really only useful for Group-based Aura triggers. For example, if you create a display with the following trigger settings:
-
-The display's On Show Custom Code can be used to announce the name of the person on whom Beacon of Light is cast, with the following code:
+The aura's On Show Custom Code can be used to announce the name of the person on whom Beacon of Light is cast, with the following code:
 ```lua
-local name = GetUnitName(WeakAuras.CurrentUnit)
+local name = GetUnitName(aura_env.state.name)
 SendChatMessage("Beacon of Light on "..name, "RAID")
 ```
 
 Each custom action (OnInit, OnShow, OnHide) does not require a function to be used.
+
+For more information about `aura_env` see [here](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env).
