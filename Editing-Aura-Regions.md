@@ -53,7 +53,10 @@ region:SetAnchor("BOTTOMLEFT", WeakAuras.GetRegion("Other Aura"), "TOPRIGHT")
     -- Anchors the aura to another aura.
 
 region:SetOffset(0, 10)
-    -- Changes the aura's anchored offset. Up by 10 pixels
+    -- Sets aura's anchored offset to the coordinate at 0, 10.
+
+region:SetOffsetRelative(0, 10)
+    -- Changes the aura's anchored offset relative to its normal offset. Up by 10 pixels.
 
 region:SetDesaturated(true)
     -- Makes the icon/texture greyscale
