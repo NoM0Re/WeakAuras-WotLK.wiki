@@ -23,6 +23,7 @@ All used with `aura_env.region:FunctionName()`
   * Main colour output of the aura. Icon colour for Icons, bar colour for Progress Bars, etc.
 * `SetAnchor(anchorPoint, relativeTo, relativePoint)`
 * `SetOffset(x,y)`
+* `SetOffsetRelative(x,y)`
 * `SetOffsetAnim(x,y)`
 * `SetDesaturated(bool)`
 * `SetDurationInfo(duration, expirationTime, static, inverse)`
