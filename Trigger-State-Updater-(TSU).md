@@ -97,7 +97,8 @@ _See the example below for how these would be used in an actual trigger_
     
 TSU triggers have the "Tooltip on Mouseover" option available by default in the Display tab. However you need to provide specific information in the state in order for the tooltip you want to show. With that option ticked you need to use:    
 * `spellId = number`: To show a spell's tooltip    
-* `itemId = number` : To show an item's tooltip    
+* `itemId = number` : To show an item's tooltip 
+* `link = string` : To show the tooltip of anything that can be put in a link. Useful, of course, for showing specific items (rather than generic ones from itemId) but also can show spells, achievements, quests, etc.    
 * `unit = string` : a valid unitID    
   * `unitBuffIndex = number` : To show the tooltip for a specific buff on the specified unit.    
   * `unitDebuffIndex = number` : To show the tooltip for a specific debuff on the specified unit.    
