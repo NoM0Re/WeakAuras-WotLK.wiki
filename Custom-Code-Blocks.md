@@ -34,9 +34,9 @@ If the Aura you're making produces clones then this code block will run for each
 
 ## Chat Message - Custom Code
 
-**COPY DETAILS FROM DISPLAY!!**
+This code block is accessed by using the Chat Message option, with `%c` in the Message text. The string(s) you return will be inserted into the message that you send. 
 
-This code block is accessed by using the Chat Message option, with `%c` in the Message text. The string you return will be inserted into the message that you send. 
+Although it's likely that Custom Text functions in Actions will be much simpler than those in Display, all the info is the same so see [below for extensive details](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#custom-text)
 
 # Display
 
@@ -88,4 +88,27 @@ return string[, string, string]
 * You can return multiple values.
 * You can return `nil`, it will be handled as an empty string.
 
-* Useful further reading: [Text Replacements](https://github.com/WeakAuras/WeakAuras2/wiki/Text-Replacements)
+##### "Update Custom Text On..."
+
+Above this code block in the interface is a setting "Update Custom Text On..."
+
+* "Trigger Update" will fire the custom function when the Dynamic Info from any trigger in the Aura changes in any way. It will not fire when a custom trigger returns true from its trigger function unless that custom trigger also adjusts one of the Dynamic Infos it carries
+* "Every Frame" will fire the custom function every time the screen redraws (your Frames Per Second). This should be avoided where possible, since it means it will often be running when there is no change to update. When it _is_ necessary though, don't worry too much, just code your function with efficiency in mind. Any application where you're outputting a timer will inevitably require "Every Frame". 
+
+##### Useful further reading: 
+* [Text Replacements](https://github.com/WeakAuras/WeakAuras2/wiki/Text-Replacements)
+
+## Custom Anchor Function
+
+The custom anchor function is updated on trigger update and should return a frame.
+
+This example paired with a "cast" trigger with unit = "player" will anchor the region to your target's nameplate
+```lua
+function()
+    if aura_env.state.destUnit then
+        return C_NamePlate.GetNamePlateForUnit(aura_env.state.destUnit)
+    end
+end
+```
+
+For dynamically anchoring multiple auras to multiple frames, refer to dynamic group [Custom Grow Functions](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#custom-grow) and [Group by Frame](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#group-by-frame)
