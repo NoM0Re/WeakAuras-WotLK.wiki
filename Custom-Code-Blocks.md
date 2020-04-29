@@ -186,3 +186,59 @@ end
 * [Custom Triggers Wiki page](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Triggers)
 * [TSU Wiki page](https://github.com/WeakAuras/WeakAuras2/wiki/Trigger-State-Updater-(TSU))
   * With TSU being an advanced trigger type it is strongly advised to read the full wiki page for it before using. 
+
+## Duration Info
+
+* One arg sent in, the "trigger" table. This arg is sent for internal WA reasons and is unlikely to ever be useful to users. 
+* Expected return - Duration Info can either carry a timer or a static value/total, the values returned are slightly different in each case 
+
+###### Returned values
+
+* Timed info should simply return two values `return duration, expirationTime`
+  * `duration` - `number`, total duration of the timer in seconds
+  * `expirationTime` - `number`, relative to GetTime(), when the timer will expire. 
+* Static info should return three, `return value, total, isStatic`
+  * `value` - `number`, the current value
+  * `total` - `number`, the total or maximum value
+  * `isStatic - `boolean`, this simply tells WA that the previous 2 values given should be interpreted as Static Duration rather than Timed. 
+
+##### Further Reading:
+* [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information)
+
+## Name Info
+
+* One arg sent in, the "trigger" table. This arg is sent for internal WA reasons and is unlikely to ever be useful to users. 
+* Expected return is a single string. 
+
+##### Further Reading:
+* [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information)
+
+## Icon Info
+
+* One arg sent in, the "trigger" table. This arg is sent for internal WA reasons and is unlikely to ever be useful to users. 
+* Expected return is a valid texture path. This can be in the form of an iconID, or a path string. 
+* This function is used for Icon and Progress Bar Aura Types, while Icon Info is used for Texture and Progress Texture Aura Types.  
+
+##### Examples:
+
+```LUA
+function()
+    return GetSpellTexture(123456)
+end
+```
+```LUA
+function() 
+     return "Interface\\TargetingFrame\\UI-RaidTargetingIcon_1"
+end
+```
+
+IconIDs can also be found through a database site like Wowhead ([example image](https://i.imgur.com/Wm3E2Ds.png)) or WoW.tools ([example link](https://wow.tools/files/#search=powerwordbarrier&page=1&sort=0&desc=asc))
+
+##### Further Reading:
+* [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information)
+
+## Texture Info
+
+*See Icon Info.*
+
+* This function is used for Texture and Progress Texture Aura Types, while Icon Info is used for Icon and Progress Bar Aura Types.  
