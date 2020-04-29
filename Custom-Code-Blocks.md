@@ -100,9 +100,11 @@ Above this code block in the interface is a setting "Update Custom Text On..."
 
 ## Custom Anchor Function
 
-The custom anchor function is updated on trigger update and should return a frame.
+* No args are sent in to the function
+* It is Fired on [Trigger Update](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#update-custom-text-on)
+* Expected return is a reference to a [UI Frame](https://wow.gamepedia.com/UIOBJECT_Frame). This frame can be a WA Aura/region, a Blizzard UI element, or another Addon's frame. 
 
-This example paired with a "cast" trigger with unit = "player" will anchor the region to your target's nameplate
+This example, using with a *Status - Cast* trigger with setting *Unit = Player*, will anchor the region to your target's nameplate
 ```lua
 function()
     if aura_env.state.destUnit then
@@ -111,4 +113,76 @@ function()
 end
 ```
 
-For dynamically anchoring multiple auras to multiple frames, refer to dynamic group [Custom Grow Functions](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#custom-grow) and [Group by Frame](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#group-by-frame)
+For dynamically anchoring multiple auras to multiple frames refer to dynamic group [Custom Grow Functions](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#custom-grow) and [Group by Frame](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#group-by-frame)
+
+# Trigger
+
+## Custom Activation
+
+* One argument sent in to the function, the `triggers` table, an array containing a boolean for the activated state of each trigger in the Aura
+* Runs when any trigger in the Aura's "active" state changes from false to true or vice versa.
+* Expected return is a single Boolean for whether the Aura should show or not. 
+
+Example - this example function would display the aura if trigger 1 is active and at least one of triggers 2 or 3 is also active.
+```LUA
+function(triggers)
+  return triggers[1] and (triggers[2] or triggers[3])
+end
+```
+
+See [this page](https://github.com/WeakAuras/WeakAuras2/wiki/Aura-Activation-and-Deactivation) for general info on Activation. 
+
+## Custom Trigger
+
+* Args sent in to the function depend on the trigger type, see below
+* Expected return is a boolean for whether the trigger should be active or not. 
+
+##### Args
+
+* If you use Custom - Status - Every Frame, then no args will be sent in to the function.
+* If you use Custom Status - Event(s) - <listed events> or Custom - Event(s) - <listed events>, then WA will send the event name as the first arg, followed by the event's own args, into your function. 
+* If you use Custom - Trigger State Updater then WA will always send the `allstates` table as the first arg
+  * If you use Every Frame then there will be no following args.
+  * If you use Event(s) - <listed events>, then the second arg will be the event's name, followed by the event's own args.
+
+##### Examples
+
+Using Custom - Status - Event - [UNIT_HEALTH](https://wow.gamepedia.com/UNIT_HEALTH)
+```LUA
+function(event, unit)
+    if unit == "player" then
+        return UnitHealth("player") > 1000
+    end
+end
+```
+
+Using Custom - Event - [CLEU](https://wow.gamepedia.com/COMBAT_LOG_EVENT)
+```LUA
+function(event, timestamp, subEvent, hideCaster, sourceGUID, sourceName, sourceFlags, sourceRaidFlags, destGUID, destName, destFlags, destRaidFlags, ...)
+    if subEvent == "SPELL_CAST_SUCCESS" and sourceGUID == UnitGUID("player") then
+        return true
+    end
+end
+```
+
+Using Custom - TSU - Event - [UNIT_HEALTH](https://wow.gamepedia.com/UNIT_HEALTH)
+```LUA
+function(allstates, event, unit)
+    if unit == "player" then
+        allstates[""] = {
+            show = true,
+            changed = true,
+            progressType = "static",
+            value = UnitHealth("player"),
+            total = UnitHealthMax("player"),
+        }
+        return true
+    end
+end
+```
+
+##### Further reading:
+
+* [Custom Triggers Wiki page](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Triggers)
+* [TSU Wiki page](https://github.com/WeakAuras/WeakAuras2/wiki/Trigger-State-Updater-(TSU))
+  * With TSU being an advanced trigger type it is strongly advised to read the full wiki page for it before using. 
