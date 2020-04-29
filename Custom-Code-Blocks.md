@@ -104,7 +104,7 @@ Above this code block in the interface is a setting "Update Custom Text On..."
 * It is Fired on [Trigger Update](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#update-custom-text-on)
 * Expected return is a reference to a [UI Frame](https://wow.gamepedia.com/UIOBJECT_Frame). This frame can be a WA Aura/region, a Blizzard UI element, or another Addon's frame. 
 
-This example, using with a *Status - Cast* trigger with setting *Unit = Player*, will anchor the region to your target's nameplate
+This example, using with a **Status - Cast** trigger with setting **Unit = Player**, will anchor the region to your target's nameplate
 ```lua
 function()
     if aura_env.state.destUnit then
@@ -187,6 +187,12 @@ end
 * [TSU Wiki page](https://github.com/WeakAuras/WeakAuras2/wiki/Trigger-State-Updater-(TSU))
   * With TSU being an advanced trigger type it is strongly advised to read the full wiki page for it before using. 
 
+## Custom Untrigger
+
+* Args sent in to this function are the same as those in the Trigger 
+* Expected return is a boolean. Return true if the trigger *should* untrigger, false if it should remain active. 
+* The Untrigger function only runs if the trigger returns false/nil. 
+
 ## Duration Info
 
 * One arg sent in, the "trigger" table. This arg is sent for internal WA reasons and is unlikely to ever be useful to users. 
@@ -203,7 +209,7 @@ end
   * `isStatic - `boolean`, this simply tells WA that the previous 2 values given should be interpreted as Static Duration rather than Timed. 
 
 ##### Further Reading:
-* [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information)
+* [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#duration-info)
 
 ## Name Info
 
@@ -211,7 +217,7 @@ end
 * Expected return is a single string. 
 
 ##### Further Reading:
-* [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information)
+* [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#name-info)
 
 ## Icon Info
 
@@ -235,10 +241,39 @@ end
 IconIDs can also be found through a database site like Wowhead ([example image](https://i.imgur.com/Wm3E2Ds.png)) or WoW.tools ([example link](https://wow.tools/files/#search=powerwordbarrier&page=1&sort=0&desc=asc))
 
 ##### Further Reading:
-* [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information)
+* [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#icon-info)
 
 ## Texture Info
 
-*See Icon Info.*
+**See [Icon Info](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#icon-info).**
 
 * This function is used for Texture and Progress Texture Aura Types, while Icon Info is used for Icon and Progress Bar Aura Types.  
+
+## Stack Info
+
+* One arg sent in, the "trigger" table. This arg is sent for internal WA reasons and is unlikely to ever be useful to users. 
+* Expected return is a single number. 
+
+The way the Conditions tab processes this Info is as a number so it will cause errors if you try to return a string or other value. 
+
+##### Further Reading:
+* [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#stack-info)
+
+## Overlay Info
+
+* One arg sent in, the "trigger" table. This arg is sent for internal WA reasons and is unlikely to ever be useful to users. 
+* Expected return - Overlays can behave in two distinct ways and the returned values required in each case differ
+
+##### Returned values
+
+* For non-moving overlays `return left_value, right_value`
+  * The values are numbers and relative to the `duration` of "timed" Duration Info, or the `total` of an "static" Duration Info.
+  * you define both points of the Overlay
+* For moving overlays `return direction, width`
+  * `direction` - `string`, Either `"forward"` or `"backward"`, setting whether the Overlay should lead or trail the progressing edge of the Aura. 
+  * `width` - `number`, relative to the `duration` or `total` defined in the Duration Info, setting the size of the Overlay. 
+
+The Colours and Clipping Behaviours of each Overlay can be set in the Display tab. 
+
+##### Further Reading:
+* [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#custom-overlays)
