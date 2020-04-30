@@ -443,7 +443,7 @@ end
 
 ##### Args
 
-* `progress A value between 0 and 1 which represents how far along the animation is. Main and Finish animations start at 0 and end at 1, while Start animations start at 1 and end at 0.
+* `progress` A value between 0 and 1 which represents how far along the animation is. Main and Finish animations start at 0 and end at 1, while Start animations start at 1 and end at 0.
 * `r1` 
 * `g1` 
 * `b1` 
