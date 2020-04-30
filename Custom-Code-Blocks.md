@@ -2,8 +2,8 @@
 
 ## On Init
 
-* No `function()` ... `end` required. 
-* Nothing sent in. 
+* You are not required to define a function. (No `function()` ... `end` required.) 
+* Nothing sent in to the code block. 
 * No return expected. 
 
 Init does not run each time the Aura is loaded, it runs once when the aura is first loaded then never again until a UI reload/restart or if WA config is opened and changes made to this code block or to Custom Options. 
@@ -14,9 +14,9 @@ If the Aura you're making produces clones then this code block runs before they 
 
 ## On Show
 
-* No `function()` ... `end` required. 
-* Nothing sent in. 
-* No return expected. 
+* You are not required to define a function. (No `function()` ... `end` required.) 
+* Nothing sent in to the code block. 
+* No return expected.  
 
 On Show runs once when the Aura as a whole change from not being active to being active. Then will not run again until it hides, and shows again. 
 
@@ -24,9 +24,9 @@ If the Aura you're making produces clones then this code block will run for each
 
 ## On Hide
 
-* No `function()` ... `end` required. 
-* Nothing sent in. 
-* No return expected. 
+* You are not required to define a function. (No `function()` ... `end` required.) 
+* Nothing sent in to the code block. 
+* No return expected.  
 
 On Hide runs once when the Aura as a whole change from being active to not being active. Then will not run again until it shows, and hides again. 
 
@@ -300,8 +300,8 @@ The Colours and Clipping Behaviours of each Overlay can be set in the Display ta
 
 ## Run Custom Code
 
-* No `function()` ... `end` required. 
-* Nothing sent in. 
+* You are not required to define a function. (No `function()` ... `end` required.) 
+* Nothing sent in to the code block. 
 * No return expected. 
 
 This function runs once when the Condition you made is passed, then not again until the Condition becomes false then true again. It also, of course, can't undo itself - if you use it to make a change that ought to return to the standard, then you'll need to add Conditions to handle that too. 
