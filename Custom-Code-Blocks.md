@@ -42,6 +42,8 @@ Although it's likely that Custom Text functions in Actions will be much simpler 
 
 ## Custom Text
 
+#### Args
+
 ##### If the trigger currently providing Dynamic Info uses "timed" duration info (e.g. buff duration) then:
 
 ```LUA
@@ -56,17 +58,6 @@ function(expirationTime, duration, progress, formatedDuration, name, icon, stack
 * `icon` - `string` A formatted string with the [Escape Sequences](https://wow.gamepedia.com/UI_escape_sequences) needed 
 to display the Dynamic Info's icon in text, equivalent to the `%i` text replacement.
 * `stacks` - `number` The value carried by the Dynamic Info's Stacks, equivalent to `%s`
-
-Despite looking like a number when below a minute, the "progress" value is actually a formatted string and shouldn't be used for arithmetic. If you need a remaining duration in your custom function then calculate yourself. e.g. 
-
-```LUA
-function()
-  if aura_env.state and aura_env.state.duration and aura_env.state.duration > 0 then
-    local remaining = aura_env.state.expirationTime - GetTime()
-    return remaining > 3600 and ceil(remaining/3600).."h" or remaining > 60 and ceil(remaining/60).."m" or floor(remaining)
-  end
-end
-```
 
 ##### If the trigger currently providing Dynamic Info uses "static" duration info (e.g. health values) then:
 
@@ -94,6 +85,19 @@ Above this code block in the interface is a setting "Update Custom Text On..."
 
 * "Trigger Update" will fire the custom function when the Dynamic Info from any trigger in the Aura changes in any way. It will not fire when a custom trigger returns true from its trigger function unless that custom trigger also adjusts one of the Dynamic Infos it carries
 * "Every Frame" will fire the custom function every time the screen redraws (your Frames Per Second). This should be avoided where possible, since it means it will often be running when there is no change to update. When it _is_ necessary though, don't worry too much, just code your function with efficiency in mind. Any application where you're outputting a timer will inevitably require "Every Frame". 
+
+##### Notes
+
+On a Timed Aura, despite looking like a number when below a minute, the "progress" value is actually a formatted string and shouldn't be used for arithmetic. If you need a remaining duration in your custom function then calculate yourself. e.g. 
+
+```LUA
+function()
+  if aura_env.state and aura_env.state.duration and aura_env.state.duration > 0 then
+    local remaining = aura_env.state.expirationTime - GetTime()
+    return remaining > 3600 and ceil(remaining/3600).."h" or remaining > 60 and ceil(remaining/60).."m" or floor(remaining)
+  end
+end
+```
 
 ##### Useful further reading: 
 * [Text Replacements](https://github.com/WeakAuras/WeakAuras2/wiki/Text-Replacements)
@@ -453,3 +457,75 @@ end
 * [Custom Animations](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions)
 
 # Group
+
+## Custom Sort
+
+##### Args
+
+* `regionDataA` The regionData table for the first of the Group's children that you're sorting. 
+* `regionDataB` The regionData table for the second of the Group's children that you're sorting. 
+
+##### Expected Returns
+
+* `boolean` Whether regionA should be sorted before regionB
+
+##### Notes
+
+* See the [main article](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#regiondata) for an explanation of what the regionData table contains. 
+* Not explicitly explained in the above article, the `state` data is in the `region` table. So `regionDataA.region.state.expirationTime` would be the location of state info. 
+
+##### Example
+
+```LUA
+function(a, b)
+    return (a.region.state.expirationTime or 0) > (b.region.state.expirationTime or 0)
+end
+```
+
+## Grow
+
+##### Args
+
+* `newPositions` - An empty table to be filled by you with positional data for the regions provided in the second arg
+* `activeRegions` - An array of regionData objects in sorted order for all the regions that your Group will display.
+
+##### Expected Returns
+
+You don't have to return anything from the function but you should fill the `newPositions` table with info for each of the regions defined in `activeRegions`. This can be defined in two distinct methods, depending on whether you're simply settings offsets from group's main anchor, or want to set a separate anchor frame and offsets for each region.
+
+###### Simple Custom Offsets
+
+Using the same index in `newPositions` as found in `activeRegions`, each index should be assigned a table value, of an array containing `{x, y, show}`
+
+* `x` - `number` The horizontal offset for the region
+* `y` - `number` The vertical offset for the region
+* `show` - `boolean` Whether the region should be shown or hidden. This value can be ignored and will default to true if left out of the table. However, if you want to hide a region you can add `false` in to this third value to achieve that. This allows a measure of filtering at this "output" stage. 
+
+###### Example
+
+```LUA
+function(newPositions, activeRegions)
+    -- this function will produce a parabola shape
+    local mid = #activeRegions / 2
+    for i = 1, #activeRegions do
+        newPositions[i] = {
+            40 * (i - mid),
+            0.5 * (i - mid)^2
+        }
+    end
+end
+```
+
+###### Setting custom frames and offsets
+
+You can also structure the `newPositions` table differently in order to anchor each region to a given frame, with whatever offsets you need. The structure would be:
+
+    newPositions[frame][regionData] = {x,y,show}
+
+So, `newPositions` should contain tables for each `frame` you want to anchor child regions to. Those tables should be keyed using the frame's reference and contain entries for each child region anchored to that frame, each keyed using the `regionData` table from `activeRegions` with the value of an offsets array (this part just as above in the Simple Custom Offsets section).
+
+##### Notes 
+
+The more complex method above is only needed if you specifically need to be able to set custom offsets on your child regions, while also anchoring them to differing, custom, frames. If you need to anchor children to different frames but can use a default Grow setting (e.g. they're anchored to nameplates but just growing to the right as more regions anchor) then you should use the Group By Frame option detailed below. 
+
+The two methods can not be mixed. i.e. you can't have some regions simply offset from the group's anchor while others are anchored to given frames. 
