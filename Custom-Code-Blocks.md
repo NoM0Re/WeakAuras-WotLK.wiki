@@ -6,7 +6,7 @@
 * Nothing sent in to the code block. 
 * No return expected. 
 
-Init does not run each time the Aura is loaded, it runs once when the aura is first loaded then never again until a UI reload/restart or if WA config is opened and changes made to this code block or to Custom Options. 
+Init runs once when the aura is first loaded then never again until a UI reload/restart or if changes made to this code block or to Custom Options. It does not run each time the Aura is loaded, a common misconception that can cause problems. 
 
 This code block is exceptionally useful for creating settings (any settings that users may want to alter should be done with [Custom Options](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Options)), tables of data, or functions. Anything that will be used throughout your Aura, or repeatedly by a function. Create variables like this in the [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) table.
 
