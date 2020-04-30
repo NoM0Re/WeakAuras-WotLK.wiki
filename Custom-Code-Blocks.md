@@ -117,7 +117,8 @@ function()
 end
 ```
 
-For dynamically anchoring multiple auras to multiple frames refer to dynamic group [Custom Grow Functions](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#custom-grow) and [Group by Frame](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#group-by-frame)
+##### Notes
+
 
 # Trigger
 
@@ -532,6 +533,12 @@ The more complex method above is only needed if you specifically need to be able
 
 The two methods can not be mixed. i.e. you can't have some regions simply offset from the group's anchor while others are anchored to given frames. 
 
+There are quite a few custom anchoring options:
+
+* If the things you're anchoring are never going to be attached to the same frame and so _do not_ need to adjust to not be on top of each other then use **[Anchored To = Custom](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#custom-anchor-function)** in the Display tab to define the frame (and do not need to use a Dynamic Group). 
+* If the things you're anchoring could be attached to the same frame, and so _do_ need adjust dynamically so as not to overlap, but you _do not_ need direct control over the precise offsets for each region, then use a Dynamic Group and **[Group By Frame = Custom Frames](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#group-by-frame)**
+* If you direct control over the anchor and offset of each Aura/Clone then you need to use a Dynamic Group and **[Grow = Custom](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#grow)**
+
 ##### Further Reading
 
 * [Custom Dynamic Group Functions](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#custom-grow)
@@ -572,9 +579,9 @@ end
 
 There are quite a few custom anchoring options:
 
-* If the things you're anchoring are never going to be attached to the same frame and so _do not_ need to adjust to not be on top of each other then use **Anchored To = Custom** in the Display tab to define the frame (and do not need to use a Dynamic Group). 
-* If the things you're anchoring could be attached to the same frame, and so _do_ need adjust dynamically so as not to overlap, but you _do not_ need direct control over the precise offsets for each region, then use a Dynamic Group and **Group By Frame = Custom Frames**
-* If you direct control over the anchor and offset of each Aura/Clone then you need to use a Dynamic Group and **Grow = Custom**
+* If the things you're anchoring are never going to be attached to the same frame and so _do not_ need to adjust to not be on top of each other then use **[Anchored To = Custom](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#custom-anchor-function)** in the Display tab to define the frame (and do not need to use a Dynamic Group). 
+* If the things you're anchoring could be attached to the same frame, and so _do_ need adjust dynamically so as not to overlap, but you _do not_ need direct control over the precise offsets for each region, then use a Dynamic Group and **[Group By Frame = Custom Frames](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#group-by-frame)**
+* If you direct control over the anchor and offset of each Aura/Clone then you need to use a Dynamic Group and **[Grow = Custom](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#grow)**
 
 ##### Further Reading
 
