@@ -38,6 +38,9 @@ This code block is accessed by using the Chat Message option, with `%c` in the M
 
 Although it's likely that Custom Text functions in Actions will be much simpler than those in Display, all the info is the same so see [below for extensive details](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#custom-text)
 
+
+***
+
 # Display
 
 ## Custom Text
@@ -124,6 +127,9 @@ There are quite a few custom anchoring options:
 * If the things you're anchoring are never going to be attached to the same frame and so _do not_ need to adjust to not be on top of each other then use **[Anchored To = Custom](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#custom-anchor-function)** in the Display tab to define the frame (and do not need to use a Dynamic Group). 
 * If the things you're anchoring could be attached to the same frame, and so _do_ need adjust dynamically so as not to overlap, but you _do not_ need direct control over the precise offsets for each region, then use a Dynamic Group and **[Group By Frame = Custom Frames](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#group-by-frame)**
 * If you direct control over the anchor and offset of each Aura/Clone then you need to use a Dynamic Group and **[Grow = Custom](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#grow)**
+
+
+***
 
 # Trigger
 
@@ -288,6 +294,8 @@ The Colours and Clipping Behaviours of each Overlay can be set in the Display ta
 ##### Further Reading:
 * [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#custom-overlays)
 
+***
+
 # Conditions
 
 ## Run Custom Code
@@ -297,6 +305,16 @@ The Colours and Clipping Behaviours of each Overlay can be set in the Display ta
 * No return expected. 
 
 This function runs once when the Condition you made is passed, then not again until the Condition becomes false then true again. It also, of course, can't undo itself - if you use it to make a change that ought to return to the standard, then you'll need to add Conditions to handle that too. 
+
+## Chat Message - Custom Code
+
+This code block is accessed by using the Chat Message option, with `%c` in the Message text. The string(s) you return will be inserted into the message that you send. 
+
+Although it's likely that Custom Text functions in Actions will be much simpler than those in Display, all the info is the same so see [below for extensive details](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#custom-text)
+
+
+***
+
 
 # Animation
 
@@ -461,6 +479,9 @@ end
 ##### Further reading
 
 * [Custom Animations](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions)
+
+
+***
 
 # Group
 
