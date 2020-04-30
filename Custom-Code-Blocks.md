@@ -277,3 +277,179 @@ The Colours and Clipping Behaviours of each Overlay can be set in the Display ta
 
 ##### Further Reading:
 * [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#custom-overlays)
+
+# Conditions
+
+## Run Custom Code
+
+* No `function()` ... `end` required. 
+* Nothing sent in. 
+* No return expected. 
+
+This function runs once when the Condition you made is passed, then not again until the Condition becomes false then true again. It also, of course, can't undo itself - if you use it to make a change that ought to return to the standard, then you'll need to add Conditions to handle that too. 
+
+# Animation
+
+## Alpha (Opacity)
+
+##### Args
+* `progress` A number value between 0 and 1 which represents how far along the animation is. Main and Finish animations start at 0 and end at 1, while Start animations start at 1 and end at 0.
+* `start` The Alpha value that is defined as "normal" for the display, expressed as a value between 0 (invisible) and 1 (completely opaque). This is the value you set in the Display tab.
+* `delta` The difference between the "normal" alpha of the display and the alpha value specified for in the Animation settings. For example, if a display is set to 100% alpha normally, and its Alpha animation is set to 33%, then "delta" would be **-0.66**.
+
+##### Expected Returns
+
+* `alpha` An Alpha animation function should return a single number value between 0 and 1, the alpha value that the display should have at the current point in the animation.
+
+##### Example
+
+The "Normal" Alpha animation path, which simply transitions from one Alpha value to another in a linear fashion, looks like this:
+```lua
+function(progress, start, delta)
+  return start + (progress * delta)
+end
+```
+
+##### Further reading
+
+* [Custom Animations](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions)
+
+## Translate (Position)
+
+##### Args
+
+* `progress` A value between 0 and 1 which represents how far along the animation is. Main and Finish animations start at 0 and end at 1, while Start animations start at 1 and end at 0.
+* `startX` The `x` coordinate that is defined as "normal" for the display (specifically, the `x` coordinate of its anchor point), expressed in pixels. This is the value you set in the Display tab.
+* `startY` The `y` coordinate that is defined as "normal" for the display (specifically, the y coordinate of its anchor point), expressed in pixels. This is the value you set in the Display tab.
+* `deltaX` The value specified by the animation using the "X Offset" slider in the Animation settings.
+* `deltaY` The value specified by the animation using the "Y Offset" slider in the Animation settings.
+
+##### Expected Returns
+
+* `x` The resulting `x` coordinate of the display.
+* `y` The resulting `y` coordinate of the display.
+
+##### Example
+
+The "Normal" Translate animation path, which simply transitions from one position to another in a straight line, looks like this:
+```lua
+function(progress, startX, startY, deltaX, deltaY)
+  return startX + (progress * deltaX), startY + (progress * deltaY)
+end
+```
+
+##### Notes
+
+A display's `x` and `y` coordinates are defined in terms of the distance between its reference anchor point and its self anchor point, both of which can be set in the Display tab. In WoW, `x` coordinates go from 0 at the left side of the screen to a positive value at the right side of the screen, and `y` coordinates go from 0 at the bottom of the screen to a positive value at the top of the screen. This is vertically inverse compared to many coordinate systems used in programming.
+
+##### Further reading
+
+* [Custom Animations](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions)
+
+## Scale (size)
+
+##### Args
+
+* `progress` A value between 0 and 1 which represents how far along the animation is. Main and Finish animations start at 0 and end at 1, while Start animations start at 1 and end at 0.
+* `startX` The "normal" scale of the display in the `x` direction. This is always 1.
+* `startY` The "normal" scale of the display in the `y` direction. This is always 1.
+* `scaleX` The value specified by the animation using the "X Scale" slider in the Animation settings.
+* `scaleY` The value specified by the animation using the "Y Scale" slider in the Animation settings.
+
+##### Expected Returns
+
+* `scaleX` The resulting scale of the display in the `x` direction.
+* `scaleY` The resulting scale of the display in the `y` direction.
+
+##### Notes
+
+An aura's *scale* in either the `x` or `y` direction is defined in relation to its normal size. This means that a display that is normally 200x200 pixels, if under a Scale animation whose current values are 1.5 and 0.8, will be 300x160 pixels.
+
+Note that the scaleX and scaleY values passed to the Scale function are interpreted as being *absolute* values which denote the eventual maximum scale of the animation, not the difference between the original scale (which is always 1x1) and the end scale. This is a different behavior than the rest of the animation types.
+
+Also note that Scale animations will differ slightly based on the display's anchor point, which will not change positions. A display anchored by its center will scale from the center, whereas a display anchored by a corner will scale from that corner.
+
+##### Example
+
+The "Normal" Scale animation path, which simply scales from one size to another in a linear fashion, looks like this:
+```lua
+function(progress, startX, startY, scaleX, scaleY)
+  return startX + (progress * (scaleX - startX)),  startY + (progress * (scaleY - startY))
+end
+```
+
+##### Further reading
+
+* [Custom Animations](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions)
+
+## Rotate
+
+##### Args
+
+* `progress` A value between 0 and 1 which represents how far along the animation is. Main and Finish animations start at 0 and end at 1, while Start animations start at 1 and end at 0.
+* `start` The Rotation value that is defined as "normal" for the display, expressed in degrees. This is the value you set in the Display tab.
+* `delta` The rotation value specified for the animation, using the slider in the Animation settings.
+
+##### Expected Returns
+
+*rotation* The rotation value that the display should have at the current point in the animation.
+
+##### Notes
+
+Texture displays are the only display type that is able to rotate (and only if Allow Full Rotation is enabled).
+
+##### Example
+
+The "Normal" Rotate animation path, which simply transitions from one Rotation value to another in a linear fashion, looks like this:
+```lua
+function(progress, start, delta)
+  return start + (progress * delta)
+end
+```
+
+##### Further reading
+
+* [Custom Animations](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions)
+
+## Color
+
+##### Args
+
+* `progress A value between 0 and 1 which represents how far along the animation is. Main and Finish animations start at 0 and end at 1, while Start animations start at 1 and end at 0.
+* `r1` 
+* `g1` 
+* `b1` 
+* `a1` 
+  * The RGBA Color values that define "normal" for the display. This is what you set in the Display tab.
+* `r2` 
+* `g2` 
+* `b2` 
+* `a2` 
+  * The RGBA color value specified for the animation, using the Color Picker in the Animation Settings.
+
+##### Expected Returns
+
+* `r`
+* `g`
+* `b`
+* `a`
+  * The color values that the display should have at the current point in the animation.
+
+##### Notes
+
+Color values for frames in WoW are "percent" values between 0 and 1, not hex values as you might have used when formatting text. If you're working from 0-255 values then you can simply divide then (`return 73/255, 122/255, 255/255, 255/255`)
+
+##### Example
+
+The "Color" animation path, which simply transitions from one Color value to another in a linear fashion, looks like this:
+```lua
+function(progress, r1, g1, b1, a1, r2, g2, b2, a2)
+    return r1 + (progress * (r2 - r1)), g1 + (progress * (g2 - g1)), b1 + (progress * (b2 - b1)), a1 + (progress * (a2 - a1))
+end
+```
+
+##### Further reading
+
+* [Custom Animations](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions)
+
+# Group
