@@ -462,8 +462,8 @@ end
 
 ##### Args
 
-* `regionDataA` The regionData table for the first of the Group's children that you're sorting. 
-* `regionDataB` The regionData table for the second of the Group's children that you're sorting. 
+* `regionDataA` The [regionData](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#regiondata) table for the first of the Group's children that you're sorting. 
+* `regionDataB` The [regionData](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#regiondata) table for the second of the Group's children that you're sorting. 
 
 ##### Expected Returns
 
@@ -487,7 +487,7 @@ end
 ##### Args
 
 * `newPositions` - An empty table to be filled by you with positional data for the regions provided in the second arg
-* `activeRegions` - An array of regionData objects in sorted order for all the regions that your Group will display.
+* `activeRegions` - An array of [regionData](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#regiondata) objects in sorted order for all the regions that your Group will display.
 
 ##### Expected Returns
 
@@ -522,7 +522,7 @@ You can also structure the `newPositions` table differently in order to anchor e
 
     newPositions[frame][regionData] = {x,y,show}
 
-So, `newPositions` should contain tables for each `frame` you want to anchor child regions to. Those tables should be keyed using the frame's reference and contain entries for each child region anchored to that frame, each keyed using the `regionData` table from `activeRegions` with the value of an offsets array (this part just as above in the Simple Custom Offsets section).
+So, `newPositions` should contain tables for each `frame` you want to anchor child regions to. Those tables should be keyed using the frame's reference and contain entries for each child region anchored to that frame, each keyed using the [regionData](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#regiondata) table from `activeRegions` with the value of an offsets array (this part just as above in the Simple Custom Offsets section).
 
 And example can be found in the [main article](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#custom-grow)
 
@@ -535,3 +535,47 @@ The two methods can not be mixed. i.e. you can't have some regions simply offset
 ##### Further Reading
 
 * [Custom Dynamic Group Functions](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#custom-grow)
+
+## Group by Frame
+
+##### Args
+ 
+* `frames` An empty table that you will fill with info that WA uses to anchor the Group's children
+* `activeRegions` An array containing [regionData](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#regiondata) for each active child of the Group. 
+
+##### Expected Return
+
+You don't need to return anything from this function. You are expected to fill the `frames` table with arrays keyed using frame references, containing the [regionData](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#regiondata) for each anchored child region.
+
+```LUA
+frames[frame] = {regionData, regionData, ...}
+```
+
+##### Example
+
+```LUA
+function(frames, activeRegions)
+    for _, regionData in ipairs(activeRegions) do
+        local unit = regionData.region.state and regionData.region.state.destUnit
+        if unit then
+            local frame = C_NamePlate.GetNamePlateForUnit(unit)
+            if frame then
+                frames[frame] = frames[frame] or {}
+                tinsert(frames[frame], regionData)
+            end
+        end
+    end
+end
+```
+
+##### Notes
+
+There are quite a few custom anchoring options:
+
+* If the things you're anchoring are never going to be attached to the same frame and so _do not_ need to adjust to not be on top of each other then use **Anchored To = Custom** in the Display tab to define the frame (and do not need to use a Dynamic Group). 
+* If the things you're anchoring could be attached to the same frame, and so _do_ need adjust dynamically so as not to overlap, but you _do not_ need direct control over the precise offsets for each region, then use a Dynamic Group and **Group By Frame = Custom Frames**
+* If you direct control over the anchor and offset of each Aura/Clone then you need to use a Dynamic Group and **Grow = Custom**
+
+##### Further Reading
+
+* [Custom Dynamic Group Functions](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#group-by-frame)
