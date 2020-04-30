@@ -524,8 +524,14 @@ You can also structure the `newPositions` table differently in order to anchor e
 
 So, `newPositions` should contain tables for each `frame` you want to anchor child regions to. Those tables should be keyed using the frame's reference and contain entries for each child region anchored to that frame, each keyed using the `regionData` table from `activeRegions` with the value of an offsets array (this part just as above in the Simple Custom Offsets section).
 
+And example can be found in the [main article](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#custom-grow)
+
 ##### Notes 
 
 The more complex method above is only needed if you specifically need to be able to set custom offsets on your child regions, while also anchoring them to differing, custom, frames. If you need to anchor children to different frames but can use a default Grow setting (e.g. they're anchored to nameplates but just growing to the right as more regions anchor) then you should use the Group By Frame option detailed below. 
 
 The two methods can not be mixed. i.e. you can't have some regions simply offset from the group's anchor while others are anchored to given frames. 
+
+##### Further Reading
+
+* [Custom Dynamic Group Functions](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#custom-grow)
