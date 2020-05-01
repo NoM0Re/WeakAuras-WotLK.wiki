@@ -1,3 +1,7 @@
+This page contains a brief(ish) explanation of how users should use the various code blocks in the WA interface, what WA sends in to the code block and what it expects to be provided by the user. Links to each section are given in-game when the "help" button is clicked at the bottom of each expanded code editor. If you're arriving at this page and reading from this intro then please understand the info is given in that context. 
+
+If any of the info provided is insufficient or confusing then please don't hesitate to join the Discord (linked in the side-bar) to discuss ways in which the info could be given more clearly. 
+
 # Actions
 
 ## On Init
