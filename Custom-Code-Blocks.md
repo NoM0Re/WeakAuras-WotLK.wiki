@@ -2,9 +2,9 @@
 
 ## On Init
 
-* You are not required to define a function (no `function()` ... `end` required). 
-* Nothing sent in to the code block. 
-* No return expected. 
+* This is not a code-block in which you are defining a function (no `function()`...`end` construction required)
+  * No Args sent in to the code block. 
+  * No return expected. 
 
 Init runs once when the aura is first loaded then never again until a UI reload/restart or if changes made to this code block or to Custom Options. It does not run each time the Aura is loaded, a common misconception that can cause problems. 
 
@@ -14,9 +14,9 @@ If the Aura you're making produces clones then this code block runs before they 
 
 ## On Show
 
-* You are not required to define a function (no `function()` ... `end` required). 
-* Nothing sent in to the code block. 
-* No return expected.  
+* This is not a code-block in which you are defining a function (no `function()`...`end` construction required)
+  * No Args sent in to the code block. 
+  * No return expected. 
 
 On Show runs once when the Aura as a whole changes from not being active to being active. Then it will not run again until the Aura hides, and shows again. 
 
@@ -24,9 +24,9 @@ If the Aura you're making produces clones, then this code block will run for eac
 
 ## On Hide
 
-* You are not required to define a function (no `function()` ... `end` required). 
-* Nothing sent in to the code block. 
-* No return expected.  
+* This is not a code-block in which you are defining a function (no `function()`...`end` construction required)
+  * No Args sent in to the code block. 
+  * No return expected.
 
 On Hide runs once when the Aura as a whole changes from being active to not being active. Then it will not run again until the Aura shows, and hides again. 
 
@@ -203,6 +203,27 @@ end
 * [TSU Wiki page](https://github.com/WeakAuras/WeakAuras2/wiki/Trigger-State-Updater-(TSU)).
   * With TSU being an advanced trigger type, it is strongly advised to read its full wiki page before using it. 
 
+## Custom Variables
+
+This is a special code-block in which you are not defining a function (no `function()`...`end` construction required), but defining a table which tells the addon which variables from the trigger you want to make available in Conditions. 
+
+##### Example
+```LUA
+{
+    stacks = true,
+    myVar = {
+        display = "My Var",
+        type = "number",
+    },
+    unit = "string",
+}
+```
+
+##### Further Reading
+
+* [TSU Wiki Article](https://github.com/WeakAuras/WeakAuras2/wiki/Trigger-State-Updater-(TSU)#custom-variables) - As part of a TSU trigger, Custom Variables is complex but fully outlined in this link. 
+
+
 ## Custom Untrigger
 
 * Args sent in to this function are the same as those in the Trigger. 
@@ -300,9 +321,9 @@ The Colours and Clipping Behaviours of each Overlay can be set in the Display ta
 
 ## Run Custom Code
 
-* You are not required to define a function (no `function()` ... `end` required). 
-* Nothing sent in to the code block. 
-* No return expected. 
+* This is not a code-block in which you are defining a function (no `function()`...`end` construction required)
+  * No Args sent in to the code block. 
+  * No return expected.
 
 This function runs once when the Condition you made is passed, then not again until the Condition becomes false then true again. It also, of course, can't undo itself - if you use it to make a change that ought to return to the standard, then you'll need to add Conditions to handle that too. 
 
