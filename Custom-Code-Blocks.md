@@ -18,7 +18,7 @@ If the Aura you're making produces clones then this code block runs before they 
 
 ##### Further Reading
 
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env)
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working. It carries some info on the current state, all states, and the Aura's region, but also provides a tidy way for you to make "global" variables for use around your Aura, without littering the actual global space. 
 
 ## On Show
 
@@ -32,7 +32,7 @@ If the Aura you're making produces clones, then this code block will run for eac
 
 ##### Further Reading
 
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env)
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working. It carries some info on the current state, all states, and the Aura's region, but also provides a tidy way for you to make "global" variables for use around your Aura, without littering the actual global space. 
 
 ## On Hide
 
@@ -46,7 +46,7 @@ If the Aura you're making produces clones, then this code block will run for eac
 
 ##### Further Reading
 
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env)
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working. It carries some info on the current state, all states, and the Aura's region, but also provides a tidy way for you to make "global" variables for use around your Aura, without littering the actual global space. 
 
 ## Chat Message - Custom Code
 
@@ -121,7 +121,7 @@ end
 
 ##### Useful further reading: 
 * [Text Replacements](https://github.com/WeakAuras/WeakAuras2/wiki/Text-Replacements)
-* [aura_env](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env)
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working. It carries some info on the current state, all states, and the Aura's region, but also provides a tidy way for you to make "global" variables for use around your Aura, without littering the actual global space. 
 
 ## Custom Anchor Function
 
@@ -148,7 +148,7 @@ There are quite a few custom anchoring options:
 
 ##### Further Reading
 
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env)
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working. It carries some info on the current state, all states, and the Aura's region, but also provides a tidy way for you to make "global" variables for use around your Aura, without littering the actual global space. 
 
 ***
 
@@ -242,14 +242,18 @@ This is a special code-block in which you are not defining a function (no `funct
 
 ##### Further Reading
 
-* [TSU Wiki Article](https://github.com/WeakAuras/WeakAuras2/wiki/Trigger-State-Updater-(TSU)#custom-variables) - As part of a TSU trigger, Custom Variables is complex but fully outlined in this link. 
-
+* [TSU Wiki Article](https://github.com/WeakAuras/WeakAuras2/wiki/Trigger-State-Updater-(TSU)#custom-variables) - As part of a TSU trigger, Custom Variables is complex but fully outlined in this link.
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working. It carries some info on the current state, all states, and the Aura's region, but also provides a tidy way for you to make "global" variables for use around your Aura, without littering the actual global space. 
 
 ## Custom Untrigger
 
 * Args sent in to this function are the same as those in the Trigger. 
 * Expected return is a boolean. Return true if the trigger *should* untrigger, false if it should remain active. 
 * The Untrigger function only runs if the trigger returns false/nil. 
+
+##### Further Reading 
+
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working. It carries some info on the current state, all states, and the Aura's region, but also provides a tidy way for you to make "global" variables for use around your Aura, without littering the actual global space. 
 
 ## Duration Info
 
@@ -268,6 +272,8 @@ This is a special code-block in which you are not defining a function (no `funct
 
 ##### Further Reading:
 * [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#duration-info).
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working. It carries some info on the current state, all states, and the Aura's region, but also provides a tidy way for you to make "global" variables for use around your Aura, without littering the actual global space. 
+
 
 ## Name Info
 
@@ -276,6 +282,8 @@ This is a special code-block in which you are not defining a function (no `funct
 
 ##### Further Reading:
 * [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#name-info).
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working. It carries some info on the current state, all states, and the Aura's region, but also provides a tidy way for you to make "global" variables for use around your Aura, without littering the actual global space. 
+
 
 ## Icon Info
 
@@ -300,12 +308,17 @@ IconIDs can also be found through a database site like Wowhead ([example image](
 
 ##### Further Reading:
 * [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#icon-info).
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working. It carries some info on the current state, all states, and the Aura's region, but also provides a tidy way for you to make "global" variables for use around your Aura, without littering the actual global space. 
 
 ## Texture Info
 
 **See [Icon Info](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#icon-info).**
 
 * This function is used for Texture and Progress Texture Aura Types, while Icon Info is used for Icon and Progress Bar Aura Types.  
+
+##### Further Reading 
+
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working. It carries some info on the current state, all states, and the Aura's region, but also provides a tidy way for you to make "global" variables for use around your Aura, without littering the actual global space. 
 
 ## Stack Info
 
@@ -316,6 +329,8 @@ The way the Conditions tab processes this Info is as a `number` so it will cause
 
 ##### Further Reading:
 * [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#stack-info).
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working. It carries some info on the current state, all states, and the Aura's region, but also provides a tidy way for you to make "global" variables for use around your Aura, without littering the actual global space. 
+
 
 ## Overlay Info
 
@@ -335,6 +350,7 @@ The Colours and Clipping Behaviours of each Overlay can be set in the Display ta
 
 ##### Further Reading:
 * [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#custom-overlays).
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working. It carries some info on the current state, all states, and the Aura's region, but also provides a tidy way for you to make "global" variables for use around your Aura, without littering the actual global space. 
 
 ***
 
@@ -347,6 +363,10 @@ The Colours and Clipping Behaviours of each Overlay can be set in the Display ta
   * No return expected.
 
 This function runs once when the Condition you made is passed, then not again until the Condition becomes false then true again. It also, of course, can't undo itself - if you use it to make a change that ought to return to the standard, then you'll need to add Conditions to handle that too. 
+
+##### Further Reading 
+
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working. It carries some info on the current state, all states, and the Aura's region, but also provides a tidy way for you to make "global" variables for use around your Aura, without littering the actual global space. 
 
 ## Chat Message - Custom Code
 
@@ -383,6 +403,7 @@ end
 ##### Further reading
 
 * [Custom Animations](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions).
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working. It carries some info on the current state, all states, and the Aura's region, but also provides a tidy way for you to make "global" variables for use around your Aura, without littering the actual global space. 
 
 ## Translate (Position)
 
@@ -415,6 +436,7 @@ A display's `x` and `y` coordinates are defined in terms of the distance between
 ##### Further reading
 
 * [Custom Animations](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions).
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working. It carries some info on the current state, all states, and the Aura's region, but also provides a tidy way for you to make "global" variables for use around your Aura, without littering the actual global space. 
 
 ## Scale (size)
 
@@ -451,6 +473,7 @@ end
 ##### Further reading
 
 * [Custom Animations](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions).
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working. It carries some info on the current state, all states, and the Aura's region, but also provides a tidy way for you to make "global" variables for use around your Aura, without littering the actual global space. 
 
 ## Rotate
 
@@ -480,6 +503,7 @@ end
 ##### Further reading
 
 * [Custom Animations](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions).
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working. It carries some info on the current state, all states, and the Aura's region, but also provides a tidy way for you to make "global" variables for use around your Aura, without littering the actual global space. 
 
 ## Color
 
@@ -522,7 +546,7 @@ end
 ##### Further reading
 
 * [Custom Animations](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions).
-
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working. It carries some info on the current state, all states, and the Aura's region, but also provides a tidy way for you to make "global" variables for use around your Aura, without littering the actual global space. 
 
 ***
 
