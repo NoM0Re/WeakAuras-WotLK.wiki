@@ -79,7 +79,7 @@ function(total, value, value, total, name, icon, stacks)
 return string[, string, string]
 ```
 
-* You can return multiple values.
+* You can return multiple values. If you do so they will be output in your text using `%c1`, `%c2`, and so on.
 * You can return `nil`, it will be handled as an empty string.
 
 ##### "Update Custom Text On..."
@@ -91,7 +91,8 @@ Above this code block in the interface is a setting "Update Custom Text On...":
 
 ##### Notes
 
-On a Timed Aura, despite looking like a number when below a minute, the "progress" value is actually a formatted string and shouldn't be used for arithmetic. If you need a remaining duration in your custom function then calculate it yourself, e.g. 
+* While a pretty thorough explanation of args is given above, most uses of Custom Text won't necessarily use them. They can't be guaranteed to always carry the value you need meaning you've got to do quite a lot of type checking before using them. As such the usual recommendation is to use values from `aura_env.state` or `aura_env.states` directly. 
+* On a Timed Aura, despite looking like a number when below a minute, the "progress" value is actually a formatted string and shouldn't be used for arithmetic. If you need a remaining duration in your custom function then calculate it yourself, e.g. 
 
 ```LUA
 function()
@@ -104,6 +105,7 @@ end
 
 ##### Useful further reading: 
 * [Text Replacements](https://github.com/WeakAuras/WeakAuras2/wiki/Text-Replacements)
+* [aura_env](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env)
 
 ## Custom Anchor Function
 
