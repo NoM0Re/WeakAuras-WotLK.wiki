@@ -16,6 +16,10 @@ This code block is exceptionally useful for creating settings (any settings that
 
 If the Aura you're making produces clones then this code block runs before they exist and so `aura_env.state` won't exist and `aura_env.region` will refer to the "base" Aura, not any clones you create later. 
 
+##### Further Reading
+
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env)
+
 ## On Show
 
 * This is not a code-block in which you are defining a function (no `function()`...`end` construction required)
@@ -26,6 +30,10 @@ On Show runs once when the Aura as a whole changes from not being active to bein
 
 If the Aura you're making produces clones, then this code block will run for each clone that is shown and `aura_env.state` and `aura_env.region` will carry that clone's info. 
 
+##### Further Reading
+
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env)
+
 ## On Hide
 
 * This is not a code-block in which you are defining a function (no `function()`...`end` construction required)
@@ -35,6 +43,10 @@ If the Aura you're making produces clones, then this code block will run for eac
 On Hide runs once when the Aura as a whole changes from being active to not being active. Then it will not run again until the Aura shows, and hides again. 
 
 If the Aura you're making produces clones, then this code block will run for each clone that hides and `aura_env.state` and `aura_env.region` will carry that clone's info. 
+
+##### Further Reading
+
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env)
 
 ## Chat Message - Custom Code
 
@@ -134,6 +146,9 @@ There are quite a few custom anchoring options:
 * If the things you're anchoring may be attached to the same frame, and so **do** need to adjust dynamically so as not to overlap, but you **do not** need direct control over the precise offsets for each region, then use a Dynamic Group and **[Group By Frame = Custom Frames](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#group-by-frame)**.
 * If you need direct control over the anchor **and** offset of each Aura/Clone, then you need to use a Dynamic Group and **[Grow = Custom](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#grow)**.
 
+##### Further Reading
+
+* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env)
 
 ***
 
