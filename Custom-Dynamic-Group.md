@@ -64,7 +64,7 @@ The code of compositional sorting relies on a few concepts:
 - WeakAuras.InvertSort(comparator)
   - takes as argument a single **comparator**, and returns a new comparator which has precisely the opposite behavior. Specifically, the new **comparator** is true exactly when the old one is false, false when it is true, and nil when it is nil.
 - WeakAuras.SortNilFirst
-  - A builtin **comparator** which stably moves nil values first.
+  - A builtin **comparator** which stably moves nil values first. Returns nil if and only if both parameters are *not* nil. For this reason, SortNilFirst is useful to place first in a sort composition, in order to guarantee that lower priority **comparators** receive well-formed data.
 - WeakAuras.SortNilLast
   - Inverted version of WeakAuras.SortNilFirst.
 - WeakAuras.SortGreaterLast
