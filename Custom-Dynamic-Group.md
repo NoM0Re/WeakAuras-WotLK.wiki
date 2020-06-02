@@ -38,6 +38,47 @@ function(a, b)
 end
 ```
 
+#### Compositional sorting
+
+The underlying code for the builtin sort options uses a compositional system, which can be repurposed for custom code if you wish. In most cases this will lead to code that is much easier to write and maintain, particularly when the values which you are sorting on don’t necessarily exist.
+
+The code of compositional sorting relies on a few concepts:
+
+- **comparator**
+  - A function which accepts two parameters, and returns `true`, `false`, or `nil`. A result of `true` indicates that the arguments *must* be swapped, a result of `false` indicates that the arguments *must not* be swapped. A result of `nil` indicates an indeterminate result, either because the value are equal, or the values cannot be compared using this comparator. Note that the custom sort function itself is a kind of comparator, and WeakAuras will interpret a `nil` result in this case as being equivalent to `false`.
+  - A comparator can compare any two values, not just regionData objects. This is useful to simplify comparing values deep in the regionData objects, see the documentation on *CompareRegionData* for more information.
+- **path**
+  - A list-like table consisting of strings, used as a locator for values in a regionData object. For example, to access `regionData.region.state.index`, the appropriate path is `{"region", "state", "index"}`
+
+... and is supported by a few API functions:
+
+- WeakAuras.ComposeSorts(...)
+  - takes as arguments a variadic list of **comparator** functions, and returns a new **comparator** which composes them in the order they were passed in.
+  - This new **comparator** operates the following loop, which produces the effect that earlier **comparators** have higher "priority":
+    1. Get first comparator from variadic list
+    2. Run sub-comparator, and check result.
+    3. If nil, repeat step 2 with next comparator from variadic list.
+    4. If not nil, return result.
+- WeakAuras.CompareRegionData(path, valueComparator)
+  - takes as first argument a **path** to retrieve values with from the region data, and as second argument a **comparator** to sort said values with, and returns a **comparator** suitable for use as a custom sort function. This helper helps you abstracts away the tedium of accessing necessary information from the regionData, which is a common pain point with traditional sort functions. 
+- WeakAuras.InvertSort(comparator)
+  - takes as argument a single **comparator**, and returns a new comparator which has precisely the opposite behavior. Specifically, the new **comparator** is true exactly when the old one is false, false when it is true, and nil when it is nil.
+- WeakAuras.SortNilFirst
+  - A builtin **comparator** which stably moves nil values first.
+- WeakAuras.SortNilLast
+  - Inverted version of WeakAuras.SortNilFirst.
+- WeakAuras.SortGreaterLast
+  - A builtin **comparator** which is effectively the "<" operator. 
+- WeakAuras.SortGreaterFirst
+  - Inverted Version of WeakAuras.SortGreaterLast
+- WeakAuras.SortAscending(path)
+  - Alias for `WeakAuras.CompareRegionData(path, WeakAuras.ComposeSorts(WeakAuras.SortNilFirst, WeakAuras.SortGreaterLast))`
+- WeakAuras.SortDescending(path)
+  - Inverted Version of WeakAuras.SortAscending(path).
+
+
+#### Keeping the order up to date
+
 WeakAuras uses a perturbative insertion sort to maintain order. This means that WeakAuras assumes that most of the list is in sorted order already, and that only small perturbations will need to be made when a child wants to be shown, in order to maintain sorted order. If your custom sorting requires that a child must be re-ordered without being shown (e.g. the progress info changes on an already visible child), then you must set the `changed` attribute on the relevant state to `true` in order for it to be resorted. If you use the builtin triggers (such as buff or cooldown trackers), then these will be automatically flagged to be resorted when appropriate.
 
 ## Custom Grow
