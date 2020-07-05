@@ -153,10 +153,10 @@ function(allstates, event, _, subEvent, _, _, sourceName, _, _, _, _, _, _, spel
                     },
                 }
             }
+            return true
+            -- and once we return true, WA will process the additions to `allstates` and create the new clone. 
         end
     end
-    return true
-    -- and once we return true, WA will process the additions to `allstates` and create the new clone. 
 end
 ```
 
