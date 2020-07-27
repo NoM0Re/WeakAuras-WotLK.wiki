@@ -364,6 +364,24 @@ The Colours and Clipping Behaviours of each Overlay can be set in the Display ta
 
 This function runs once when the Condition you made is passed, then not again until the Condition becomes false then true again. It also, of course, can't undo itself - if you use it to make a change that ought to return to the standard, then you'll need to add Conditions to handle that too. 
 
+## Custom Check
+* This function is called to check if a condition should be activated
+* It receives one argument, the states across all triggers for a given aura.
+
+For example, to compare the remaining time of trigger 1 and trigger use:
+
+```LUA
+function(states)
+  if states[1].expirationTime and states[2].expirationTime then
+    return states[1].expirationTime < states[2].expirationTime
+  end
+end
+```
+
+The function is automatically called every time any state changes. Extra wow events that should reevaluate this condition can be specified in the text field above.
+
+**Note: This is a upcoming feature in Shadowlands**
+
 ##### Further Reading 
 
 * [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
