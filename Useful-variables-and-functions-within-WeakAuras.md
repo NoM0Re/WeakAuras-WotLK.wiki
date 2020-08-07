@@ -57,23 +57,6 @@ _The rest of this article covers elements of WeakAuras that were not specificall
 
 ## Variables
 
-### Self Variables
-Sometimes, when writing custom code, the coder will want to store a variable that has either the user's name, or GUID to make sure that a specific event was performed by the player.  While you can store these yourself with no issues, WeakAuras already provides variables you can use yourself.
-
-`WeakAuras.me` will provide the player name, which you can find implemented [here](https://github.com/WeakAuras/WeakAuras2/blob/a753a5da919a1ee3aefb1db24d16d6b439f61179/WeakAuras/BuffTrigger.lua#L77), while `WeakAuras.myGUID` will provide your GUID, which you can find implemented [here](https://github.com/WeakAuras/WeakAuras2/blob/a753a5da919a1ee3aefb1db24d16d6b439f61179/WeakAuras/BuffTrigger.lua#L898)
-
-
-
-### `TriggerState`
-
-There are situations where you cannot use `aura_env.state` as it hasn't been formed yet. For those situations you may access the trigger state externally as such:
-
-`local triggerState = WeakAuras.GetTriggerStateForTrigger(auraID, triggernum)`     
-
-This will return a table of the states for a trigger. If the trigger is **not** a cloning aura, you may access the state through `triggerState[""]`.
-
-A state value you may find useful here is `show`.
-
 ### `WeakAuras.GetActiveConditions(aura_env.id,aura_env.cloneId)`
 
 Very similar to the "triggers" table mentioned above, but this function returns a table containing booleans for each Condition your Aura contains. 
