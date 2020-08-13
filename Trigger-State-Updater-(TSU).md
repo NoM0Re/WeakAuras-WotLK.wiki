@@ -67,6 +67,7 @@ can be set by either setting `progressType` to `"static"` or `"timed"`:
 * `progressType = "timed"`
   * `expirationTime = number`: relative to `GetTime()`
   * `duration = number`: total duration of the bar in seconds
+    * For example, a simple 5 second timer would use `duration = 5` and `expirationTime = GetTime() + 5`
 * `progressType = "static"`
   * `value = number` 
   * `total = number`
