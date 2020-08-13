@@ -72,7 +72,7 @@ can be set by either setting `progressType` to `"static"` or `"timed"`:
   * `total = number`
  
 Other "progress" related fields:
-* `autoHide = boolean`: Set to `true` to make the display automatically hide after `expirationTime` is passed.
+* `autoHide = boolean`: Set to `true` to make the display automatically hide at the end of the `"timed"` progress. `autoHide` can also be used along with the `"static"` `progressType` by defining a `duration` and `expirationTime` along with the static `value` and `total`. While the static values will be displayed, the timed values will set the Hide time for the clone.  
 
 #### Overlays
 
