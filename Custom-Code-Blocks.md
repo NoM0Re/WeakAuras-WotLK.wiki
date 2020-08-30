@@ -368,7 +368,7 @@ This function runs once when the Condition you made is passed, then not again un
 * This function is called to check if a condition should be activated
 * It receives one argument, the states across all triggers for a given aura.
 
-For example, to compare the remaining time of trigger 1 and trigger use:
+For example, to compare the remaining time of trigger 1 and trigger 2 use:
 
 ```LUA
 function(states)
