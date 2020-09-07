@@ -51,6 +51,19 @@ end
 
 The function returns the name of the unit with ["Escape Sequence"](https://wow.gamepedia.com/UI_escape_sequences)  formatting to colour the text appropriately for their class. 
 
+#### String shortening
+
+`WA_Utf8Sub(string, numCharacters)`
+
+##### Args
+
+* `string`: the string to be shortened
+* `numCharacters` - number: The number of characters the string should be reduced to
+
+##### Returns
+
+The function shortens strings, with the advantage over a simple `string.sub` call of not tripping up on "non-standard" characters (ones that take more than one byte). This is especially useful for names in WoW as shortening a name like `Légóólás` would cause issues. 
+
 ***
 
 _The rest of this article covers elements of WeakAuras that were not specifically created for users. Therefore, while they can be very useful and certainly won't be altered without due consideration, their usefulness to custom Aura creators won't necessarily be factored in to any changes made to them._ 
