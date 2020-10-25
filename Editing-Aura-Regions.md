@@ -66,7 +66,7 @@ region:SetDurationInfo(5, GetTime()+5)
 region:SetDurationInfo(UnitHealth("player"), UnitHealthMax("player"), true, true)
     -- Sets the aura's progress to be static, not timed, using the players health as the current value and their max health as the max value. This example is also inverts the progress bar so it grows the opposite way.
 
-regions:SetGlow(true)
+region:SetGlow(true)
     -- Makes the aura glow
 
 region:SetIcon(132089)
