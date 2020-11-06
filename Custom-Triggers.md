@@ -6,13 +6,6 @@ Custom triggers are an advanced feature that is only intended for users who know
 
 Custom triggers are a way for you to trigger a WeakAuras display using *any* arbitrary Lua code. There are two types of custom triggers: `Status` and `Event`.
 
-A simple example is when you don't want to apply all triggers (maybe you want to use one of the other triggers for a condition instead, for instance). In that case you could do something like:
-
-```
-function(trigger)
-   return trigger[1] or trigger[2]
-end
-```
 
 ### Status
 
