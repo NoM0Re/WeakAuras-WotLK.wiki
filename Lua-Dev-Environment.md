@@ -29,12 +29,6 @@ Windows:
 symbolic link created for WeakAuras <<===>> path\to\repositoy\WeakAuras
 ```
 
-
-
-### Battle.Net Workaround
-
-Currently, the Battle.Net App has a bug where it will occasionally delete any symlinks you've created in the WoW directory. This happens on every game update, and as of October 2019 remains unfixed. This can be worked around by editing the icon of the symlink. If you use [CurseBreaker](https://github.com/AcidWeb/CurseBreaker), then the `symlink_protection` command will set this up in one step for you.
-
 ## Create Multiple Worktrees
 
 This step is optional, and is helpful only if you intend on developing for both WeakAuras Retail and WeakAuras Classic. Since we do not ship the same code for these versions of WeakAuras, the setup is slightly different. Happily, git has a feature which was developed for just this kind of scenario, [git-worktree](https://git-scm.com/docs/git-worktree):
