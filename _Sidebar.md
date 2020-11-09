@@ -32,4 +32,4 @@
 
 ## Related
 
-* [Live Help (Discord server)](https://discord.gg/wa2)
+* [Live Help (Discord server)](https://discord.gg/weakauras)
