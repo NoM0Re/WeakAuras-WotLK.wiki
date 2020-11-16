@@ -366,7 +366,7 @@ This function runs once when the Condition you made is passed, then not again un
 
 ## Custom Check
 * This function is called to check if a condition should be activated
-* It receives one argument, the states across all triggers for a given aura.
+* It receives one argument, an array containing the states across all triggers for a given aura.
 
 For example, to compare the remaining time of trigger 1 and trigger 2 use:
 
@@ -378,9 +378,7 @@ function(states)
 end
 ```
 
-The function is automatically called every time any state changes. Extra wow events that should reevaluate this condition can be specified in the text field above.
-
-**Note: This is a upcoming feature in Shadowlands**
+The function is automatically called every time any state changes. Extra WoW events that should re-evaluate this condition can be specified in the text field above.
 
 ##### Further Reading 
 
