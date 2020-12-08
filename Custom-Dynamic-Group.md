@@ -46,7 +46,7 @@ The code of compositional sorting relies on a few concepts:
 
 - **comparator**
   - A function which accepts two parameters, and returns `true`, `false`, or `nil`. A result of `true` indicates that the arguments *must* be swapped, a result of `false` indicates that the arguments *must not* be swapped. A result of `nil` indicates an indeterminate result, either because the value are equal, or the values cannot be compared using this comparator. Note that the custom sort function itself is a kind of comparator, and WeakAuras will interpret a `nil` result in this case as being equivalent to `false`.
-  - A comparator can compare any two values, not just regionData objects. This is useful to simplify comparing values deep in the regionData objects, see the documentation on *CompareRegionData* for more information.
+  - A comparator can compare any two values, not just regionData objects. This is useful to simplify comparing values deep in the regionData objects, see the documentation on *SortRegionData* for more information.
 - **path**
   - A list-like table consisting of strings, used as a locator for values in a regionData object. For example, to access `regionData.region.state.index`, the appropriate path is `{"region", "state", "index"}`
 
@@ -59,7 +59,7 @@ The code of compositional sorting relies on a few concepts:
     2. Run sub-comparator, and check result.
     3. If nil, repeat step 2 with next comparator from variadic list.
     4. If not nil, return result.
-- WeakAuras.CompareRegionData(path, valueComparator)
+- WeakAuras.SortRegionData(path, valueComparator)
   - takes as first argument a **path** to retrieve values with from the region data, and as second argument a **comparator** to sort said values with, and returns a **comparator** suitable for use as a custom sort function. This helper helps you abstracts away the tedium of accessing necessary information from the regionData, which is a common pain point with traditional sort functions. 
 - WeakAuras.InvertSort(comparator)
   - takes as argument a single **comparator**, and returns a new comparator which has precisely the opposite behavior. Specifically, the new **comparator** is true exactly when the old one is false, false when it is true, and nil when it is nil.
@@ -72,7 +72,7 @@ The code of compositional sorting relies on a few concepts:
 - WeakAuras.SortGreaterFirst
   - Inverted Version of WeakAuras.SortGreaterLast
 - WeakAuras.SortAscending(path)
-  - Alias for `WeakAuras.CompareRegionData(path, WeakAuras.ComposeSorts(WeakAuras.SortNilFirst, WeakAuras.SortGreaterLast))`
+  - Alias for `WeakAuras.SortRegionData(path, WeakAuras.ComposeSorts(WeakAuras.SortNilFirst, WeakAuras.SortGreaterLast))`
 - WeakAuras.SortDescending(path)
   - Inverted Version of WeakAuras.SortAscending(path).
 
