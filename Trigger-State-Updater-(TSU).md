@@ -101,8 +101,12 @@ TSU triggers have the "Tooltip on Mouseover" option available by default in the 
 * `itemId = number` : To show an item's tooltip 
 * `link = string` : To show the tooltip of anything that can be put in a link. Useful, of course, for showing specific items (rather than generic ones from itemId) but also can show spells, achievements, quests, etc.    
 * `unit = string` : a valid unitID    
-  * `unitBuffIndex = number` : To show the tooltip for a specific buff on the specified unit.    
-  * `unitDebuffIndex = number` : To show the tooltip for a specific debuff on the specified unit.  
+  * `unitBuffIndex = number` : To show the tooltip for a specific buff on the specified unit.
+    * `unitBuffFilter = string` : (Optional) To filter the buff in accordance with [UnitBuff](https://wow.gamepedia.com/API_UnitBuff)
+  * `unitDebuffIndex = number` : To show the tooltip for a specific debuff on the specified unit.
+    * `unitBuffFilter = string` : (Optional) To filter the debuff in accordance with [UnitDebuff](https://wow.gamepedia.com/API_UnitDebuff)
+  * `unitAuraIndex = number` : To show the tooltip for a specific aura on the specified unit.
+    * `unitBuffFilter = string` : (Optional) To filter the aura in accordance with [UnitAura](https://wow.gamepedia.com/API_UnitAura)
 * `tooltip = string` :  A string to be displayed. Escape sequence formatting can be used as needed. 
 
 A `spellId` or `itemId` is enough to show the tooltip for those spells/items. To show a buff/debuff both the `unit` and the index must be given. _The buff/debuff "index" is not the spellID of the buff but the index!_
