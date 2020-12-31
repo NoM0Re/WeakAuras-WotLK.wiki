@@ -268,7 +268,7 @@ This is a special code-block in which you are not defining a function (no `funct
 * Static info should return three, `return value, total, isStatic`.
   * `value` - `number`, the current value.
   * `total` - `number`, the total or maximum value.
-  * `isStatic - `boolean`, this simply tells WA that the previous 2 values given should be interpreted as Static Duration rather than Timed. 
+  * `isStatic` - `boolean`, this simply tells WA that the previous 2 values given should be interpreted as Static Duration rather than Timed. 
 
 ##### Further Reading:
 * [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#duration-info).
