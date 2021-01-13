@@ -53,7 +53,7 @@ A good way to conceptualise TSU is to think of the `allstates` table as the way 
 ## States and Settings
 
 When creating your `state` subTable in `allstates` the following settings can be used:
-* `changed = boolean`: Always set this to true for states that were changed, otherwise those changes won't become visible
+* `changed = boolean`: Informs WeakAuras that the states values have changed. Always set this to true for states that were changed.
 * `show = boolean`: Controls whether the display is visible. Note, that states that have show set to false are automatically removed.
 * `name = string`: The name, returned by %n
 * `icon = number or string`: IconID or TexturePath, used in icons and progress bars
