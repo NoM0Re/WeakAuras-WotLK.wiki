@@ -35,7 +35,7 @@ function(event, arg1, arg2, ...)
     end
 end
 ```
-The actual event is always passed into the function first, then all of its arguments.  Remember to check for the event first before assigning variable names to the argument if you are using more than one event.  You can use an ellipsis (`...`) to store arguments in an event and use `select()` to pick out the ones you want and give differing variable names to differing position of arguments. You can learn more about ellipsis in lua via their [documentation](https://www.lua.org/pil/5.2.html). 
+The actual event name is always passed into the function as the first arg (except in Trigger State Update triggers, see below), followed by all of the event's arguments.  Remember to check for the event first before assigning variable names to the argument if you are using more than one event.  You can use an ellipsis (`...`) to store arguments in an event and use `select()` to pick out the ones you want and give differing variable names to differing position of arguments. You can learn more about ellipsis in lua via their [documentation](https://www.lua.org/pil/5.2.html). 
 
 
 ### Trigger State Updater
