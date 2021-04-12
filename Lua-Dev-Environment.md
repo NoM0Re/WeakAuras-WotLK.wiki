@@ -52,7 +52,7 @@ There are of course several good editors out there for Lua development, but we s
  - [vscode-lua](https://marketplace.visualstudio.com/items?itemName=trixnz.vscode-lua)
 
 ## Installing a Linter
-[Luacheck](https://github.com/mpeterv/luacheck), which also serves as a static analyzer, is the Lua Linter to use and WeakAuras comes with a `.luacheckrc` config file that tells it what to look for and it will point out any mistakes you may make.
+[Luacheck](https://github.com/luarocks/luacheck), which also serves as a static analyzer, is the Lua Linter to use and WeakAuras comes with a `.luacheckrc` config file that tells it what to look for and it will point out any mistakes you may make.
 
 You can download a statically linked binary with all deps included from [here](https://github.com/mpeterv/luacheck/releases/download/0.22.1/luacheck.exe) and put it somewhere on your `PATH`.
 
