@@ -119,7 +119,7 @@ The only other thing to mention in the `state` settings is that you can add your
 ## Example Trigger Function
 
 This simple example aims to make a cast bar for any group members that cast a specific spell.
-It would use `custom - event - COMBAT_LOG_EVENT_UNFILTERED` for the trigger settings and the following in the trigger: 
+It would use `custom - event - COMBAT_LOG_EVENT_UNFILTERED:SPELL_CAST_START` for the trigger settings and the following in the trigger: 
 ```lua
 function(allstates, event, _, subEvent, _, _, sourceName, _, _, _, _, _, _, spellID)
     if subEvent == "SPELL_CAST_START"
