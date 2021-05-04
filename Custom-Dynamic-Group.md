@@ -102,10 +102,13 @@ WeakAuras.SortRegionData(
     WeakAuras.SortNilFirst,
     function(a, b)
       if a ~= 0 and b ~= 0 then
+        -- both belong in the "nonzero" section, return nil to let next comparator run
         return nil
       elseif a == 0 then
+        -- a belongs in the "zero" section and is already fist, so don't swap to avoid creating an unstable sort
         return false
       else
+        -- b == 0 and a ~= 0, a swap is needed
         return true
       end
     end,
