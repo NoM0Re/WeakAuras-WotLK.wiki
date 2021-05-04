@@ -76,6 +76,43 @@ The code of compositional sorting relies on a few concepts:
 - WeakAuras.SortDescending(path)
   - Inverted Version of WeakAuras.SortAscending(path).
 
+Here are a few examples:
+
+##### sort by stacks, descending
+
+```lua
+WeakAuras.SortDescending {"region", "state", "stacks"}
+```
+
+##### sort by stacks ascending, then by expiration descending
+
+```lua
+WeakAuras.ComposeSorts(
+  WeakAuras.SortAscending{"region", "state", "stacks"},
+  WeakAuras.SortDescending{"region", "state", "expirationTime"}
+)
+```
+
+##### sort by stacks descending, but put “0” stacks at the top
+
+```lua
+WeakAuras.SortRegionData(
+  {"region", "state", "stacks"},
+  WeakAuras.ComposeSorts(
+    WeakAuras.SortNilFirst,
+    function(a, b)
+      if a ~= 0 and b ~= 0 then
+        return nil
+      elseif a == 0 then
+        return false
+      else
+        return true
+      end
+    end,
+    WeakAuras.SortGreaterFirst
+  )
+)
+```
 
 #### Keeping the order up to date
 
