@@ -33,7 +33,7 @@ Generates a unique string of characters. This API is intended for creating a uni
 data.uid = WeakAuras.GenerateUniqueID()
 ```
 
-### Paramters
+### Parameters
 
 - None
 
