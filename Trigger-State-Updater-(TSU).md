@@ -153,12 +153,12 @@ function(allstates, event, _, subEvent, _, _, sourceName, _, _, _, _, _, _, spel
                 additionalProgress = {
                     {
                         min = 0,
-                        max = 20
+                        max = duration/2,
                     },
                     {
                         direction = "forward",
-                        width = 50,
-                        offset = 20
+                        width = duration/2,
+                        offset = duration/3
                     },
                 }
             }
