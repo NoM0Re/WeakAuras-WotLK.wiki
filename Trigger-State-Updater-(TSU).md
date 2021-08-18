@@ -111,6 +111,7 @@ TSU triggers have the "Tooltip on Mouseover" option available by default in the 
   * `unitAuraIndex = number` : To show the tooltip for a specific aura on the specified unit.
     * `unitAuraFilter = string` : (Optional) To filter the aura in accordance with [UnitAura](https://wow.gamepedia.com/API_UnitAura)
 * `tooltip = string` :  A string to be displayed. Escape sequence formatting can be used as needed. 
+* `tooltipWrap = bool` : `true` to make the text on the tooltip wrap to new lines, `false` or `nil` to let it make the tooltip as wide as needed to fite the text given. 
 
 A `spellId` or `itemId` is enough to show the tooltip for those spells/items. To show a buff/debuff both the `unit` and the index must be given. _The buff/debuff "index" is not the spellID of the buff but the index!_
 
