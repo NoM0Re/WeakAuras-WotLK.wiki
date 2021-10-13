@@ -5,6 +5,7 @@
     - [Progress information](#progress-information)
     - [Overlays](#overlays)
     - [Tooltips](#tooltips)
+    - [Units and Anchoring](#units-and-anchoring)
     - [Custom fields](#custom-fields)
 - [Example Trigger Function](#example-trigger-function)
     - [`return`, `show`, `changed`](#return-show-changed)
@@ -115,7 +116,7 @@ TSU triggers have the "Tooltip on Mouseover" option available by default in the 
 
 A `spellId` or `itemId` is enough to show the tooltip for those spells/items. To show a buff/debuff both the `unit` and the index must be given. _The buff/debuff "index" is not the spellID of the buff but the index!_
 
-#### Units and anchoring 
+#### Units and Anchoring 
 
 * `unit = string`: A valid [UnitID](https://wowpedia.fandom.com/wiki/UnitId).
 
