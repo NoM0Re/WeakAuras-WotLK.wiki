@@ -115,6 +115,12 @@ TSU triggers have the "Tooltip on Mouseover" option available by default in the 
 
 A `spellId` or `itemId` is enough to show the tooltip for those spells/items. To show a buff/debuff both the `unit` and the index must be given. _The buff/debuff "index" is not the spellID of the buff but the index!_
 
+#### Units and anchoring 
+
+* `unit = string`: A valid [UnitID](https://wowpedia.fandom.com/wiki/UnitId).
+
+WA has a few ways in which clone states can be directly associated with units in the UI, their Nameplates and UnitFrames. These can be found in the Display tab's Anchor To setting, a Dynamic Group's "Group By" setting, as well as options for setting External Glows in Conditions and Actions. To enable these settings your state must carry a valid [UnitID](https://wowpedia.fandom.com/wiki/UnitId). 
+
 #### Custom fields
     
 The only other thing to mention in the `state` settings is that you can add your own fields to the state. These won't be processed by WeakAuras or have any effect in themselves but it attaches some info to that state that you can use in various ways. 
