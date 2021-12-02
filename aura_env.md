@@ -27,7 +27,7 @@ end
   * `aura_env.states[2]` would access the state of the second trigger.
 
 ### Within `aura_env.state` and `aura_env.states`
-The values contained within the state depend on the type of aura being used (icon, progress bar, texture, etc.)
+The values contained within the state depend on the type of aura being used (icon, progress bar, texture, etc.).
 Some potentially useful ones are:
 * `aura_env.state.show` - a simple and quite useful boolean for whether the trigger is active or not
 * `aura_env.state.stacks`
