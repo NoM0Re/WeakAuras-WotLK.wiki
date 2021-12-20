@@ -2,8 +2,8 @@
 
 ## Table of Contents
 
-* [Limit the # of clones in a TSU](#limit-the--of-clones-in-a-tsu)
-* [Easy iteration through group members](#easy-iteration-through-group-members)
+* [Limit the # of clones in a TSU](#limit-the--of-ation-through-group-members)clones-in-a-tsu)
+* [Easy iteration through group members](#easy-iter
 * [Get a spell's cost](#get-a-spells-cost)
 * [Acquire the correct nameplate frame for a unit](#acquire-the-correct-nameplate-frame-for-a-unit)
 * [Range checking](#range-checking)
@@ -205,6 +205,7 @@ If this is being used within a code block that's specific to the clone (i.e. Cus
 ## GCD Lookup
 
 Specifically this is for checking against a spell's CD to ensure that it is on CD and not just showing the global.
+
 *NOTE* - For Era and BCC the spellID `29515` must be used to track the GCD. `5019` can be used to track Shoot.
 
 ```LUA
