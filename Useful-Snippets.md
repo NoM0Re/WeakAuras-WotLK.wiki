@@ -205,6 +205,7 @@ If this is being used within a code block that's specific to the clone (i.e. Cus
 ## GCD Lookup
 
 Specifically this is for checking against a spell's CD to ensure that it is on CD and not just showing the global.
+*NOTE* - For Era and BCC the spellID `29515` must be used to track the GCD. `5019` can be used to track Shoot.
 
 ```LUA
 local gcdSTART, gcdDUR = GetSpellCooldown(61304) -- GCD
@@ -216,6 +217,7 @@ elseif spell_expirationTime > GCD_expirationTime then
     --we ARE on CD.
 end
 ```
+
 
 This can also be done with the assistance of a couple of WeakAuras functions. Putting `WeakAuras.WatchGCD()` in an Aura's "On Init" gives access to:
 
