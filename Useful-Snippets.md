@@ -2,8 +2,8 @@
 
 ## Table of Contents
 
-* [Limit the # of clones in a TSU](#limit-the--of-ation-through-group-members)clones-in-a-tsu)
-* [Easy iteration through group members](#easy-iter
+* [Limit the # of clones in a TSU](#limit-the--of-clones-in-a-tsu)
+* [Easy iteration through group members](#easy-iteration-through-group-members)
 * [Get a spell's cost](#get-a-spells-cost)
 * [Acquire the correct nameplate frame for a unit](#acquire-the-correct-nameplate-frame-for-a-unit)
 * [Range checking](#range-checking)
