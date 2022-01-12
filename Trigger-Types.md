@@ -14,7 +14,18 @@ Auras provide **Duration Info**, **Icon Info**, **Name Info**, and **Stack Info*
 
 #### Trigger Options:
 * **Aura Name**: The name of the buff or debuff. It is possible to specify up to 9 different aura names; the trigger will activate when *any* of the specified names are detected.
-* **Unit**: The unit which should be watched for the specified aura. "Player", "Target", "Focus", and "Pet" are all normal units, but "Smart Group", "Party", "Raid", "Arena", "Boss", and "Multi" are special cases. "Smart Group" tracks buffs and debuffs on members of your party or raid. "Party" and "Raid" are similar to Smart Group but only apply to the one type of group; "Arena" and "Boss" are the equivalent for `arena1` - `arena5` or `boss1` - `boss5` units collectively. Multi tracks buffs or debuffs on all units. If the unit is set to "Multi" the display will be cloned per buff or debuff. This works best if the aura is a child of a dynamic group. For "Smart Group", "Party", "Raid", "Arena", and "Boss", the option "Show all matches (Auto-clone)" will also clone the display. There is also a "Nameplate" unit type. This draws information from the actual nameplates visible on screen. It can be used as a more efficient version of "Multi", but requires the the affected units be visible on the screen.
+* **Unit**: The unit(s) which should be watched for the specified aura. See [UnitId](https://wowpedia.fandom.com/wiki/UnitId).
+   - Single unit:  Player, Target, Focus, and Pet
+   - Multiple units:  Party, Raid, Smart Group, Arena, Boss, Multi-Target, and Nameplate
+      - Party looks at each of your party members (`party1 - party5`).
+      - Raid looks at each of your raid members (`raid1 - raid40`).
+      - Smart Group is a combination of Party and Raid, handling both group types, or `player` only when not grouped.
+      - Arena looks at each of your arena enemies (`arena1 - arena5`).
+      - Boss looks at each enemy with a boss frame during an encounter (`boss1 - bossN`).
+      - Multi-target looks at all known units (includes all of the above).\
+        This can rely on combat log events to track information about creatures that do not have unitIDs and can be inaccurate.
+      - Nameplate looks at each nameplate unit (`nameplate1 - nameplate40`).\
+        This can be more efficient that "Multi-target" but applies only to nameplates on your screen.
 * **Group Member Count**: Only available if "Smart Group" is chosen for the Unit option. Such Aura triggers will screen all of the people in your party or raid, count how many people are affected by any of the specified aura names, and then that number will be tested by the comparison you specify in these two fields. For example, if Operator is set to "<" and Count is set to 5, then the trigger will only be active if less than 5 people in your party of raid are affected by any of the specified aura names.
 * **Hide When Not In Group**: Only available if "Smart Group" is chosen for the Unit option. Prevents the trigger from being active when you are not in a party or raid.
 * **Aura Type**: Whether the aura is a buff or a debuff. Unfortunately, WoW makes you specify, and will not search for buffs and debuffs at the same time.
@@ -22,8 +33,7 @@ Auras provide **Duration Info**, **Icon Info**, **Name Info**, and **Stack Info*
 * **Remaining Time**: A comparison test for the remaining time of the aura.
 * **Own Only**: Enabling this option will cause the trigger to only consider auras that were cast by the player.
 * **Inverse**: Enabling this option will completely flip the behavior of the trigger; it will make the display appear whenever the trigger's conditions are *not* met, and invisible when those conditions *are* met. It also removes the trigger's ability to provide any dynamic information.
-* **Use Full Scan (High CPU)**: By default WeakAuras uses a API that can't distinguish betwen multiple buffs with the same name. With the full scan option enabled WeakAuras uses a different API which can match on the spellId instead of the aura name. Only enable this if you need to distinguish between auras that have the same name.
-
+* **Show all matches (Auto-clone)**: Enabling this option will clone the display for each affected unit. This functions best when the aura is in a dynamic group.
 
 ----
 
