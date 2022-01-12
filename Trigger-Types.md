@@ -62,7 +62,7 @@ Power triggers provide **Duration Info**, but not icon, name, or stack info.
 * **Unit**: The unit whose power should be tracked. If the specified unit does not exist, the trigger will not be active.
 * **Power Type**: By default the power trigger tracks the primary ressource. If a Ressource Type is selected that ressource is tracked.
 * **Power**: A comparison test for the amount of Power of the specified unit.
-* **Power (%): A comparison test for the percentage of Power of the specified unit.
+* **Power (%)**: A comparison test for the percentage of Power of the specified unit.
 * **Hide**: See [[Triggers and Untriggers]]
 
 ### Cooldown Progress (Spell)
