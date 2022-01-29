@@ -11,10 +11,10 @@
 
 ## Basics
 
-* [Aura Types](https://github.com/WeakAuras/WeakAuras2/wiki/Display-Types)
+* [Display Types](https://github.com/WeakAuras/WeakAuras2/wiki/Display-Types)
 * [Trigger Types](https://github.com/WeakAuras/WeakAuras2/wiki/Trigger-Types)
 * [Triggers and Untriggers](https://github.com/WeakAuras/WeakAuras2/wiki/Triggers-and-Untriggers)
-* [Aura Activation](https://github.com/WeakAuras/WeakAuras2/wiki/Aura-Activation-and-Deactivation)
+* [Display Activation](https://github.com/WeakAuras/WeakAuras2/wiki/Aura-Activation-and-Deactivation)
 * [Dynamic Information](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information)
 * [Text Replacements](https://github.com/WeakAuras/WeakAuras2/wiki/Text-Replacements)
 
