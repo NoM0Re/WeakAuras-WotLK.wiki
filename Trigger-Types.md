@@ -202,6 +202,6 @@ Custom triggers are an advanced feature that is only intended for users who know
 
 ## Multiple Triggers
 
-Each display requires at least one trigger, but it is possible to use multiple triggers for a single display. When there are multiple triggers, there are three ways to determine which of the triggers must be active in order for the display to show. See the [[Aura Activation and Deactivation]] page for more details.
+Each display requires at least one trigger, but it is possible to use multiple triggers for a single display. When there are multiple triggers, there are three ways to determine which of the triggers must be active in order for the display to show. See the [[Display Activation and Deactivation]] page for more details.
 
 To use multiple triggers with your display, click the "Add Trigger" button at the top of the Trigger tab. This will add another trigger to your display. WeakAuras supports up to 10 triggers per display. You can choose which trigger you want to configure using the dropdown list next to the "Add Trigger" button. Triggers other than the Main Trigger can be deleted by pressing the large "Delete Trigger" button.
