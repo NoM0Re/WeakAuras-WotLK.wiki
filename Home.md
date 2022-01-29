@@ -5,14 +5,14 @@ WeakAuras is a framework that is intended to give you the power to display all s
 ## Installation
 WeakAuras is installed by extracting the WeakAuras package into your `Interface/Addons` folder. The WeakAuras folder contains core functionality, and the WeakAurasOptions folder contains the configuration UI. Make sure they are both enabled.
 
-WeakAuras is designed to used LibSharedMedia for many textures and fonts, but it is not permitted for those fonts and textures to be directly distributed with WeakAuras. It is recommended that you install both of the following addons:
+WeakAuras is designed to use LibSharedMedia for many textures and fonts, but it is not permitted for those fonts and textures to be directly distributed with WeakAuras. It is recommended that you install both of the following addons:
 * For bar textures, install and enable [SharedMedia](http://www.wowace.com/projects/sharedmedia/)
 * For additional fonts, install and enable [SharedMediaAdditionalFonts](http://www.wowace.com/projects/shared-media-additional-fonts/)
 
 WeakAuras is distributed with all of the textures and sound files that are included with PowerAuras. This has been explicitly allowed by the authors of PowerAuras.
 
 ## Getting Started
-The basic building block of WeakAuras is called a "display". WeakAuras does not come with any pre-configured displays. In order to create some, open the configuration UI by typing `/wa` or `/weakauras`. This will display the "New" screen, which prompts you to pick a display type. Different display types have different properties and capabilities, which are briefly explained underneath the names of the display types. If this is your first time using WeakAuras, stick with the simplest display type - Texture. Clicking the button labeled "Texture" will create a new Texture-type display in your displays sidebar.
+The basic building block of WeakAuras is called a "display". WeakAuras does not come with any pre-configured displays. In order to create some, open the configuration UI by typing `/wa` or `/weakauras`. This will display the "New" screen, which prompts you to pick a display type. Different display types have different properties and capabilities, which are briefly explained underneath the names of the display types. If this is your first time using WeakAuras, stick with the simplest display type - Texture. Clicking the button labeled "Texture" will create a new Texture-type display in your Displays sidebar.
 
 For more information regarding display types, see [[Display Types]].
 
@@ -22,35 +22,23 @@ First, you must name your new display. The name doesn't affect the operation of 
 
 The sidebar will now contain a new button which represents your new display. It will have a thumbnail of the display, the name of the display, and under that, a row of small icons. The farthest left icon (a piece of paper with a folded corner) indicates whether your display is currently loaded or not (more on what that means later) - yellow means loaded, grey means not loaded. The remaining icons are buttons that aid in configuration. From left to right, they are:
 * **Group** (a large arrow pointing the right) - Allows you to choose a parent Group or Dynamic Group for the display. More information about Groups and Dynamic Groups can be found in [[Display Types]].
-* **View** (a green eyeball with a black lid) - Allows you to change the visibility of the display during configuration. Displays have three visibility levels during configuration: hidden, shown, and force shown. "Hidden" displays are indicated by a fully closed eye, and are not shown. "Shown" displays are indicated by a half-open eye, and are shown, but will be automatically hidden if you select another display. "Force shown" displays are indicated by a fully open eye, and will be shown until you deliberately hide them, or close the configuration. Clicking the View button will toggle between "Hidden" and "Force Shown"; "Shown" is automatically applied to the currently selected display. 
+* **View** (a green eyeball with a black lid) - Allows you to change the visibility of the display during configuration. Displays have three visibility levels during configuration: hidden, shown, and force shown. "Hidden" displays are indicated by a fully closed eye and are not shown. "Shown" displays are indicated by a half-open eye, and are shown, but will be automatically hidden if you select another display. "Force shown" displays are indicated by a fully open eye, and will be shown until you deliberately hide them, or close the configuration. Clicking the View button will toggle between "Hidden" and "Force Shown"; "Shown" is automatically applied to the currently selected display. 
 * **More actions** for example "Delete" and "Rename" are found in a context menu.
 
 ### Options Pane
-Once you select a display to configure (if you just created a display, it will be selected automatically), you will be presented with a set of tabs labeled "Display", "Trigger", "Load", "Actions", and "Animations". Each of these tabs gives you a different set of options, as follows:
+Once you select a display to configure (if you just created a display, it will be selected automatically), you will be presented with a set of tabs labeled "Display", "Trigger", "Conditions", "Actions", "Animations", "Load", "Custom Options", and "Information". Each of these tabs gives you a different set of options, as follows:
 
 #### Display
 The "Display" tab controls the appearance and position of your display. Generally, there will be two sections, the top being devoted to appearance, and the bottom being devoted to position and size. For information on the specific appearance options of different display types, see [[Display Types]].
 
-The position options are (mostly) shared between all display types. These options include "Width", "Height", "Anchor", "X Offset", and "Y Offset". However, these options are unnecessary unless you want input precise values, because displays can also be sized and positioned directly on the screen. Whenever you select a display, WeakAuras will draw a positioning box around it. Drag the middle of this box to position your display, and drag the corners to change its size. Holding down Shift temporarily hides the positioning box.
+The position options are (mostly) shared between all display types. These options include "Width", "Height", "Anchor", "X Offset", and "Y Offset". However, these options are unnecessary unless you want input precise values, because displays can also be sized and positioned directly on the screen. Whenever you select a display, WeakAuras will draw a positioning box around it. Drag the middle of this box to position your display and drag the corners to change its size. Holding down Shift temporarily hides the positioning box.
 
 #### Trigger
 The "Trigger" tab controls what aura, event, status, etc. will control the visibility of your display (when not in configuration mode). The default trigger type is "Aura", which ties the visibility of your display to a buff or debuff. However, there are a multitude of other trigger types, which can be accessed by setting Type to "Status" or "Event". Status triggers are based on values about your character or environment that can always be checked (for example, your Health). Events are triggered by one-time occurrences (for example, a chat message), and are usually shown for a pre-defined duration of time. Additionally, setting the trigger Type to "Custom" will create a custom trigger, an advanced feature which requires knowledge of Lua. For more specific information on each trigger type, see [[Trigger Types]], and for instructions on creating a Custom trigger, see [[Custom Triggers]].
 
-#### Load
-The "Load" tab controls at what times your display will even be considered for triggering. For most intents and purposes, a display that is not loaded does not exist to WeakAuras. It will never be shown or even considered for triggers. By default, a display will **loaded at all times**. Enabling any of the options in the "Load" tab will restrict when the display is loaded. There are too many load options to mention them all, but the most important ones are:
-* **In Combat** - Enable this to indicate that your display should only be loaded in combat.
-* **Player Name** - Enable this to indicate that your display should only be loaded for one specific character.
-* **Player Class** - Enable this to restrict your display to a single class.
-* **Talent Specialization** - Enable this to restrict your display to a specific talent tree. This should usually be used in conjunction with the Player Class option, but it doesn't have to be.
-* **Zone** - Enable this to restrict your display to a given zone, e.g. "Icecrown Citadel". This is especially useful for displays triggered by boss-specific debuffs.
-* **Instance Type** - Enable this restrict your display to a specific type of instance.
-* **Dungeon Difficulty** - Enable this restrict your display to either normal or heroic difficulty.
 
-Some of the "Load" options can be set in either Single or Multiple mode. For example, if you have "Player Class" set to "Mage" Single mode, then the display will only be loaded on your Mage characters. Using Multiple mode will allow you to enable both "Mage" and "Priest", so that the display is loaded whenever you're playing a Mage or a Priest, but not any other class.
-
-Other load conditions are tristates. For example, the "In Combat" load option switches between "Off", "Green Text" and "Red Text". A red text negates the meaning of the load condition. For this example the display would only be loaded outside of combat.
-
-It is useful to make your "Load" settings for each display as specific as possible, for two reasons. First, it will make it easier for you to browse and search your displays, because the configuration window's display sidebar keeps Loaded and Unloaded displays in different sections. Second, WeakAuras does not need to check the triggers of non-loaded displays, which means displays that are not loaded will not use any CPU time. Ensuring displays are not loaded when they're not needed can improve your framerate (especially if you use a large number of displays).
+#### Conditions
+The "Conditions" tab allows you to change the appearance of a display based on its trigger states. These conditions can evaluate global states (e.g., are you in combat) or states specific to one or more of your triggers (e.g., is the spell in Trigger 1 on cooldown or what is the remaining duration of the aura from Trigger 2.) If the condition is met you may update the display’s icon, appearance or position, as well as trigger a sound or run custom code. Conditions are evaluated separately from top to bottom and multiple conditions may be triggered at one time. If two conditions are triggered that set the same appearance attribute to different states, only the later change will prevail.
 
 #### Actions
 The "Actions" tab allows you to specify side-effects for your display. **On Show** actions are executed whenever a display appears, and **On Hide** actions are executed whenever a display is hidden. **On Init** actions are executed before any other custom code is run. Actions can be:
@@ -76,6 +64,28 @@ A few caveats regarding animations:
 * Fade, Slide, Zoom, and Rotate options each have different "Type" options, which change the way they are applied. For example, by default, a Slide animation will simply move a display in a straight line, but using a different "Type" option can make it move in a circle instead. The best way to see how these options affect the appearance of the animation is to just try them out.
 * Each option's "Type" field can be set to "Custom", which allows you to specify a custom animation path function. This is an advanced feature which requires knowledge of Lua code. See [[Custom Animation Functions]] for more info.
 * Some display types cannot Zoom (Scale), and most cannot Rotate. This is essentially a limitation of the WoW client in general. More information about the animation capabilities of each display type can be found in [[Display Types]].
+
+#### Load
+The "Load" tab controls at what times your display will even be considered for triggering. For most intents and purposes, a display that is not loaded does not exist to WeakAuras. It will never be shown or even considered for triggers. By default, a display will **loaded at all times**. Enabling any of the options in the "Load" tab will restrict when the display is loaded. There are too many load options to mention them all, but the most important ones are:
+* **In Combat** - Enable this to indicate that your display should only be loaded in combat.
+* **Player Name** - Enable this to indicate that your display should only be loaded for one specific character.
+* **Player Class** - Enable this to restrict your display to a single class.
+* **Talent Specialization** - Enable this to restrict your display to a specific talent tree. This should usually be used in conjunction with the Player Class option, but it doesn't have to be.
+* **Zone** - Enable this to restrict your display to a given zone, e.g. "Icecrown Citadel". This is especially useful for displays triggered by boss-specific debuffs.
+* **Instance Type** - Enable this restrict your display to a specific type of instance.
+* **Dungeon Difficulty** - Enable this restrict your display to either normal or heroic difficulty.
+
+Some of the "Load" options can be set in either Single or Multiple mode. For example, if you have "Player Class" set to "Mage" Single mode, then the display will only be loaded on your Mage characters. Using Multiple mode will allow you to enable both "Mage" and "Priest", so that the display is loaded whenever you're playing a Mage or a Priest, but not any other class.
+
+Other load conditions are tristates. For example, the "In Combat" load option switches between "Off", "Green Text" and "Red Text". A red text negates the meaning of the load condition. For this example the display would only be loaded outside of combat.
+
+It is useful to make your "Load" settings for each display as specific as possible, for two reasons. First, it will make it easier for you to browse and search your displays, because the configuration window's display sidebar keeps Loaded and Unloaded displays in different sections. Second, WeakAuras does not need to check the triggers of non-loaded displays, which means displays that are not loaded will not use any CPU time. Ensuring displays are not loaded when they're not needed can improve your framerate (especially if you use a large number of displays).
+
+#### Custom Options
+The "Custom Options" tab allows you to specify your own options for a display. This allows authors of complex displays with lots of code to let users modify the behavior of those displays without having to worry about the user editing code. For more information, refer to [[Custom Options]].
+
+#### Information
+The "Information" tab allows you to specify contextual information for your display. This tab does not affect the behavior of your display. From here you can change the name of the display, provide a URL for where the display is hosted (normally on wago.io), and provide a description of what the display does.
 
 ## Grouping
 WeakAuras provides two special display types, Group and Dynamic Group, which can have other displays as children. Grouping is a powerful feature of WeakAuras that allows you organize many displays and set their configurations all at once. More information about the specific capabilities of Groups and Dynamic Groups can be found in [[Display Types]], but the general mechanics of grouping will be explained here.
