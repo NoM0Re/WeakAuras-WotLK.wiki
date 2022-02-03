@@ -167,7 +167,7 @@ function(triggers)
 end
 ```
 
-See [this page](https://github.com/WeakAuras/WeakAuras2/wiki/Display-Activation-and-Deactivation) for general info on Activation. 
+See [this page](https://github.com/WeakAuras/WeakAuras2/wiki/Aura-Activation-and-Deactivation) for general info on Activation. 
 
 ## Custom Trigger
 
