@@ -1,17 +1,17 @@
-自定义触发器是一种高级特性，只针对了解Lua的用户。因此，接下来的内容都将假设你已经熟悉Lua和相关的编程概念。
+Custom triggers are an advanced feature that is only intended for users who know Lua. As such, the following page will assume you are familiar with Lua and related programming concepts.
 
-*(更多有关 Lua 的知识，请参阅 [Programming in Lua](https://www.lua.org/pil/).)*
+*(For more information on Lua, see [Programming in Lua](https://www.lua.org/pil/).)*
 
 ----
 
-自定义触发器是一种使用 Lua 代码触发 WeakAuras 显示的方法。有两种自定义触发器: `状态` 和 `事件`。
+Custom triggers are a way for you to trigger a WeakAuras display using *any* arbitrary Lua code. There are two types of custom triggers: `Status` and `Event`.
 
 
-### 状态
+### Status
 
 "Status" type Custom Triggers are based on the assumption that they will be used to check a value that can always be determined. They _can_ be set to be checked on certain events, or simply every frame. The main way they differ from "Event" type Custom Triggers is that they receive a dummy (no args) version of any listed events when doing things like logging in, reloading, or exiting WA config. These dummy events let you check the current status of whatever you're showing. 
 
-### 事件
+### Event
 
 "Event" type Custom Triggers are based on the assumption that they will be used with events that pass relevant information. As such, the main way in which they differ from Status type custom triggers is that they will not be forced to update at time when Status type custom triggers would. Event type custom triggers can be set to hide on a timer, or they can have a custom untrigger.
 
@@ -44,12 +44,12 @@ See the [TSU Wiki page](https://github.com/WeakAuras/WeakAuras2/wiki/Trigger-Sta
 
 ----
 
-## 触发器设置
+## Trigger Options
 
 ### Check On...
 Only available for Status type custom triggers. When set to `Every Frame`, the trigger will not require any events, but will instead be checked using an OnUpdate script.
 
-#### 事件
+#### Event(s)
 A list of events which will cause the custom trigger function to be called (as well as the untrigger function, if the trigger function returns false). Multiple events can be listed, separated by whitespace and/or commas. 
 
 As of WeakAuras 2.12.4, you can do some limited filtering on specific events. 
@@ -64,16 +64,16 @@ You can also use meta-units `arena`, `boss`, `nameplate` or `group`
 
 The events that do fire into the trigger will still carry all the args you would normally expect to see. All this does is fire the trigger for less unwanted events. 
 
-#### 自定义触发器
+#### Custom Trigger
 The custom trigger field should be an anonymous function which returns true if the trigger should become active. The function will be passed all the arguments that are specified for the event that triggered, starting with the name of the event. If the function returns false, nil, or nothing, the trigger will not automatically become inactive - instead, failure of the trigger function will cause the untrigger function to be called. For trigger state updater triggers, please refer to the section at the bottom.
 
-#### 自定义反触发器
+#### Custom Untrigger
 The custom untrigger field, just like the custom trigger field, should be an anonymous function, and will be passed the same arguments as the trigger function. However, it should return true if the trigger should become inactive - i.e., the trigger's display should be hidden. If the untrigger function returns `false`, `nil`, or nothing, _no change will be made to the display_. It will remain visible if it is already visible, or it will remain invisible if it is already invisible. Most of the time, for status type custom triggers, the untrigger function can always return true. However, it can be useful to define a trigger and untrigger in such a way that there is a grey area. See [[Triggers and Untriggers]] for more info.
 
-#### 隐藏
+#### Hide
 Only available for Event type custom triggers. If set to `Timed`, the `Custom Untrigger` field will be hidden, and the custom trigger will simply last for a pre-defined amount of time. If set to `Custom`, a custom untrigger function can be defined.
 
-### 动态信息
+### Dynamic Information
 The status and event custom triggers can return dynamic information by implementing the `duration`, `name`, `icon`, `stacks`, and `texture` functions. The return values of the `name`, `icon`,`texture` and `stacks` function is simply the value of that dynamic information. The `duration` function for timed progress should be two values: `duration, expirationTime` and for static progress, three values: `value, total, true`.
 
 ## OPTIONS event
