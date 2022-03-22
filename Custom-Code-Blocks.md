@@ -167,7 +167,22 @@ function(triggers)
 end
 ```
 
-See [this page](https://github.com/WeakAuras/WeakAuras2/wiki/Aura-Activation-and-Deactivation) for general info on Activation. 
+See [this page](https://github.com/WeakAuras/WeakAuras2/wiki/Aura-Activation-and-Deactivation) for general info on Activation.
+
+## Custom Dynamic Info
+ 
+* One argument sent in to the function: the `triggers` table, an array containing a boolean for the activated state of each trigger in the Aura.
+* Runs when the "active" state of any trigger in the Aura changes from false to true or vice versa.
+* Expected return is a number of a trigger whose Dynamic Info should be displayed.  
+
+Example - this example function would display Dynamic Info from trigger2 while trigger3 is active, and that of trigger1 otherwise. 
+```LUA
+function(triggers)
+  return triggers[3] and 2 or 1
+end
+```
+
+See [this page](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information) for general info on Dynamic Info.
 
 ## Custom Trigger
 
