@@ -39,7 +39,7 @@ end
 ```
 The actual event name is always passed into the function as the first arg (except in Trigger State Update triggers, see below), followed by all of the event's arguments. For more details on available events see [Wowpedia](https://wowpedia.fandom.com/wiki/Events).  
 
-Side not about arguments in Lue: If you are using more than one event you can use an ellipsis, known as a "vararg" (`...`), to store arguments from an event, letting you check the event name before assigning pertinent variable names to the arguments for that specific event. `select(number, ...)` can be used to pick args out of the vararg as needed. You can learn more about varargs in Lua via their [documentation](https://www.lua.org/pil/5.2.html). 
+A side note about arguments in Lue: If you are using more than one event you can use an ellipsis, known as a "vararg" (`...`), to store arguments from an event, letting you check the event name before assigning pertinent variable names to the arguments for that specific event. `select(number, ...)` can be used to pick args out of the vararg as needed. You can learn more about varargs in Lua via their [documentation](https://www.lua.org/pil/5.2.html). 
 
 
 ### Trigger State Updater
