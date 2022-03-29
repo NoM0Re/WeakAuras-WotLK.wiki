@@ -11,6 +11,8 @@ Custom triggers are a way for you to trigger a WeakAuras display using *any* arb
 
 "Status" type Custom Triggers are based on the assumption that they will be used to check a value that can always be determined. They can be set to update on certain events, or simply every frame. The main way they differ from "Event" type Custom Triggers is that they receive a dummy (no args) version of any listed events when doing things like logging in, reloading, or exiting WA config. These dummy events let you check the current status of whatever you're showing. 
 
+A simple example of a Status Trigger would be, if you're trying to monitor the health of a unit then you register `UNIT_HEALTH`, but when you close WeakAuras config you don't want to have to wait for the unit's health to change before you can show your Aura. The dummy events of a Status trigger let you establish the initial state.
+
 ### Event
 
 "Event" type Custom Triggers are based on the assumption that they will be used with events that pass relevant information. As such, the main way in which they differ from Status type custom triggers is that they will not be forced to update at time when Status type custom triggers would. Event type custom triggers can be set to hide on a timer, or they can have a custom untrigger.
@@ -35,7 +37,9 @@ function(event, arg1, arg2, ...)
     end
 end
 ```
-The actual event name is always passed into the function as the first arg (except in Trigger State Update triggers, see below), followed by all of the event's arguments. For more details on available events see [Wowpedia](https://wowpedia.fandom.com/wiki/Events).  Remember to check for the event first before assigning variable names to the argument if you are using more than one event.  You can use an ellipsis (`...`) to store arguments in an event and use `select(number, ...)` to pick out the ones you want and give differing variable names to differing position of arguments. You can learn more about ellipsis in lua via their [documentation](https://www.lua.org/pil/5.2.html). 
+The actual event name is always passed into the function as the first arg (except in Trigger State Update triggers, see below), followed by all of the event's arguments. For more details on available events see [Wowpedia](https://wowpedia.fandom.com/wiki/Events).  
+
+Side not about arguments in Lue: If you are using more than one event you can use an ellipsis, known as a "vararg" (`...`), to store arguments from an event, letting you check the event name before assigning pertinent variable names to the arguments for that specific event. `select(number, ...)` can be used to pick args out of the vararg as needed. You can learn more about varargs in Lua via their [documentation](https://www.lua.org/pil/5.2.html). 
 
 
 ### Trigger State Updater
