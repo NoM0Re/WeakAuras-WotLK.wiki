@@ -138,16 +138,20 @@ Say you want a trigger to check if there are 3 or more nameplates in range:
 
 ```LUA
 function()
+  if not aura_env.last or aura_env.last < GetTime() - 0.3 then
+    aura_env.last = GetTime()
     local count = 0
     for i = 1, 40 do
-        local unit = "nameplate"..i
-        if UnitCanAttack("player", unit)
-        and WeakAuras.CheckRange(unit, 8, "<=")
-        then
-            count = count + 1
-        end
+      local unit = "nameplate"..i
+      if UnitCanAttack("player", unit)
+      and WeakAuras.CheckRange(unit, 8, "<=")
+      then
+        count = count + 1
+      end
     end
-    return count >= 3 -- change as needed
+    aura_env.count = count
+  end
+  return aura_env.count and aura_env.count >= 3
 end
 ```
 
