@@ -98,7 +98,6 @@ WeakAuras provides two special Aura types, Group and Dynamic Group, which can ha
 
 Once you've created a Group or Dynamic Group-type Aura, it will not do anything or show anything on its own. You can add a child to your group by pressing "Group" on the sidebar button of the Aura you want to include. The sidebar buttons of a group operate slightly differently than a regular Aura:
 * There is no "Loaded" indicator. Instead, there is an Expand/Collapse button. This simply determines whether all of the group's children will displayed on the sidebar.
-* There is no Group button (sorry, you cannot put a Group into another Group).
 * The View button controls the visibility of all the group's children. A closed eye indicates that all of the group's children are hidden, a fully open eye indicates that all of the group's children are force-shown, and a half-open eye indicates anything in between.
 * The Delete button is replaced with "Delete children and group". If you want to keep any child Auras then be sure to ungroup them before deleting the Group.
 
@@ -107,6 +106,12 @@ When you select a Group, it will have an extra tab called "Group", which control
 * On each tab, only the options that are shared by every child will be shown. If an option is shared by all children, but at least one of the children would display that option as disabled, the option will show as disabled.
 * If the option has the same value for each child, it will be shown normally, in white. If any of the children has a differing value for that option, it will be shown in blue, and the tooltip for that option will show the value of each child for that option.
 * Setting any option's value will copy that value to every child.
+
+## Nesting
+
+Groups can be nested to allow for some organisation of Auras. You can have multiple Dynamic Groups inside a regular Group, but cannot put Groups or Dynamic Groups inside a Dynamic Group. This basically means that group nesting provides options for organisation but not layout. 
+
+There is no forced limit on how deep nesting goes, nor how many total Auras can be inside a group. So bear in mind that if you nest many large groups (totalling hundreds or even thousands of Auras) then when you select the base group WeakAuras will try to make the config apply to all children in all the different sub-groups. This may mean that changing settings will apply to many more Auras than you intended, but in extreme cases could lead to "Script ran too long" errors. 
 
 ## Other Considerations
 * Aura types and triggers were designed to be modular and separate from one another. This means that occasionally, they will share information in unexpected ways. See [[Dynamic Information]] for more information.
