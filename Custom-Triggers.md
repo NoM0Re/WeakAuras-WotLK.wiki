@@ -68,6 +68,20 @@ You can also use meta-units `arena`, `boss`, `nameplate` or `group`
 
 The events that do fire into the trigger will still carry all the args you would normally expect to see. All this does is fire the trigger for less unwanted events. 
 
+##### Watched Triggers
+The keyword `TRIGGER` can be used along with trigger numbers for as many other triggers in the Aura as you want to track. e.g.:
+  * `TRIGGER:5`
+  * `TRIGGER:1:2`
+
+This will have your Custom Trigger fire any time the specified triggers update, with the parameters `(event, updatedTriggerNumber, updatedTriggerStates)`.
+The `updatedTriggerStates` parameter is a table containing all states that the trigger in question carries, keyed by cloneID. Note: a trigger which does not clone will have the cloneID of `""` (and empty string). Those used to TSU (Advanced Custom Trigger) will recognise the way this table is set up.     
+You can watch other Custom Triggers but WA will block "reciprocal" triggers (trigger1 requests trigger2, and trigger2 requests trigger1).
+
+Example: https://wago.io/WatchedTriggerExample    
+Imagine you want to track nameplate units and range check on them. This Aura gets WA to handle the unit tracking then uses the units gathered to create states in a TSU and range check them.     
+
+Note: this isn't necessarily the best way to achieve a goal like this but provides a simple example of how Watched Triggers can be useful. You get a built in WA trigger to collect information then use it as you need in a custom trigger. 
+
 #### Custom Trigger
 The custom trigger field should be an anonymous function which returns true if the trigger should become active. The function will be passed all the arguments that are specified for the event that triggered, starting with the name of the event. If the function returns false, nil, or nothing, the trigger will not automatically become inactive - instead, failure of the trigger function will cause the untrigger function to be called. For trigger state updater triggers, please refer to the section at the bottom.
 
