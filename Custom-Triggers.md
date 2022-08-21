@@ -74,7 +74,7 @@ The keyword `TRIGGER` can be used along with trigger numbers for as many other t
   * `TRIGGER:1:2`
 
 This will have your Custom Trigger fire any time the specified triggers update, with the parameters `(event, updatedTriggerNumber, updatedTriggerStates)`.
-The `updatedTriggerStates` parameter is a table containing all states that the trigger in question carries, keyed by cloneID. Note: a trigger which does not clone will have the cloneID of `""` (and empty string). Those used to TSU (Advanced Custom Trigger) will recognise the way this table is set up.     
+The `updatedTriggerStates` parameter is a table containing all states that the trigger in question carries, keyed by cloneID. Note: a trigger which does not clone will have the cloneID of `""` (an empty string). Those used to TSU (Advanced Custom Trigger) will recognise the way this table is set up.     
 You can watch other Custom Triggers but WA will block "reciprocal" triggers (trigger1 requests trigger2, and trigger2 requests trigger1).
 
 Example: https://wago.io/WatchedTriggerExample    
