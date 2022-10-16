@@ -25,9 +25,10 @@ end
 * `state` is a table that stores information about the current state. The current state is the one that the aura is pulling dynamic information from. See below for more information.
 * `states` is a table that stores the state information of every trigger, similar to `state`.
   * `aura_env.states[2]` would access the state of the second trigger.
+* `saved` is a storage auras can use to store data across sessions
 
 ### Within `aura_env.state` and `aura_env.states`
-The values contained within the state depend on the type of aura being used (icon, progress bar, texture, etc.).
+The values contained within the state depend on the type of trigger being used.
 Some potentially useful ones are:
 * `aura_env.state.show` - a simple and quite useful boolean for whether the trigger is active or not
 * `aura_env.state.stacks`
@@ -36,6 +37,6 @@ Some potentially useful ones are:
 * `aura_env.state.icon`
 * `aura_env.state.spellId`
 
-All text replacements are valid state values. These can be found in the tooltip when mousing over the Display Text box in the Display tab, as seen [here](https://i.imgur.com/aZTKH5n.png). `%percenthealth` would equate to `aura_env.state.percenthealth`, for example.
+All text replacements are valid state values, except the one-letter replacements. These can be found in the tooltip when mousing over the Display Text box in the Display tab, as seen [here](https://i.imgur.com/aZTKH5n.png). `%percenthealth` would equate to `aura_env.state.percenthealth`, for example.
 
 Be especially careful to catch `nil` values from these variables before using them in things like custom animation functions.
