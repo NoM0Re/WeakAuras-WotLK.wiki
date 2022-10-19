@@ -94,9 +94,14 @@ Only available for Event type custom triggers. If set to `Timed`, the `Custom Un
 ### Dynamic Information
 The status and event custom triggers can return dynamic information by implementing the `duration`, `name`, `icon`, `stacks`, and `texture` functions. The return values of the `name`, `icon`,`texture` and `stacks` function is simply the value of that dynamic information. The `duration` function for timed progress should be two values: `duration, expirationTime` and for static progress, three values: `value, total, true`.
 
+## STATUS event
+On loading and after the Options window is closed, all loaded "status" auras receive a fake "STATUS" event. Custom auras can react to this event and setup their states.
+
+Note, that auras that have the compability option enabled instead get fake events for all events listed in the event list.
+
 ## OPTIONS event
 Each aura that is displayed in the Options receives a fake "OPTIONS" event. Custom auras can react to this event and setup states that are useful while the options are open. These states are automatically cleared on closing the options. 
 
 If a trigger does not provide any states in response to the OPTIONS event, fake states are automatically created.
 
-Note, that due to legacy concerns, errors from triggers while reacting to the OPTIONS event are currently silently ignored.
+Note, that errors from triggers while reacting to the OPTIONS event are silently ignored for auras that have the compatibility option enabled.
