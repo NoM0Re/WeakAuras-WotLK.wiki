@@ -82,6 +82,8 @@ Imagine you want to track nameplate units and range check on them. This Aura get
 
 Note: this isn't necessarily the best way to achieve a goal like this but provides a simple example of how Watched Triggers can be useful. You get a built in WA trigger to collect information then use it as you need in a custom trigger. 
 
+The easiest way to examine what information is contained in a state is to use [ViragDevTool](https://github.com/brittyazel/ViragDevTool). Add ViragDevTool:AddData(updatedTriggerStates, "your name") to your watching trigger.
+
 #### Custom Trigger
 The custom trigger field should be an anonymous function which returns true if the trigger should become active. The function will be passed all the arguments that are specified for the event that triggered, starting with the name of the event. If the function returns false, nil, or nothing, the trigger will not automatically become inactive - instead, failure of the trigger function will cause the untrigger function to be called. For trigger state updater triggers, please refer to the section at the bottom.
 
