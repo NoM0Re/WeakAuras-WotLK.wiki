@@ -173,6 +173,15 @@ function(newPositions, activeRegions)
 end
 ```
 
+## Lazy Evaluation
+With WeakAuras 5.3.6 as a measure to improve performance, dynamic groups are now required to declare which parts of state they depend on to function correctly. You will see this as a new input box above a custom grow/sort codebox, labeled "Run On...". Write into this box a comma-separated list of every state key your custom layout consumes.
+
+For example, if you have a custom sort like this: 
+```lua
+WeakAuras.SortAscending{"region", "state", "myKey"}
+```
+then you should add `myKey` to the "Run On..." box in order to guarantee your sorting continues to function correctly. As an escape hatch, the special key `changed` acts as a wildcard and causes WeakAuras to always trigger your custom sort & grow functions. We recommend you avoid this if possible, however, since it eliminates any opportunity for WeakAuras to optimize its performance.
+
 ## Group by Frame
 
 The Group by Frame option use pre-built growers functions to group and anchor regions to frames.
