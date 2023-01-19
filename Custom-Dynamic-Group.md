@@ -117,10 +117,6 @@ WeakAuras.SortRegionData(
 )
 ```
 
-#### Keeping the order up to date
-
-WeakAuras uses a perturbative insertion sort to maintain order. This means that WeakAuras assumes that most of the list is in sorted order already, and that only small perturbations will need to be made when a child wants to be shown, in order to maintain sorted order. If your custom sorting requires that a child must be re-ordered without being shown (e.g. the progress info changes on an already visible child), then you must set the `changed` attribute on the relevant state to `true` in order for it to be resorted. If you use the builtin triggers (such as buff or cooldown trackers), then these will be automatically flagged to be resorted when appropriate.
-
 ## Custom Grow
 
 Custom Grow is slightly more involved, but still straightforward. You are given 2 parameters. The first is an empty table which is expected to be filled with positioning data, and the second's is a table containing the regionData of all active children, in sorted order (note that positioning always occurs after sorting). You are not expected to return anything, and anything you do return from this function are ignored.
