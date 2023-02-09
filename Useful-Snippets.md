@@ -15,7 +15,6 @@
 * [Format PercentHealth output text](#format-percenthealth-output-text)
 * [Change the colour of the CD "sweep"](#change-the-colour-of-the-cd--sweep-)
 * [Getting Boss Units (e.g on council fights)](#getting-boss-units-eg-on-council-fights)
-* [Adjusting 3D Models](#adjusting-3d-models)
 * [Getting dynamic info from non-active triggers](#getting-dynamic-info-from-non-active-triggers)
 * [Useful reference info on the Global table](#useful-reference-info-on-the-global-table)
 
@@ -288,31 +287,6 @@ If you ever need to get dynamic info from a trigger and `aura_env.states` isn't 
 local states = WeakAuras.GetTriggerStateForTrigger(AuraId, triggernum)
 ```
 This will provide a table containing all the clone states carried by the specified trigger. For a regular non-cloning trigger the single state will have an empty string for its key. 
-
-## Adjusting 3D Models
-3D model type regions have a few unique functions and the region can be modified at `aura_env.region.model`.
-
-```lua
--- Set the display positioning of the model (z, x, y)
-aura_env.region.model:SetPosition(-5, 0, 10);
-
--- Set the rotation of the model in radians
-aura_env.region.model:SetFacing(rad(180));
-aura_env.region.model:SetFacing(3.14); -- these do the same thing
-
--- Change the model (note that you may need to adjust the z, x, y positioning)
-aura_env.region.model:SetModel("Creature\\Arthaslichking\\arthaslichking.m2")
-
--- Change the model to match a unitID
-aura_env.region.model:SetUnit("target")
-
--- Change animation speed
-local elapsed=0
-aura_env.region.model:SetScript("OnUpdate", function(self, elaps)
-        elapsed = elapsed + (elaps * 500); -- the important bit is right here: 1000 = normal speed, 500 = half speed, etc
-        self:SetSequenceTime(0, elapsed);
-end);
-```
 
 ## Useful reference info on the Global table
 
