@@ -75,7 +75,8 @@ can be set by either setting `progressType` to `"static"` or `"timed"`:
  
 Other "progress" related fields:
 * `autoHide = boolean`: Set to `true` to make the display automatically hide at the end of the `"timed"` progress. `autoHide` can also be used along with the `"static"` `progressType` by defining a `duration` and `expirationTime` along with the static `value` and `total`. While the static values will be displayed, the timed values will set the Hide time for the clone.  
-* `paused = boolean`: Set to `true` to pause a "timed" progress. Set to `false` to resume.
+* `paused = boolean`: Set to `true` (and set a `remaining` value) to pause a "timed" progress. Set to `false` (and recalculate the `expirationTime` value) to resume. 
+* `remaining = number`: Only used with `paused`, gives WA the info needed to show paused progress at the current point. 
   * A quick example of using `paused`: https://wago.io/TSU-paused-example
 
 #### Overlays
