@@ -88,9 +88,11 @@ C_NamePlate.GetNamePlateForUnit(unitID)
 
 ## Range checking
 
-### UPDATE for added WeakAuras functionality
+WeakAuras has a default trigger `status - Range Check` that allows for range checks to specified units.
 
-WeakAuras now has a default trigger `status - Range Check` that allows for range checks to specified units. If you do need to do some range checking in custom functions then you can also use the WeakAuras functions to simplify things:
+For edit aura based on proximity with group or nameplates you can use the global `Range Check` condition.
+
+If you do need to do some range checking in custom functions then you can also use the WeakAuras functions to simplify things:
 
 ```LUA
 WeakAuras.IsSpellInRange(spellId | spellName, unit)
