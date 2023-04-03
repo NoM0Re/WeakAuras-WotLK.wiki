@@ -7,12 +7,10 @@
 * [Get a spell's cost](#get-a-spells-cost)
 * [Acquire the correct nameplate frame for a unit](#acquire-the-correct-nameplate-frame-for-a-unit)
 * [Range checking](#range-checking)
-* [Class-coloured player names](#class-coloured-player-names)
 * [Get Tooltip Data](#get-tooltip-data)
 * [Get WeakAuras to help you track CDs](#get-weakauras-to-help-you-track-cds)
 * [Acquiring the region of a WeakAuras clone](#acquiring-the-region-of-a-weakauras-clone)
 * [GCD Lookup](#gcd-lookup)
-* [Format PercentHealth output text](#format-percenthealth-output-text)
 * [Change the colour of the CD "sweep"](#change-the-colour-of-the-cd--sweep-)
 * [Getting Boss Units (e.g on council fights)](#getting-boss-units-eg-on-council-fights)
 * [Getting dynamic info from non-active triggers](#getting-dynamic-info-from-non-active-triggers)
@@ -160,20 +158,6 @@ Honourable mentions for range checking go to:
   • `UnitInRange("unit")` which checks a generic distance for group members only (generally, are people close enough to be healed?)
   • `CheckInteractDistance("unit", distIndex)` which can be used to check some set distances like within range to trade/follow etc.
 
-## Class-coloured player names
-
-This snippet is for use in a custom text function and will return a player name with class colouring.
-
-```LUA
-function()
-    if aura_env.state and aura_env.state.sourceName and UnitExists(aura_env.state.sourceName) then
-        return WA_ClassColorName(aura_env.state.sourceName)
-    end
-end
-```
-
-This example uses `aura_env.state.sourceName` which is something that `event - combat log - spell - cast success` triggers might produce, and would work when the source of the event was someone in your group. The 4th, 5th and 6th lines are the important ones and they just need a valid [UnitId](https://wow.gamepedia.com/UnitId).
-
 ## Get Tooltip Data
 
 ```LUA
@@ -231,18 +215,6 @@ if duration > 0 and duration ~= WeakAuras.gcdDuration() then
     --We ARE on CD
 else
     --We ARE NOT on CD
-end
-```
-
-## Format PercentHealth output text
-
-If using a `status - health` or `status - power` trigger, a variable will be available for percentages. However the placeholders `%percenthealth` and `%percentpower` are unformatted, and generally return many decimal places. To round it and add a percent sign you can use `%c` in the text box to open a custom code block, then paste:
-
-```LUA
-function()
-    if aura_env.state and aura_env.state.percenthealth then
-        return Round(aura_env.state.percenthealth).."%"
-    end
 end
 ```
 
