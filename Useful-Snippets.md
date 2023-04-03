@@ -7,7 +7,6 @@
 * [Get a spell's cost](#get-a-spells-cost)
 * [Acquire the correct nameplate frame for a unit](#acquire-the-correct-nameplate-frame-for-a-unit)
 * [Range checking](#range-checking)
-* [Get Tooltip Data](#get-tooltip-data)
 * [Get WeakAuras to help you track CDs](#get-weakauras-to-help-you-track-cds)
 * [Acquiring the region of a WeakAuras clone](#acquiring-the-region-of-a-weakauras-clone)
 * [GCD Lookup](#gcd-lookup)
@@ -160,13 +159,6 @@ Honourable mentions for range checking go to:
   • `UnitInRange("unit")` which checks a generic distance for group members only (generally, are people close enough to be healed?)
   • `CheckInteractDistance("unit", distIndex)` which can be used to check some set distances like within range to trade/follow etc.
 
-## Get Tooltip Data
-
-```LUA
-tooltipText, debuffType, tooltipSize = WeakAuras.GetAuraTooltipInfo(unit, index, filter)
--- index is the actual aura index, not spellID etc.
--- tooltipSize is probably formatted with commas if a large number
-```
 
 ## Get WeakAuras to help you track CDs
 
