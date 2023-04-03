@@ -5,7 +5,6 @@
 * [Limit the # of clones in a TSU](#limit-the--of-clones-in-a-tsu)
 * [Easy iteration through group members](#easy-iteration-through-group-members)
 * [Get a spell's cost](#get-a-spells-cost)
-* [Acquire the correct nameplate frame for a unit](#acquire-the-correct-nameplate-frame-for-a-unit)
 * [Range checking](#range-checking)
 * [Get WeakAuras to help you track CDs](#get-weakauras-to-help-you-track-cds)
 * [Acquiring the region of a WeakAuras clone](#acquiring-the-region-of-a-weakauras-clone)
@@ -77,13 +76,6 @@ aura_env.GetCost(spellID [, powerType])
 
 An example of this function's use in a Weak Aura: [Link](https://wago.io/EJlriNM7X)
 
-## Acquire the correct nameplate frame for a unit
-
-If you're looking to attach an aura to a specific unit's nameplate, then use the following to get the correct frame.
-
-```LUA
-C_NamePlate.GetNamePlateForUnit(unitID)
-```
 
 ## Range checking
 
