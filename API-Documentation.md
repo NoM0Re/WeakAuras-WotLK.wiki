@@ -15,17 +15,6 @@ status, msg = WeakAuras.SomeAPI(...)
 assert(WeakAuras.RegisterDisplay()) -- assertation failed! "Addon must be a string value."
 ```
 
-## RegisterAddon
-
-Registers your addon as a data source. Calling this a second time will update metadata, but not destroy data previously pushed to WeakAuras.
-
-```lua
-WeakAuras.RegisterAddon("rivers", "EmptyRivers", "Data sourced from rivers", "Interface\\Addons\\rivers\\media\\logo.tga")
-```
-
-### Parameters
-
-
 ## GenerateUniqueID
 
 Generates a unique string of characters. This API is intended for creating a unique identifier for display data.
