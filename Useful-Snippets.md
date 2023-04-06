@@ -81,7 +81,7 @@ An example of this function's use in a Weak Aura: [Link](https://wago.io/EJlriNM
 
 WeakAuras has a default trigger `status - Range Check` that allows for range checks to specified units.
 
-For edit aura based on proximity with group or nameplates you can use the global `Range Check` condition.
+For auras based on proximity with group or nameplates you can use the global `Range Check` condition.
 
 If you do need to do some range checking in custom functions then you can also use the WeakAuras functions to simplify things:
 
