@@ -259,7 +259,7 @@ isMoving = {
 
 So you can see that we're defining a function in the table, which must be called `test`, that simply checks the API function `IsPlayerMoving()` and compares it to the "needle" provided by the selection made in the Conditions tab.    
 
-*A note on the "needle"*: Remember that a "bool" type Condition is a dropdown selection so the values selected there provide `0` or `1`, not `false` or `true` (or even `"true"` or `"false"`) as might be intuitive. Also note that depending on the type of Condition being used there may be more than one needle value sent in. For example if you set a "number" type Condition then there will be two needle args sent in to the function, a value and a comparison (e.g. `3` and `">="`). Be sure to catch all needle args. 
+*A note on the "needle"*: Remember that a "bool" type Condition is a dropdown selection so the values selected there provide `0` or `1`, not `false` or `true` (or even `"false"` or `"true"`) as might be intuitive. Also note that depending on the type of Condition being used there may be more than one needle value sent in. For example if you set a "number" type Condition then there will be two needle args sent in to the function, a value and a comparison (e.g. `3` and `">="`). Be sure to catch all needle args. 
 
 We're also providing an `events` variable, an array containing any game events on which this Condition will be assessed. This is only necessary if your trigger is not handling all the events needed to update the Condition. All Conditions are evaluated when the trigger returns true so in this example case if our trigger were handling those "MOVING" events then specifying them wouldn't be necessary.
 
