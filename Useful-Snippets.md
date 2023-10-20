@@ -9,7 +9,7 @@
 * [Get WeakAuras to help you track CDs](#get-weakauras-to-help-you-track-cds)
 * [Acquiring the region of a WeakAuras clone](#acquiring-the-region-of-a-weakauras-clone)
 * [GCD Lookup](#gcd-lookup)
-* [Change the colour of the CD "sweep"](#change-the-colour-of-the-cd--sweep-)
+* [Change the colour of the CD "sweep"](#user-content-change-the-colour-of-the-cd-sweep)
 * [Getting Boss Units (e.g on council fights)](#getting-boss-units-eg-on-council-fights)
 * [Getting dynamic info from non-active triggers](#getting-dynamic-info-from-non-active-triggers)
 * [Useful reference info on the Global table](#useful-reference-info-on-the-global-table)
