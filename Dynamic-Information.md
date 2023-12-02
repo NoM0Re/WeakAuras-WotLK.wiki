@@ -17,7 +17,7 @@ For `static` progress you need to give the current value and the total or max va
 ```lua
 function()
     --Time Mode
-    --Documentaion for UnitBuff: http://wowprogramming.com/docs/api/UnitBuff
+    --Documentaion for UnitBuff: https://wowprogramming.com/docs/api/UnitBuff.html
     local duration, expirationTime = select(5, WA_GetUnitBuff("player", "Rejuvenation"))
     return duration, expirationTime
 end
