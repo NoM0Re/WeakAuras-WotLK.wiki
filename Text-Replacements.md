@@ -10,7 +10,7 @@ WeakAuras text fields support a certain level of dynamic replacement. These patt
 * `%s` - Stacks Info. This can take multiple meanings, depending on precisely what the trigger is set to. Traditionally, it is the number of stacks that a given buff will have, though you can also change that to the number of charges a spell has, or the size of the number in the tooltip of an aura, and a few other things which the the trigger will notify you of if it's available. In a custom trigger, this is supplied by the Stacks Info function, and falls back to the empty string if no value is available.
 * `%c` - Custom function. A new script editbox will appear, which will allow you to write a custom function, and replace the pattern with an arbitrary string. This function can return multiple values, and you choose which one you wish to replace by appending `%c` with a number (so, for example, `%c3` will be replaced by the third value that the function returns). The script should look something like this (as always, remember that you can ignore the values passed in if you don't need them - a simple `function()` header will do if you won't be needing those values):
 ```lua
-function(expirationTime, rawDuration, progress, formatedDuration, name, icon, stacks)
+function(expirationTime, rawDuration, progress, formattedDuration, name, icon, stacks)
   -- some code
   -- The first two values passed in are the raw values set by the duration info from the trigger(s), and have not been formatted.
   -- The last 5, on the other hand values are precisely the strings that replace %p, %t, %n, %i, and %s, respectively. 
