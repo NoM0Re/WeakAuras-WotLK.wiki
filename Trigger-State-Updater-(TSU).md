@@ -211,7 +211,8 @@ To include your own custom state fields in the Conditions settings you need to t
 * `"bool"` - Provides a dropdown with true or false
 * `"string"` - Provides a dropdown for "Is Exactly", "Contains", and "Matches (pattern)", along with a text box to enter a string to compare to.
 * `"number"` - Provides a dropdown with comparators (`<`, `>=`, etc.) along with a box to enter a numbers to compare to.
-* `"timer"` - Provides the same controls as "number" but compares against the remaining duration on that given timer. The value used for this kind of condition needs to be relative to the value of `GetTime()`
+* `"timer"` - Provides the same controls as "number" but compares against the remaining duration on that given timer. The value used for this kind of condition needs to be relative to the value of `GetTime()`. Equivalent to the "Remaining Duration" Condition found on timed non-custom Triggers.
+* `"elapsedTimer"` - As above but equivalent to "Since" Conditions sometimes found on non-custom Triggers, providing the ability to be active based on the number of seconds since your value. 
 
 Example:
 ```LUA
