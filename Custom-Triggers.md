@@ -9,9 +9,9 @@ Custom triggers are a way for you to trigger a WeakAuras display using *any* arb
 
 ### Status
 
-"Status" type Custom Triggers are based on the assumption that they will be used to check a value that can always be determined. They can be set to update on certain events, or simply every frame. The main way they differ from "Event" type Custom Triggers is that they receive a dummy (no args) version of any listed events when doing things like logging in, reloading, or exiting WA config. These dummy events let you check the current status of whatever you're showing. 
+"Status" type Custom Triggers are based on the assumption that they will be used to check a value that can always be determined. They can be set to update on certain events, or simply every frame. The main way they differ from "Event" type Custom Triggers is that they receive a dummy (no args) `STATUS` event when doing things like logging in, reloading, or exiting WA config. This dummy event let you check the current status of whatever you're showing. 
 
-A simple example of a Status Trigger would be, if you're trying to monitor the health of a unit then you register `UNIT_HEALTH`, but when you close WeakAuras config you don't want to have to wait for the unit's health to change before you can show your Aura. The dummy events of a Status trigger let you establish the initial state.
+A simple example of a Status Trigger would be, if you're trying to monitor the health of a unit then you register `UNIT_HEALTH`, but when you close WeakAuras config you don't want to have to wait for the unit's health to change before you can show your Aura. The dummy event of a Status trigger let you establish the initial state.
 
 ### Event
 
