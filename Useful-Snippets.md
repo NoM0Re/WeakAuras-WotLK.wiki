@@ -157,8 +157,8 @@ Honourable mentions for range checking go to:
 ```LUA
 WeakAuras.WatchSpellCooldown(id)
 -- Once initialised, will fire "events" for the spell on:
-SPELL_COOLDOWN_READY -- Used for the cooldown ready trigger
-SPELL_COOLDOWN_CHANGED -- Used for the cooldown progress (spell) trigger
+SPELL_COOLDOWN_READY:id -- Used for the cooldown ready trigger
+SPELL_COOLDOWN_CHANGED:id -- Used for the cooldown progress (spell) trigger
 ```
 
 These events all carry the spellID of the CD that's changing as their first arg.
