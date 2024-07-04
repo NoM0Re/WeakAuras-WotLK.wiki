@@ -12,13 +12,13 @@ With WoW API 8.0's change to the way auras (buffs / debuffs) can be queried, Wea
 
 ##### Args
 
-* `unit` - string - a valid [unitID](https://wow.gamepedia.com/UnitId)
+* `unit` - string - a valid [unitID](https://warcraft.wiki.gg/wiki/UnitId)
 * `spell` - string or number - Spell Name or Spell ID
-* `filter` - string - Ultimately the helper functions call the Blizzard base functions so the [same filter strings can be used](https://wow.gamepedia.com/API_UnitAura).
+* `filter` - string - Ultimately the helper functions call the Blizzard base functions so the [same filter strings can be used](https://warcraft.wiki.gg/wiki/API_UnitAura).
 
 ##### Returns
 
-See [this Wowpedia link](https://wow.gamepedia.com/API_UnitBuff) for the vars returned by these functions.
+See [this WarcraftWiki link](https://warcraft.wiki.gg/wiki/API_UnitAura) for the vars returned by these functions.
 
 Used to query specific buffs or debuffs on specific units. After 8.0 Blizzard removed querying by spell name from the base functions and provided their own helper function. However that function is awkward to use and fairly slow. The aim with these functions was to maintain the syntax people were used to.
 
@@ -45,11 +45,11 @@ end
 
 ##### Args
 
-* `unit` - string - a valid [unitID](https://wow.gamepedia.com/UnitId)
+* `unit` - string - a valid [unitID](https://warcraft.wiki.gg/wiki/UnitId)
 
 ##### Returns
 
-The function returns the name of the unit with ["Escape Sequence"](https://wow.gamepedia.com/UI_escape_sequences)  formatting to colour the text appropriately for their class. 
+The function returns the name of the unit with ["Escape Sequence"](https://warcraft.wiki.gg/wiki/UI_escape_sequences)  formatting to colour the text appropriately for their class. 
 
 #### String shortening
 
@@ -122,7 +122,7 @@ If given a valid [setID](https://www.wowhead.com/item-sets) then it will return 
 
 `tooltipText, debuffType, tooltipSize = WeakAuras.GetAuraTooltipInfo(unit, index, filter)`
 #### Arguments
-* unit - A valid [UnitID](http://wow.gamepedia.com/UnitId) (e.g. "target", "focus", "raid5")    
+* unit - A valid [UnitID](https://warcraft.wiki.gg/wiki/UnitId) (e.g. "target", "focus", "raid5")    
 * index - The index of the specific aura    
 * filter - CANCELABLE, HARMFUL, HELPFUL, NOT_CANCELABLE, PLAYER, RAID. Multiple filters can be used separated with a "|"    
 
