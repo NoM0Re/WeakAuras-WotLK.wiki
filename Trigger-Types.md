@@ -14,7 +14,7 @@ Auras provide **Duration Info**, **Icon Info**, **Name Info**, and **Stack Info*
 
 #### Trigger Options:
 * **Aura Name**: The name of the buff or debuff. It is possible to specify up to 9 different aura names; the trigger will activate when *any* of the specified names are detected.
-* **Unit**: The unit(s) which should be watched for the specified aura. See [UnitId](https://wowpedia.fandom.com/wiki/UnitId).
+* **Unit**: The unit(s) which should be watched for the specified aura. See [UnitId](https://warcraft.wiki.gg/wiki/UnitId).
    - Single unit:  Player, Target, Focus, and Pet
    - Multiple units:  Party, Raid, Smart Group, Arena, Boss, Multi-Target, and Nameplate
       - Party looks at each of your party members (`party1 - party5`).
@@ -164,13 +164,13 @@ Chat Message triggers provide **Duration Info** if they are used with Hide set t
 
 #### Trigger Options:
 * **Message Type**: Checks the type of the message received. If this option is not enabled, all message types will be valid.
-* **Message**: This option can be used to check the text of the message in one of three ways. If set to "Is Exactly", the specified string will have to exactly match the text of the message for the trigger to become active. If set to "Contains", the text of the message will have to contain the specified string at some point (e.g., if the specified string is "Icecrown" and someone said "LFM Icecrown Citadel", the trigger would become active). If set to "Matches (Pattern)", the text of the message will be checked if it matches the specified Lua Pattern. Lua Patterns are an advanced programming concept. If you're familiar with regular expression matching, see [this Wowpedia page](http://www.wowpedia.org/Pattern_matching) for information on Lua's implementation of patterns. If not, you should probably avoid using this setting.
+* **Message**: This option can be used to check the text of the message in one of three ways. If set to "Is Exactly", the specified string will have to exactly match the text of the message for the trigger to become active. If set to "Contains", the text of the message will have to contain the specified string at some point (e.g., if the specified string is "Icecrown" and someone said "LFM Icecrown Citadel", the trigger would become active). If set to "Matches (Pattern)", the text of the message will be checked if it matches the specified Lua Pattern. Lua Patterns are an advanced programming concept. If you're familiar with regular expression matching, see [this warcraftWiki page](https://warcraft.wiki.gg/wiki/Pattern_matching) for information on Lua's implementation of patterns. If not, you should probably avoid using this setting.
 * **Source Name**: Checks the name of the sender of the message. If this option is not enabled, all message senders will be valid.
 * **Hide**: Controls when the trigger will end once it becomes active. If set to "Timed", the trigger will simply last a specified amount of time (it will refresh if another valid message is detected before time runs out)(if no duration is specified, the display will remain visible indefinitely). If set to "Custom", another set of Chat Message options can be specified, and the display will remain visible until a message matching the second set of conditions is detected.
 
 ### Combat Log
 
-The Combat Log trigger is easily the most complex pre-defined trigger. It watches the Combat Log and tries to match combat log events. Combat Log triggers can have so many different arguments and meanings that a full description of the Combat Log trigger will not be attempted. Instead, see [Wowpedia's overview on combat log messages](http://www.wowpedia.org/API_COMBAT_LOG_EVENT) for more information - although some fields cannot be checked in WeakAuras, most can. Additionally, consider using the `/combatlog` command in WoW to log your combat experiences to **<WoW Directory>/Logs/WoWCombatLog.txt** in order to find the specific arguments of a combat log message that you want to tell WeakAuras to detect.
+The Combat Log trigger is easily the most complex pre-defined trigger. It watches the Combat Log and tries to match combat log events. Combat Log triggers can have so many different arguments and meanings that a full description of the Combat Log trigger will not be attempted. Instead, see [WarcraftWiki's overview on combat log messages](https://warcraft.wiki.gg/wiki/COMBAT_LOG_EVENT) for more information - although some fields cannot be checked in WeakAuras, most can. Additionally, consider using the `/combatlog` command in WoW to log your combat experiences to **<WoW Directory>/Logs/WoWCombatLog.txt** in order to find the specific arguments of a combat log message that you want to tell WeakAuras to detect.
 
 ### Cooldown Ready (Item)
 
