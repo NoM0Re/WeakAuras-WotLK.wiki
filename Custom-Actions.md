@@ -1,7 +1,7 @@
 ## Custom Actions
 The Custom Code section of the Actions tab can be used to execute custom Lua commands whenever a display is shown or hidden.
 
-For a list of all commands that interact with the WoW client, see [the WoW API](http://www.wowpedia.org/Wow_API). Note that some actions, like moving or casting spells, cannot be executed by Lua code.
+For a list of all commands that interact with the WoW client, see [the WoW API](https://warcraft.wiki.gg/wiki/World_of_Warcraft_API). Note that some actions, like moving or casting spells, cannot be executed by Lua code.
 
 For more information on Lua syntax, see [Programming in Lua](http://www.lua.org/pil/).
 
