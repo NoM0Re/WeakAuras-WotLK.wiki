@@ -106,11 +106,11 @@ TSU triggers have the "Tooltip on Mouseover" option available by default in the 
 * `link = string` : To show the tooltip of anything that can be put in a link. Useful, of course, for showing specific items (rather than generic ones from itemId) but also can show spells, achievements, quests, etc.    
 * `unit = string` : a valid unitID    
   * `unitBuffIndex = number` : To show the tooltip for a specific buff on the specified unit.
-    * `unitBuffFilter = string` : (Optional) To filter the buff in accordance with [UnitBuff](https://wow.gamepedia.com/API_UnitBuff)
+    * `unitBuffFilter = string` : (Optional) To filter the buff in accordance with [UnitBuff](https://warcraft.wiki.gg/wiki/API_UnitBuff)
   * `unitDebuffIndex = number` : To show the tooltip for a specific debuff on the specified unit.
-    * `unitDebuffFilter = string` : (Optional) To filter the debuff in accordance with [UnitDebuff](https://wow.gamepedia.com/API_UnitDebuff)
+    * `unitDebuffFilter = string` : (Optional) To filter the debuff in accordance with [UnitDebuff](https://warcraft.wiki.gg/wiki/API_UnitDebuff)
   * `unitAuraIndex = number` : To show the tooltip for a specific aura on the specified unit.
-    * `unitAuraFilter = string` : (Optional) To filter the aura in accordance with [UnitAura](https://wow.gamepedia.com/API_UnitAura)
+    * `unitAuraFilter = string` : (Optional) To filter the aura in accordance with [UnitAura](https://warcraft.wiki.gg/wiki/API_UnitAura)
 * `tooltip = string` :  A string to be displayed. Escape sequence formatting can be used as needed. 
 * `tooltipWrap = bool` : `true` to make the text on the tooltip wrap to new lines, `false` or `nil` to let it make the tooltip as wide as needed to fite the text given. 
 
@@ -118,9 +118,9 @@ A `spellId` or `itemId` is enough to show the tooltip for those spells/items. To
 
 #### Units and Anchoring 
 
-* `unit = string`: A valid [UnitID](https://wowpedia.fandom.com/wiki/UnitId).
+* `unit = string`: A valid [UnitID](https://warcraft.wiki.gg/wiki/UnitId).
 
-WA has a few ways in which clone states can be directly associated with units in the UI, their Nameplates and UnitFrames. These can be found in the Display tab's Anchor To setting, a Dynamic Group's "Group By" setting, as well as options for setting External Glows in Conditions and Actions. To enable these settings your state must carry a valid [UnitID](https://wowpedia.fandom.com/wiki/UnitId). 
+WA has a few ways in which clone states can be directly associated with units in the UI, their Nameplates and UnitFrames. These can be found in the Display tab's Anchor To setting, a Dynamic Group's "Group By" setting, as well as options for setting External Glows in Conditions and Actions. To enable these settings your state must carry a valid [UnitID](https://warcraft.wiki.gg/wiki/UnitId). 
 
 #### Custom fields
     
