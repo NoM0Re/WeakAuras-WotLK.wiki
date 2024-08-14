@@ -17,7 +17,7 @@
     - [Complex Custom Conditions:](#complex-custom-conditions)
   - [Custom Variables Conclusion :](#custom-variables-conclusion-)
 - [State Table Keys](#state-table-keys)
-- ["aura_env.state"](#aura_envstate)
+- ["aura\_env.state"](#aura_envstate)
 - [State Fields and Text Output](#state-fields-and-text-output)
 - [A very important note about making changes to clone regions](#a-very-important-note-about-making-changes-to-clone-regions)
 - [TSU - Frequently asked questions and some frequently made mistakes](#tsu---frequently-asked-questions-and-some-frequently-made-mistakes)
@@ -105,6 +105,7 @@ TSU triggers have the "Tooltip on Mouseover" option available by default in the 
 * `itemId = number` : To show an item's tooltip 
 * `link = string` : To show the tooltip of anything that can be put in a link. Useful, of course, for showing specific items (rather than generic ones from itemId) but also can show spells, achievements, quests, etc.    
 * `unit = string` : a valid unitID    
+  * `unitAuraInstanceID = number` and `unitAuraFilter = string` : To show the tooltip for a specific aura on the specified unit.
   * `unitBuffIndex = number` : To show the tooltip for a specific buff on the specified unit.
     * `unitBuffFilter = string` : (Optional) To filter the buff in accordance with [UnitBuff](https://warcraft.wiki.gg/wiki/API_UnitBuff)
   * `unitDebuffIndex = number` : To show the tooltip for a specific debuff on the specified unit.
