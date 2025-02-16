@@ -6,8 +6,8 @@ WeakAuras is a framework that is intended to give you the power to display all s
 WeakAuras is installed by extracting the WeakAuras package into your `Interface/Addons` folder. The WeakAuras folder contains core functionality, and the WeakAurasOptions folder contains the configuration UI. Make sure they are both enabled.
 
 WeakAuras is designed to use LibSharedMedia for many textures and fonts, but it is not permitted for those fonts and textures to be directly distributed with WeakAuras. It is recommended that you install both of the following addons:
-* For bar textures, install and enable [SharedMedia](http://www.wowace.com/projects/sharedmedia/)
-* For additional fonts, install and enable [SharedMediaAdditionalFonts](http://www.wowace.com/projects/shared-media-additional-fonts/)
+* For bar textures, install and enable [SharedMedia](https://github.com/bkader/SharedMedia)
+* For additional fonts, install and enable [SharedMediaAdditionalFonts](https://drive.google.com/file/d/1xDCpDpStRbXdSBKYOeZHpYBt_dRDqb3g/view?usp=sharing)
 
 WeakAuras is distributed with all of the textures and sound files that are included with PowerAuras. This has been explicitly allowed by the authors of PowerAuras.
 
@@ -20,7 +20,7 @@ For more information regarding Aura types, see [[Aura Types]].
 ### Sidebar Button
 First, you must name your new Aura. The name doesn't affect the operation of the Aura - except that sidebar buttons are listed in alphabetical order - it is only for your own reference. You can simply press return to keep the default name for your new Aura ("New") if you want, and it can always be renamed later.
 
-The sidebar will now contain a new button which represents your Aura. It will have a thumbnail of the Aura, the name of the Aura, and under that, a row of small icons. The farthest left icon (a piece of paper with a folded corner) indicates whether your Aura is currently loaded or not (more on what that means later) - yellow means loaded, grey means not loaded. The remaining icons are buttons that aid in configuration. From left to right, they are:
+The sidebar will now contain a new button which represents your Aura. It will have a thumbnail of the Aura, the name of the Aura, and under that, a row of small icons. The farthest left icon (a power symbol) indicates whether your Aura is currently loaded or not (more on what that means later) - yellow means loaded, grey means not loaded. The remaining icons are buttons that aid in configuration. From left to right, they are:
 * **Group** (a large arrow pointing the right) - Allows you to choose a parent Group or Dynamic Group for the Aura. More information about Groups and Dynamic Groups can be found in [[Aura Types]].
 * **View** (a green eyeball with a black lid) - Allows you to change the visibility of the Aura during configuration. Auras have three visibility levels during configuration: hidden, shown, and force shown. "Hidden" Auras are indicated by a fully closed eye and are not shown. "Shown" Auras are indicated by a half-open eye, and are shown, but will be automatically hidden if you select another Aura. "Force shown" Auras are indicated by a fully open eye, and will be shown until you deliberately hide them, or close the configuration. Clicking the View button will toggle between "Hidden" and "Force Shown"; "Shown" is automatically applied to the currently selected Aura. 
 * **More actions** for example "Delete" and "Rename" are found in a context menu.
@@ -91,7 +91,7 @@ It is useful to make your "Load" settings for each Aura as specific as possible,
 The "Custom Options" tab allows you to specify your own options for an Aura. This allows authors of complex Auras with lots of code to let users modify the behaviour of those Auras without having to worry about the user editing code. For more information, refer to [[Custom Options]].
 
 #### Information
-The "Information" tab allows you to specify contextual information for your Aura. This tab does not affect the behaviour of your Aura. From here you can change the name of the Aura, provide a URL for where the Aura is hosted (normally on [Wago.io](http://wago.io)), and provide a description of what the Aura does.
+The "Information" tab allows you to specify contextual information for your Aura. This tab does not affect the behaviour of your Aura. From here you can change the name of the Aura, provide a URL for where the Aura is hosted (normally on [Wago.io](https://wago.io/search/imports/wow/all?q=3.3.5)), and provide a description of what the Aura does.
 
 ## Grouping
 WeakAuras provides two special Aura types, Group and Dynamic Group, which can have other Auras as "children". Grouping is a powerful feature of WeakAuras that allows you organize many Auras and set their configurations all at once. More information about the specific capabilities of Groups and Dynamic Groups can be found in [[Aura Types]], but the general mechanics of grouping will be explained here.

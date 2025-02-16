@@ -74,7 +74,6 @@ end
 aura_env.GetCost(spellID [, powerType])
 ```
 
-An example of this function's use in a Weak Aura: [Link](https://wago.io/EJlriNM7X)
 
 
 ## Range checking

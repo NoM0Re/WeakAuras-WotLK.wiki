@@ -44,7 +44,7 @@ A side note about arguments in Lua: If you are using more than one event you can
 
 ### Trigger State Updater
 Trigger State Updater directly modify the structures that contain information about the trigger state. The main benefit to the other two trigger methods is, that it allows for creating multiple displays from your custom trigger function.
-See the [TSU Wiki page](https://github.com/WeakAuras/WeakAuras2/wiki/Trigger-State-Updater-(TSU)) for more info on how to use this trigger type.
+See the [TSU Wiki page](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Trigger-State-Updater-(TSU)) for more info on how to use this trigger type.
 
 ----
 

@@ -25,7 +25,7 @@
 
 ## Introduction
 
-At its core the Trigger State Updater custom trigger type (referred to as "TSU") provides a way to create "clones". That is many separate regions with their own separate Dynamic Info from a single trigger. If you're familiar with `event` type triggers or `aura` triggers that provide the "auto-clone" option then you'll understand the concept. The clones will all take their general settings from the Aura's main settings so positioning them will usually require a Dynamic Group or some potentially intricate coding. Likewise all other settings will be shared across all clones; the colour set in the Display tab, the text settings, sizing and so on, unless you specifically use Conditions or Animations to alter them. All TSU triggers are effectively ["Status"](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Triggers#status) type triggers, and will receive the dummy events just as normal Status triggers do. 
+At its core the Trigger State Updater custom trigger type (referred to as "TSU") provides a way to create "clones". That is many separate regions with their own separate Dynamic Info from a single trigger. If you're familiar with `event` type triggers or `aura` triggers that provide the "auto-clone" option then you'll understand the concept. The clones will all take their general settings from the Aura's main settings so positioning them will usually require a Dynamic Group or some potentially intricate coding. Likewise all other settings will be shared across all clones; the colour set in the Display tab, the text settings, sizing and so on, unless you specifically use Conditions or Animations to alter them. All TSU triggers are effectively ["Status"](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Triggers#status) type triggers, and will receive the dummy events just as normal Status triggers do. 
 
 ## Video Tutorials
 
@@ -74,7 +74,7 @@ can be set by either setting `progressType` to `"static"` or `"timed"`:
   * `total = number`
  
 Other "progress" related fields:
-* `autoHide = boolean`: Set to `true` to make the display automatically hide at the end of the `"timed"` progress. `autoHide` can also be used along with the `"static"` `progressType` by defining a `duration` and `expirationTime` along with the static `value` and `total`. While the static values will be displayed, the timed values will set the Hide time for the clone.  
+* `autoHide = boolean|number`: Set to `true` to make the display automatically hide at the end of the `"timed"` progress. `autoHide` can also be set to an timepoint at which the aura should automatically hide.  
 * `paused = boolean`: Set to `true` (and set a `remaining` value) to pause a "timed" progress. Set to `false` (and recalculate the `expirationTime` value) to resume. 
 * `remaining = number`: Only used with `paused`, gives WA the info needed to show paused progress at the current point. 
   * A quick example of using `paused`: https://wago.io/TSU-paused-example
@@ -222,6 +222,22 @@ Example:
     var2 = "number",
 }
 ```
+### Progress Sources
+Each custom variable declared as "number", "timer" or "elapsedTimer" above will automatically be selectable as a progress source for the aura and its sub elements. Additionally a state field can be set as the total of another field by setting the "max" property, e.g.
+
+```LUA
+{
+  extraValue = {
+    display = "Extra Value",
+    type = "number",
+    total = "extraTotal"
+  },
+  extraTotal = {
+    display = "Extra Total",
+    type = "number"
+  }
+}
+```
 
 #### Complex Custom Conditions:
 
@@ -367,6 +383,6 @@ end
 **Q: If I use multiple TSU triggers in an Aura do they share an `allstates` table?**
 
 No. All TSU triggers have separate tables.     
-A good way to think of States is that they're the "Dynamic Info" (see [this wiki page](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information) if you're not confident about that) of that specific trigger. So just as with normal triggers, if you change where the Dynamic Info is coming from, from one trigger to another and the Aura's output changes. With TSU triggers, however,  instead of the Aura just updating to show different info, the trigger's clones are displayed.    
+A good way to think of States is that they're the "Dynamic Info" (see [this wiki page](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Dynamic-Information) if you're not confident about that) of that specific trigger. So just as with normal triggers, if you change where the Dynamic Info is coming from, from one trigger to another and the Aura's output changes. With TSU triggers, however,  instead of the Aura just updating to show different info, the trigger's clones are displayed.    
 If you feel like you want access to one trigger's `allstates` table from inside another trigger then you're probably handling events in different triggers and perhaps you haven't noticed that you can handle as many events as you want in the main trigger.  
 

@@ -7,7 +7,7 @@ Clone the WeakAuras repository anywhere, using your favorite Git Repository app 
 git clone https://github.com/WeakAuras/WeakAuras2.git
 ```
 
-*Note: we don't recommend cloning the repository anywhere in the World of Warcraft folder directly. See [below](https://github.com/WeakAuras/WeakAuras2/wiki/Lua-Dev-Environment#create-symlinks) for directions on how to load your dev environment in World of Warcraft.*
+*Note: we don't recommend cloning the repository anywhere in the World of Warcraft folder directly. See [below](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Lua-Dev-Environment#create-symlinks) for directions on how to load your dev environment in World of Warcraft.*
 
 ## Setup Libraries
 

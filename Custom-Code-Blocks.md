@@ -12,13 +12,13 @@ If any of the info provided is insufficient or confusing then please don't hesit
 
 Init runs once when the aura is first loaded then never again until a UI reload/restart or if changes made to this code block or to Custom Options. It does not run each time the Aura is loaded, a common misconception that can cause problems. 
 
-This code block is exceptionally useful for creating settings (any settings that users may want to alter should be done with [Custom Options](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Options)), tables of data, or functions. Anything that will be used throughout your Aura, or repeatedly by a function. Create variables like this in the [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) table.
+This code block is exceptionally useful for creating settings (any settings that users may want to alter should be done with [Custom Options](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Options)), tables of data, or functions. Anything that will be used throughout your Aura, or repeatedly by a function. Create variables like this in the [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) table.
 
 If the Aura you're making produces clones then this code block runs before they exist and so `aura_env.state` won't exist and `aura_env.region` will refer to the "base" Aura, not any clones you create later. 
 
 ##### Further Reading
 
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
+* [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
 
 ## On Show
 
@@ -32,7 +32,7 @@ If the Aura you're making produces clones, then this code block will run for eac
 
 ##### Further Reading
 
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders. 
+* [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders. 
 
 ## On Hide
 
@@ -46,13 +46,13 @@ If the Aura you're making produces clones, then this code block will run for eac
 
 ##### Further Reading
 
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
+* [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
 
 ## Chat Message - Custom Code
 
 This code block is accessed by using the Chat Message option, with `%c` in the Message text. The string(s) you return will be inserted into the message that you send. 
 
-Although it's likely that Custom Text functions in Actions will be much simpler than those in Display, all the info is the same so see [below for extensive details](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#custom-text).
+Although it's likely that Custom Text functions in Actions will be much simpler than those in Display, all the info is the same so see [below for extensive details](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Code-Blocks#custom-text).
 
 
 ***
@@ -120,13 +120,13 @@ end
 ```
 
 ##### Useful further reading: 
-* [Text Replacements](https://github.com/WeakAuras/WeakAuras2/wiki/Text-Replacements)
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
+* [Text Replacements](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Text-Replacements)
+* [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
 
 ## Custom Anchor Function
 
 * No args are sent in to the function.
-* It is fired on [Trigger Update](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#update-custom-text-on).
+* It is fired on [Trigger Update](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Code-Blocks#update-custom-text-on).
 * Expected return is a reference to a [UI Frame](https://wow.gamepedia.com/UIOBJECT_Frame). This frame can be a WA Aura/region, a Blizzard UI element, or another Addon's frame. 
 
 This example, used with a **Status - Cast** trigger with setting **Unit = Player**, will anchor the region to your target's nameplate
@@ -142,13 +142,13 @@ end
 
 There are quite a few custom anchoring options:
 
-* If the thing(s) you're anchoring are never going to be attached to the same frame, and so **do not** need to adjust/offset from one another, then use **[Anchored To = Custom](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#custom-anchor-function)** in the Display tab to define the frame (and you can forgo using a Dynamic Group). 
-* If the things you're anchoring may be attached to the same frame, and so **do** need to adjust dynamically so as not to overlap, but you **do not** need direct control over the precise offsets for each region, then use a Dynamic Group and **[Group By Frame = Custom Frames](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#group-by-frame)**.
-* If you need direct control over the anchor **and** offset of each Aura/Clone, then you need to use a Dynamic Group and **[Grow = Custom](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#grow)**.
+* If the thing(s) you're anchoring are never going to be attached to the same frame, and so **do not** need to adjust/offset from one another, then use **[Anchored To = Custom](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Code-Blocks#custom-anchor-function)** in the Display tab to define the frame (and you can forgo using a Dynamic Group). 
+* If the things you're anchoring may be attached to the same frame, and so **do** need to adjust dynamically so as not to overlap, but you **do not** need direct control over the precise offsets for each region, then use a Dynamic Group and **[Group By Frame = Custom Frames](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Code-Blocks#group-by-frame)**.
+* If you need direct control over the anchor **and** offset of each Aura/Clone, then you need to use a Dynamic Group and **[Grow = Custom](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Code-Blocks#grow)**.
 
 ##### Further Reading
 
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
+* [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
 
 ***
 
@@ -167,7 +167,7 @@ function(triggers)
 end
 ```
 
-See [this page](https://github.com/WeakAuras/WeakAuras2/wiki/Aura-Activation-and-Deactivation) for general info on Activation.
+See [this page](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Aura-Activation-and-Deactivation) for general info on Activation.
 
 ## Custom Dynamic Info
  
@@ -182,7 +182,7 @@ function(triggers)
 end
 ```
 
-See [this page](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information) for general info on Dynamic Info.
+See [this page](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Dynamic-Information) for general info on Dynamic Info.
 
 ## Custom Trigger
 
@@ -235,8 +235,8 @@ end
 
 ##### Further reading:
 
-* [Custom Triggers Wiki page](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Triggers).
-* [TSU Wiki page](https://github.com/WeakAuras/WeakAuras2/wiki/Trigger-State-Updater-(TSU)).
+* [Custom Triggers Wiki page](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Triggers).
+* [TSU Wiki page](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Trigger-State-Updater-(TSU)).
   * With TSU being an advanced trigger type, it is strongly advised to read its full wiki page before using it. 
 
 ## Custom Variables
@@ -257,8 +257,8 @@ This is a special code-block in which you are not defining a function (no `funct
 
 ##### Further Reading
 
-* [TSU Wiki Article](https://github.com/WeakAuras/WeakAuras2/wiki/Trigger-State-Updater-(TSU)#custom-variables) - As part of a TSU trigger, Custom Variables is complex but fully outlined in this link.
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
+* [TSU Wiki Article](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Trigger-State-Updater-(TSU)#custom-variables) - As part of a TSU trigger, Custom Variables is complex but fully outlined in this link.
+* [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
 
 ## Custom Untrigger
 
@@ -268,7 +268,7 @@ This is a special code-block in which you are not defining a function (no `funct
 
 ##### Further Reading 
 
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
+* [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
 
 ## Duration Info
 
@@ -286,8 +286,8 @@ This is a special code-block in which you are not defining a function (no `funct
   * `isStatic` - `boolean`, this simply tells WA that the previous 2 values given should be interpreted as Static Duration rather than Timed. 
 
 ##### Further Reading:
-* [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#duration-info).
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders. 
+* [Dynamic Info](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Dynamic-Information#duration-info).
+* [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders. 
 
 
 ## Name Info
@@ -296,8 +296,8 @@ This is a special code-block in which you are not defining a function (no `funct
 * Expected return is a single string. 
 
 ##### Further Reading:
-* [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#name-info).
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
+* [Dynamic Info](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Dynamic-Information#name-info).
+* [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
 
 
 ## Icon Info
@@ -322,18 +322,18 @@ end
 IconIDs can also be found through a database site like Wowhead ([example image](https://i.imgur.com/Wm3E2Ds.png)) or WoW.tools ([example link](https://wow.tools/files/#search=powerwordbarrier&page=1&sort=0&desc=asc)).
 
 ##### Further Reading:
-* [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#icon-info).
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
+* [Dynamic Info](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Dynamic-Information#icon-info).
+* [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
 
 ## Texture Info
 
-**See [Icon Info](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#icon-info).**
+**See [Icon Info](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Code-Blocks#icon-info).**
 
 * This function is used for Texture and Progress Texture Aura Types, while Icon Info is used for Icon and Progress Bar Aura Types.  
 
 ##### Further Reading 
 
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
+* [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
 
 ## Stack Info
 
@@ -343,8 +343,8 @@ IconIDs can also be found through a database site like Wowhead ([example image](
 The way the Conditions tab processes this Info is as a `number` so it will cause errors if you try to return a `string` or other value. 
 
 ##### Further Reading:
-* [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#stack-info).
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders. 
+* [Dynamic Info](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Dynamic-Information#stack-info).
+* [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders. 
 
 
 ## Overlay Info
@@ -364,8 +364,8 @@ The way the Conditions tab processes this Info is as a `number` so it will cause
 The Colours and Clipping Behaviours of each Overlay can be set in the Display tab. 
 
 ##### Further Reading:
-* [Dynamic Info](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#custom-overlays).
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders. 
+* [Dynamic Info](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Dynamic-Information#custom-overlays).
+* [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders. 
 
 ***
 
@@ -397,13 +397,13 @@ The function is automatically called every time any state changes. Extra WoW eve
 
 ##### Further Reading 
 
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
+* [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
 
 ## Chat Message - Custom Code
 
 This code block is accessed by using the Chat Message option, with `%c` in the Message text. The string(s) you return will be inserted into the message that you send. 
 
-Although it's likely that Custom Text functions in Actions will be much simpler than those in Display, all the info is the same so see [below for extensive details](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#custom-text).
+Although it's likely that Custom Text functions in Actions will be much simpler than those in Display, all the info is the same so see [below for extensive details](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Code-Blocks#custom-text).
 
 
 ***
@@ -433,8 +433,8 @@ end
 
 ##### Further reading
 
-* [Custom Animations](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions).
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
+* [Custom Animations](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Animation-Functions).
+* [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
 
 ## Translate (Position)
 
@@ -466,8 +466,8 @@ A display's `x` and `y` coordinates are defined in terms of the distance between
 
 ##### Further reading
 
-* [Custom Animations](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions).
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
+* [Custom Animations](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Animation-Functions).
+* [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
 
 ## Scale (size)
 
@@ -503,8 +503,8 @@ end
 
 ##### Further reading
 
-* [Custom Animations](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions).
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
+* [Custom Animations](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Animation-Functions).
+* [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
 
 ## Rotate
 
@@ -533,8 +533,8 @@ end
 
 ##### Further reading
 
-* [Custom Animations](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions).
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
+* [Custom Animations](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Animation-Functions).
+* [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
 
 ## Color
 
@@ -576,8 +576,8 @@ end
 
 ##### Further reading
 
-* [Custom Animations](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Animation-Functions).
-* [`aura_env`](https://github.com/WeakAuras/WeakAuras2/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
+* [Custom Animations](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Animation-Functions).
+* [`aura_env`](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/aura_env) - The `aura_env` table is effectively "global" to just the Aura in which you're working and provides a great deal of use to Custom Coders.
 
 ***
 
@@ -587,8 +587,8 @@ end
 
 ##### Args
 
-* `regionDataA` The [regionData](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#regiondata) table for the first of the Group's children that you're sorting. 
-* `regionDataB` The [regionData](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#regiondata) table for the second of the Group's children that you're sorting. 
+* `regionDataA` The [regionData](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Dynamic-Group#regiondata) table for the first of the Group's children that you're sorting. 
+* `regionDataB` The [regionData](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Dynamic-Group#regiondata) table for the second of the Group's children that you're sorting. 
 
 ##### Expected Returns
 
@@ -596,7 +596,7 @@ end
 
 ##### Notes
 
-* See the [main article](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#regiondata) for an explanation of what the regionData table contains. 
+* See the [main article](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Dynamic-Group#regiondata) for an explanation of what the regionData table contains. 
 * Not explicitly explained in the above article, the `state` data is in the `region` table. So `regionDataA.region.state.expirationTime` would be the location of state info. 
 
 ##### Example
@@ -612,7 +612,7 @@ end
 ##### Args
 
 * `newPositions` - An empty table to be filled by you with positional data for the regions provided in the second arg.
-* `activeRegions` - An array of [regionData](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#regiondata) objects in sorted order for all the regions that your Group will display.
+* `activeRegions` - An array of [regionData](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Dynamic-Group#regiondata) objects in sorted order for all the regions that your Group will display.
 
 ##### Expected Returns
 
@@ -647,9 +647,9 @@ You can also structure the `newPositions` table differently in order to anchor e
 
     newPositions[frame][regionData] = {x,y,show}
 
-So, `newPositions` should contain tables for each `frame` you want to anchor child regions to. Those tables should be keyed using the frame's reference and contain entries for each child region anchored to that frame, each keyed using the [regionData](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#regiondata) table from `activeRegions` with the value of an offsets array (this part is just as above in the Simple Custom Offsets section).
+So, `newPositions` should contain tables for each `frame` you want to anchor child regions to. Those tables should be keyed using the frame's reference and contain entries for each child region anchored to that frame, each keyed using the [regionData](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Dynamic-Group#regiondata) table from `activeRegions` with the value of an offsets array (this part is just as above in the Simple Custom Offsets section).
 
-And example can be found in the [main article](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#custom-grow).
+And example can be found in the [main article](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Dynamic-Group#custom-grow).
 
 ##### Notes 
 
@@ -659,24 +659,24 @@ The two methods can not be mixed, i.e. you can't have some regions simply offset
 
 There are quite a few custom anchoring options:
 
-* If the thing(s) you're anchoring are never going to be attached to the same frame, and so **do not** need to adjust/offset from one another, then use **[Anchored To = Custom](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#custom-anchor-function)** in the Display tab to define the frame. (And can forgo using a Dynamic Group). 
-* If the things you're anchoring may be attached to the same frame, and so **do** need adjust dynamically so as not to overlap, but you **do not** need direct control over the precise offsets for each region, then use a Dynamic Group and **[Group By Frame = Custom Frames](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#group-by-frame)**.
-* If you need direct control over the anchor **and** offset of each Aura/Clone then you need to use a Dynamic Group and **[Grow = Custom](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#grow)**.
+* If the thing(s) you're anchoring are never going to be attached to the same frame, and so **do not** need to adjust/offset from one another, then use **[Anchored To = Custom](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Code-Blocks#custom-anchor-function)** in the Display tab to define the frame. (And can forgo using a Dynamic Group). 
+* If the things you're anchoring may be attached to the same frame, and so **do** need adjust dynamically so as not to overlap, but you **do not** need direct control over the precise offsets for each region, then use a Dynamic Group and **[Group By Frame = Custom Frames](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Code-Blocks#group-by-frame)**.
+* If you need direct control over the anchor **and** offset of each Aura/Clone then you need to use a Dynamic Group and **[Grow = Custom](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Code-Blocks#grow)**.
 
 ##### Further Reading
 
-* [Custom Dynamic Group Functions](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#custom-grow).
+* [Custom Dynamic Group Functions](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Dynamic-Group#custom-grow).
 
 ## Group by Frame
 
 ##### Args
  
 * `frames` An empty table that you will fill with info that WA uses to anchor the Group's children.
-* `activeRegions` An array containing [regionData](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#regiondata) for each active child of the Group. 
+* `activeRegions` An array containing [regionData](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Dynamic-Group#regiondata) for each active child of the Group. 
 
 ##### Expected Return
 
-You don't need to return anything from this function. You are expected to fill the `frames` table with arrays keyed using frame references, containing the [regionData](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#regiondata) for each anchored child region.
+You don't need to return anything from this function. You are expected to fill the `frames` table with arrays keyed using frame references, containing the [regionData](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Dynamic-Group#regiondata) for each anchored child region.
 
 ```LUA
 frames[frame] = {regionData, regionData, ...}
@@ -703,10 +703,10 @@ end
 
 There are quite a few custom anchoring options:
 
-* If the thing(s) you're anchoring are never going to be attached to the same frame, and so **do not** need to adjust/offset from one another, then use **[Anchored To = Custom](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#custom-anchor-function)** in the Display tab to define the frame. (And can forgo using a Dynamic Group). 
-* If the things you're anchoring may be attached to the same frame, and so **do** need adjust dynamically so as not to overlap, but you **do not** need direct control over the precise offsets for each region, then use a Dynamic Group and **[Group By Frame = Custom Frames](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#group-by-frame)**.
-* If you need direct control over the anchor **and** offset of each Aura/Clone then you need to use a Dynamic Group and **[Grow = Custom](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Code-Blocks#grow)**.
+* If the thing(s) you're anchoring are never going to be attached to the same frame, and so **do not** need to adjust/offset from one another, then use **[Anchored To = Custom](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Code-Blocks#custom-anchor-function)** in the Display tab to define the frame. (And can forgo using a Dynamic Group). 
+* If the things you're anchoring may be attached to the same frame, and so **do** need adjust dynamically so as not to overlap, but you **do not** need direct control over the precise offsets for each region, then use a Dynamic Group and **[Group By Frame = Custom Frames](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Code-Blocks#group-by-frame)**.
+* If you need direct control over the anchor **and** offset of each Aura/Clone then you need to use a Dynamic Group and **[Grow = Custom](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Code-Blocks#grow)**.
 
 ##### Further Reading
 
-* [Custom Dynamic Group Functions](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Dynamic-Group#group-by-frame).
+* [Custom Dynamic Group Functions](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Dynamic-Group#group-by-frame).

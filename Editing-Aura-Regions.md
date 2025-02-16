@@ -27,7 +27,7 @@ All used with `aura_env.region:FunctionName()`
 * `SetOffsetAnim(x,y)`
 * `SetDesaturated(bool)`
 * `SetDurationInfo(duration, expirationTime, static, inverse)`
-    * Overrides the current cooldown/progress information of the aura. See [here](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information#duration-info) for more.
+    * Overrides the current cooldown/progress information of the aura. See [here](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Dynamic-Information#duration-info) for more.
 * `SetGlow(bool)`
 * `SetIcon(iconID|iconPath)`
     * Used with Icons and the small Icon in Progress Bars. Overrides the `icon` Dynamic Info. `SetTexture()` for Texture auras.

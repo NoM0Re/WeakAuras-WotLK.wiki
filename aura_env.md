@@ -21,7 +21,7 @@ end
 `aura_env` currently has 5 values `id`, `cloneId`, `region`, `state` and `states`. 
 * `id` simply outputs the name of the current aura.
 * `cloneId` is used with "Trigger State Updater" where it will return unique ID for each state.
-* `region` is the region of the aura. See [here](https://github.com/WeakAuras/WeakAuras2/wiki/Editing-Aura-Regions) for more.
+* `region` is the region of the aura. See [here](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Editing-Aura-Regions) for more.
 * `state` is a table that stores information about the current state. The current state is the one that the aura is pulling dynamic information from. See below for more information.
 * `states` is a table that stores the state information of every trigger, similar to `state`. It is not accessible from trigger functions.
   * `aura_env.states[2]` would access the state of the second trigger.
