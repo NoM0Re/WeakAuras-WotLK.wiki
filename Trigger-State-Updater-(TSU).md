@@ -9,6 +9,7 @@
     - [Custom fields](#custom-fields)
 - [Example Trigger Function](#example-trigger-function)
     - [`return`, `show`, `changed`](#return-show-changed)
+    - [All States Helper methods](#all-states-helper-methods)
 - [Custom Variables](#custom-variables)
   - [Overlays](#overlays-1)
   - [Conditions](#conditions)
@@ -25,7 +26,7 @@
 
 ## Introduction
 
-At its core the Trigger State Updater custom trigger type (referred to as "TSU") provides a way to create "clones". That is many separate regions with their own separate Dynamic Info from a single trigger. If you're familiar with `event` type triggers or `aura` triggers that provide the "auto-clone" option then you'll understand the concept. The clones will all take their general settings from the Aura's main settings so positioning them will usually require a Dynamic Group or some potentially intricate coding. Likewise all other settings will be shared across all clones; the colour set in the Display tab, the text settings, sizing and so on, unless you specifically use Conditions or Animations to alter them. All TSU triggers are effectively ["Status"](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Triggers#status) type triggers, and will receive the dummy events just as normal Status triggers do. 
+At its core the Trigger State Updater custom trigger type (referred to as "TSU") provides a way to create "clones". That is many separate regions with their own separate Dynamic Info from a single trigger. If you're familiar with `event` type triggers or `aura` triggers that provide the "auto-clone" option then you'll understand the concept. The clones will all take their general settings from the Aura's main settings so positioning them will usually require a Dynamic Group or some potentially intricate coding. Likewise all other settings will be shared across all clones; the colour set in the Display tab, the text settings, sizing and so on, unless you specifically use Conditions or Animations to alter them. All TSU triggers are effectively ["Status"](https://github.com/WeakAuras/WeakAuras2/wiki/Custom-Triggers#status) type triggers, and will receive the dummy events just as normal Status triggers do. 
 
 ## Video Tutorials
 
@@ -181,6 +182,38 @@ end
 #### `return`, `show`, `changed`
 
 The returned value from a TSU trigger does not affect the Activation state of the trigger, the trigger will be activated as long as any of its states are set to `show = true`. So all the return value does is tell WeakAuras to check the states for updates (`changed = true`). As such, common mistakes are setting updates to the states' info but not returning true to tell WeakAuras to show that updated info, or making changes, returning true, but *not* setting `changed = true` on the states that need updating. 
+
+#### All States Helper methods
+
+The allstates table passed into the trigger contains helper methods to update states:
+* Update(cloneId, newState): Creates or Updates the state with the cloneId to the values contained in newState
+* Remove(cloneId): Removes the state with the cloneId
+* RemoveAll(): removes all states 
+
+These functions automatically set changed and show as needed, and if they changed any state there's no need to return true from the trigger.
+
+A small example
+```lua
+    function(states, event, ...)
+        local currentEssence = UnitPower("player", Enum.PowerType.Essence)
+        local maxEssence = UnitPowerMax("player", Enum.PowerType.Essence)
+        for i = 1, 6 do
+            if i > maxEssence then
+                states:Remove(i) -- wipes states that are no longer needed
+            else
+                local value = currentEssence >= i and 1 or 0
+                local newState = {
+                    progressType = "static",
+                    value = value,
+                    total = 1
+                }
+                states:Update(i, newState)
+            end
+        end
+        -- no need to return true
+    end
+
+```
 
 ## Custom Variables ##
 
@@ -380,9 +413,14 @@ for _, state in pairs(allstates) do
 end
 ```
 
+or using TSU helper function:
+```LUA
+allstates:RemoveAll()
+```
+
 **Q: If I use multiple TSU triggers in an Aura do they share an `allstates` table?**
 
 No. All TSU triggers have separate tables.     
-A good way to think of States is that they're the "Dynamic Info" (see [this wiki page](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Dynamic-Information) if you're not confident about that) of that specific trigger. So just as with normal triggers, if you change where the Dynamic Info is coming from, from one trigger to another and the Aura's output changes. With TSU triggers, however,  instead of the Aura just updating to show different info, the trigger's clones are displayed.    
+A good way to think of States is that they're the "Dynamic Info" (see [this wiki page](https://github.com/WeakAuras/WeakAuras2/wiki/Dynamic-Information) if you're not confident about that) of that specific trigger. So just as with normal triggers, if you change where the Dynamic Info is coming from, from one trigger to another and the Aura's output changes. With TSU triggers, however,  instead of the Aura just updating to show different info, the trigger's clones are displayed.    
 If you feel like you want access to one trigger's `allstates` table from inside another trigger then you're probably handling events in different triggers and perhaps you haven't noticed that you can handle as many events as you want in the main trigger.  
 
