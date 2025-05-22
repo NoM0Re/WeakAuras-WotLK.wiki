@@ -4,7 +4,7 @@
 
 * [Home](https://github.com/NoM0Re/WeakAuras-WotLK/wiki)
 * [API Documentation](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/API-Documentation)
-* [Getting Involved](https://github.com/WeakAuras/WeakAuras2/blob/master/CONTRIBUTING.md)
+* [Getting Involved](https://github.com/NoM0Re/WeakAuras-WotLK/blob/master/CONTRIBUTING.md)
 * Setting up a [Lua Dev Environment](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Lua-Dev-Environment)
 * [Deprecations](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Deprecations)
 * [Deprecated-CLEU](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Deprecated-CLEU)
