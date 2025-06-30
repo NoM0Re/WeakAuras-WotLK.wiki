@@ -31,6 +31,9 @@
 * [Custom Actions](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Custom-Actions)
 * [Trigger State Updater (TSU)](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Trigger-State-Updater-(TSU))
 
+## Client Extensions
+* [WeakAuras Companion](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/WeakAuras-Companion)
+
 ## Related
 
 * [Live Help (Discord server)](https://discord.gg/UXSc7nt)
