@@ -68,7 +68,7 @@ echo This is a test file. > "World of Warcraft\Data\file.txt"
 4. Create the symlink `_retail_` inside `World of Warcraft` pointing to your WoW 3.3.5a folder:
 
 ```cmd
-mklink /D "E:\World of Warcraft\_retail_" "E:\world of warcraft 3.3.5a"
+mklink /D "C:\World of Warcraft\_retail_" "C:\world of warcraft 3.3.5a"
 ```
 
 The command format is:
