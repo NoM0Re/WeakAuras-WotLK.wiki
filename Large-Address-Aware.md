@@ -1,7 +1,3 @@
-# Large Address Aware
-
----
-
 ## Why enable Large Address Aware?
 
 By default, WoW\.exe can only access up to **2 GB of RAM**, limiting performance and stability, especially with many addons or heavy gameplay. Enabling **Large Address Aware (LAA)** lets the client use up to **4 GB of RAM**, improving stability and reducing crashes and freezes.
