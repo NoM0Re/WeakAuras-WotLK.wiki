@@ -4,6 +4,14 @@
 
 ---
 
+## Summary
+
+* WeakAuras Companion requires the folder `World of Warcraft/Data/` with at least one file (e.g., `file.txt`).
+* Use a symlink to `_retail_` if you want to keep your original folder names and structure.
+* Always back up your `WTF` folder before making any changes to protect your configuration.
+
+---
+
 ## Important: Backup Your WTF Folder
 
 The `WTF` folder contains your WoW configuration files, including the crucial `config.wtf` file that stores all your game settings.
@@ -111,10 +119,3 @@ ln -s "from_path" "to_path"
 
 In this example, it creates a symbolic link named `_retail_` inside `World of Warcraft` that points to your actual WoW 3.3.5a installation folder.
 
----
-
-## Summary
-
-* WeakAuras Companion requires the folder `World of Warcraft/Data/` with at least one file (e.g., `file.txt`).
-* Use a symlink to `_retail_` if you want to keep your original folder names and structure.
-* Always back up your `WTF` folder before making any changes to protect your configuration.
