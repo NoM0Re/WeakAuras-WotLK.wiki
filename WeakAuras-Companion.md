@@ -11,8 +11,6 @@ Before making any changes, **always back up this folder** to avoid losing your s
 This is especially important because there is a known issue where launching World of Warcraft after using the Companion can sometimes overwrite or corrupt `config.wtf`.
 Having a backup allows you to restore your original settings if that happens.
 
----
-
 ## Creating the Data Folder and File
 
 The Companion requires a Blizzard-like folder structure:
@@ -20,8 +18,6 @@ Create a main folder named **`World of Warcraft`**. Inside it, create two subfol
 
 * The **`_retail_`** folder should contain your full World of Warcraft game installation (including `Wow.exe` and all other files).
 * The **`Data`** folder must contain at least one file (e.g., a simple text file). This file can be empty or contain any text, but it’s necessary for the Companion to function properly.
-
----
 
 ## Required Folder Structure
 
@@ -42,11 +38,7 @@ World of Warcraft/
 
 A symbolic link lets you point to your existing WoW `_retail_` folder without renaming or moving it. This lets the Companion access the folder as if it was inside `World of Warcraft`, keeping your original setup intact.
 
----
-
 ### Steps for Creating the Folder Structure and Symlink
-
----
 
 #### On Windows (Command Prompt)
 
@@ -80,8 +72,6 @@ mklink /D "to_path" "from_path"
 * `"to_path"` is where the symlink will be created (the new link folder).
 * `"from_path"` is the real folder the symlink points to (the actual data folder).
 
----
-
 #### On macOS / Linux (Terminal)
 
 1. Open Terminal.
@@ -105,7 +95,6 @@ echo "This is a test file." > "World of Warcraft/Data/file.txt"
 ln -s "/path/to/your/world of warcraft 3.3.5a" "World of Warcraft/_retail_"
 ```
 
----
 
 **Note:** The `ln -s` command format is:
 
