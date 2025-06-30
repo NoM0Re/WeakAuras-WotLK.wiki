@@ -22,7 +22,7 @@ Without this patch, addons rely on very inefficient methods to find nameplates. 
 
 ## WeakAuras Integration
 
-When this patch is enabled, **WeakAuras** uses the improved nameplate system and adds a lot of additional functionality.
+When this patch is enabled, **WeakAuras** adds the improved nameplate system and adds a lot of additional functionality.
 
 ## That’s not all it can do:
 
