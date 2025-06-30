@@ -27,7 +27,7 @@ When this patch is enabled, **WeakAuras** uses the improved nameplate system and
 ## That’s not all it can do:
 
 For more details, see:
-[awesome\_wotlk WeakAuras Features](https://github.com/FrostAtom/awesome_wotlk/tree/main?tab=readme-ov-file#details)
+[awesome\_wotlk Details](https://github.com/FrostAtom/awesome_wotlk/tree/main?tab=readme-ov-file#details)
 
 ## Download & Installation
 
