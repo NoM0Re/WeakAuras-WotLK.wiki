@@ -2,8 +2,6 @@
 
 **WeakAuras Companion** is an application that adds the missing link between [Wago.io](https://wago.io) and the World of Warcraft addon, enabling you to update your auras conveniently.
 
----
-
 ## Summary
 
 * WeakAuras Companion requires the folder `World of Warcraft/Data/` with at least one file (e.g., `file.txt`).
