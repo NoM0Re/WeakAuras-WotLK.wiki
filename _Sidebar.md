@@ -33,6 +33,7 @@
 
 ## Client Extensions
 * [Large Address Aware](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Large-Address-Aware)
+* [awesome\_wotlk](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/awesome_wotlk)
 
 ## Extensions
 * [WeakAuras Companion](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/WeakAuras-Companion)
