@@ -40,6 +40,8 @@ A symbolic link lets you point to your existing WoW `_retail_` folder without re
 
 ### Steps for Creating the Folder Structure and Symlink
 
+---
+
 #### On Windows (Command Prompt)
 
 1. Open Command Prompt **as Administrator** (required).
@@ -71,6 +73,8 @@ mklink /D "to_path" "from_path"
 
 * `"to_path"` is where the symlink will be created (the new link folder).
 * `"from_path"` is the real folder the symlink points to (the actual data folder).
+
+---
 
 #### On macOS / Linux (Terminal)
 
