@@ -1,4 +1,4 @@
-# Large Address Aware for WoW\.exe (WotLK 3.3.5a)
+# Large Address Aware
 
 ---
 
