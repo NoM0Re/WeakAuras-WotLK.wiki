@@ -2,8 +2,6 @@
 
 **awesome\_wotlk** is a patch that adds modern retail-style nameplate API behavior and Text-to-Speech (TTS) to World of Warcraft **WotLK 3.3.5**.
 
----
-
 ## What does awesome\_wotlk do?
 
 * **Nameplates**
@@ -52,33 +50,23 @@
   * `ttsSpeed`
   * `ttsVolume`
 
----
-
 ## How are nameplates handled without awesome\_wotlk?
 
 Without this patch, addons rely on very inefficient methods to find nameplates.
 They iterate through all existing frames every 0.5 seconds to locate nameplates, which is extremely inefficient. Additionally, you only get the nameplate frame object itself, but cannot use nameplate units with other WoW API functions like `UnitName("nameplate1")`.
 
----
-
 ## WeakAuras Integration
 
 When this patch is enabled, **WeakAuras** adds the improved nameplate system and additional functionality, including TTS output for custom alerts.
 
----
-
 ## That’s not all it can do:
 
 For more details, see:
-[awesome\_wotlk Details](https://github.com/FrostAtom/awesome_wotlk/tree/main?tab=readme-ov-file#details)
-
----
+[awesome\_wotlk Details](https://github.com/someweirdhuman/awesome_wotlk?tab=readme-ov-file#details)
 
 ## Download & Installation
 
 Can be found here: https://github.com/someweirdhuman/awesome_wotlk?tab=readme-ov-file#installation
-
----
 
 ## Important Notes / Troubleshooting
 
