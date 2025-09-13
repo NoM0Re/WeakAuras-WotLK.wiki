@@ -1,12 +1,6 @@
-**WeakAuras Companion** is an application that adds the missing link between [Wago.io](https://wago.io) and the World of Warcraft addon, enabling you to update your auras conveniently.
+## WeakAuras Companion Setup Guide
 
-## Summary
-
-* WeakAuras Companion requires the folder `World of Warcraft/Data/` with at least one file (e.g., `file.txt`).
-* Use a symlink to `_retail_` if you want to keep your original folder names and structure.
-* Always back up your `WTF` folder before making any changes to protect your configuration.
-
----
+**WeakAuras Companion** is an application that connects [[Wago.io](https://wago.io/)](https://wago.io/) with your World of Warcraft addon, allowing you to update your auras automatically.
 
 ## Important: Backup Your WTF Folder
 
@@ -15,17 +9,26 @@ Before making any changes, **always back up this folder** to avoid losing your s
 This is especially important because there is a known issue where launching World of Warcraft after using the Companion can sometimes overwrite or corrupt `config.wtf`.
 Having a backup allows you to restore your original settings if that happens.
 
-## Creating the Data Folder and File
+## The Workaround
 
-The Companion requires a Blizzard-like folder structure:
-Create a main folder named **`World of Warcraft`**. Inside it, create two subfolders: **`_retail_`** and **`Data`**.
+WeakAuras Companion is designed for modern Blizzard Retail installations, which always have a **`World of Warcraft`** folder containing `_retail_` and `Data`.
+Since WotLK 3.3.5a does not follow this structure, the Companion cannot find what it expects.
 
-* The **`_retail_`** folder should contain your full World of Warcraft game installation (including `Wow.exe` and all other files).
-* The **`Data`** folder must contain at least one file (e.g., a simple text file). This file can be empty or contain any text, but it’s necessary for the Companion to function properly.
+* The **`Data`** folder is mandatory: the Companion checks if it exists and if there is at least one file inside. Even a single empty file (like `file.txt`) is enough.
+* The **`_retail_`** folder must point to your real WoW installation (either directly or via a symlink), so the Companion can access AddOns and SavedVariables.
 
-## Required Folder Structure
+## There are 2 Methods to do it:
 
-For WeakAuras Companion to work correctly, your folder layout must look like this:
+### Method 1: Create the Required Folders (Direct Copy)
+
+Use this if you don’t mind copying or moving your WoW installation.
+
+1. Create a main folder named **`World of Warcraft`**.
+2. Inside it, create two subfolders: **`_retail_`** and **`Data`**.
+3. Inside the **`Data`** folder, create at least one file (for example, `file.txt`). It can be empty.
+4. Copy your WoW 3.3.5a installation into the `_retail_` folder.
+
+Your folder layout should look like this:
 
 ```
 World of Warcraft/
@@ -33,85 +36,71 @@ World of Warcraft/
 └── Data/file.txt
 ```
 
-* The **`_retail_`** folder holds your WoW game files.
-* The **`Data`** folder must be directly inside `World of Warcraft` and contain at least one file.
+* `_retail_` contains your WoW game installation.
+* `Data` must exist and contain at least one file.
 
----
+### Method 2 (Recommended): Use a Symlink
 
-## How to Create a Symlink (Avoid Renaming or Moving Your Original Folder)
-
-A symbolic link lets you point to your existing WoW `_retail_` folder without renaming or moving it. This lets the Companion access the folder as if it was inside `World of Warcraft`, keeping your original setup intact.
-
-### Steps for Creating the Folder Structure and Symlink
-
----
+This is the safer method because you don’t need to move or rename your actual WoW installation. Instead, you create a **symbolic link** called `_retail_` that points to your existing WoW folder.
 
 #### On Windows (Command Prompt)
 
-1. Open Command Prompt **as Administrator** (required).
-
-2. Navigate to the drive where you want to create the folders, for example:
+1. Open **Command Prompt as Administrator**.
+2. Go to the drive where you want to set up the folders:
 
 ```cmd
 cd C:\
 ```
 
-3. Create the main folder, the `Data` folder inside it, and add a file:
+3. Create the folders and add a test file:
 
 ```cmd
 mkdir "World of Warcraft\Data"
 echo This is a test file. > "World of Warcraft\Data\file.txt"
 ```
 
-4. Create the symlink `_retail_` inside `World of Warcraft` pointing to your WoW 3.3.5a folder:
+4. Create the symlink inside `World of Warcraft` pointing to your real WoW folder (replace the paths with yours):
 
 ```cmd
 mklink /D "C:\World of Warcraft\_retail_" "C:\world of warcraft 3.3.5a"
 ```
 
-The command format is:
+Format:
 
 ```cmd
 mklink /D "to_path" "from_path"
 ```
 
-* `"to_path"` is where the symlink will be created (the new link folder).
-* `"from_path"` is the real folder the symlink points to (the actual data folder).
-
----
+* `"to_path"` = where the symlink is created (`World of Warcraft\_retail_`)
+* `"from_path"` = your actual WoW folder (`world of warcraft 3.3.5a`)
 
 #### On macOS / Linux (Terminal)
 
 1. Open Terminal.
-
-2. Navigate to the drive or folder where you want to create the WoW folder, for example:
+2. Go to the location where you want the `World of Warcraft` folder:
 
 ```bash
 cd ~/
 ```
 
-3. Create the main folder, the `Data` folder inside it, and add a file:
+3. Create the folders and add a test file:
 
 ```bash
 mkdir -p "World of Warcraft/Data"
 echo "This is a test file." > "World of Warcraft/Data/file.txt"
 ```
 
-4. Create the symlink `_retail_` inside `World of Warcraft` pointing to your WoW 3.3.5a folder:
+4. Create the symlink pointing `_retail_` to your real WoW folder:
 
 ```bash
 ln -s "/path/to/your/world of warcraft 3.3.5a" "World of Warcraft/_retail_"
 ```
 
-
-**Note:** The `ln -s` command format is:
+Format:
 
 ```bash
 ln -s "from_path" "to_path"
 ```
 
-* `"from_path"` is the real folder the symlink points to.
-* `"to_path"` is where the symlink will be created.
-
-In this example, it creates a symbolic link named `_retail_` inside `World of Warcraft` that points to your actual WoW 3.3.5a installation folder.
-
+* `"from_path"` = your actual WoW folder
+* `"to_path"` = where the symlink will be created (`World of Warcraft/_retail_`)
