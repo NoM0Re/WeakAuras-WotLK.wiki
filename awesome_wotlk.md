@@ -1,9 +1,3 @@
-Great, I see what you’re aiming for 🙌 — your draft already merges **nameplates** and **TTS**, but it has a few structural issues (like TTS APIs nested under “Uses modern WoW Retail API nameplate functions”).
-
-Here’s a **cleaned-up, final wiki version** that keeps both parts consistent and easy to read:
-
----
-
 ## What is awesome\_wotlk?
 
 **awesome\_wotlk** is a patch that adds modern retail-style nameplate API behavior and Text-to-Speech (TTS) to World of Warcraft **WotLK 3.3.5**.
