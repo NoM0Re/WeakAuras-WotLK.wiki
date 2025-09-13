@@ -199,3 +199,26 @@ function(frames, activeRegions)
     end
 end
 ```
+
+An other example, change default options of LibGetFrame's GetUnitFrame, for the Aura Trigger
+
+```lua
+function(frames, activeRegions)
+    for _, regionData in ipairs(activeRegions) do
+        local unit = regionData.region.state and regionData.region.state.unit
+        if unit then
+            local frame = WeakAuras.GetUnitFrame(unit, {
+                ignoreFrames = {
+                    "Grid2LayoutHeader2.*", -- target
+                    "Grid2LayoutHeader3.*", -- focus
+                    "Grid2LayoutHeader4.*"  -- tot
+                }
+            })
+
+            if frame then
+                frames[frame] = frames[frame] or {}
+                tinsert(frames[frame], regionData)
+            end
+        end
+    end
+end
