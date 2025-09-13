@@ -1,6 +1,6 @@
 ## WeakAuras Companion Setup Guide
 
-**WeakAuras Companion** is an application that connects [[Wago.io](https://wago.io/)](https://wago.io/) with your World of Warcraft addon, allowing you to update your auras automatically.
+**WeakAuras Companion** is an application that connects [Wago.io](https://wago.io/) with your World of Warcraft addon, allowing you to update your auras automatically.
 
 ## Important: Backup Your WTF Folder
 
