@@ -11,7 +11,7 @@ By default, WoW\.exe can only access up to **2 GB of RAM**, limiting performance
 1. Download, unzip and open the **Large Address Aware** tool:
    [https://www.techpowerup.com/forums/threads/large-address-aware.112556/](https://www.techpowerup.com/forums/attachments/laa_2_0_4-zip.34392/)
 
-2. Open the WoW\.exe executable you want to patch:
+2. Open the large address aware\.exe executable:
    * Click the "..." button to browse and select your `WoW.exe`.
    * Alternatively, drag and drop the `WoW.exe` file onto the gray text box.
 
