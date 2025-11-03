@@ -15,6 +15,7 @@ By default, WoW\.exe can only access up to **2 GB of RAM**, limiting performance
    * Click the "..." button to browse and select your `WoW.exe`.
    * Alternatively, drag and drop the `WoW.exe` file onto the gray text box.
 
-3. **Make sure that the box is checked** (otherwise this box removes the patch if not checked, so leave it checked to apply the patch, normally it is checked by default).
+3. **Make sure that the checkbox is checked!**
+   - [x] <-- (otherwise this box removes the patch if not checked, so check it!)
 
 4. Click **Save** to commit the changes and enable Large Address Aware.
