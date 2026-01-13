@@ -68,6 +68,21 @@ For more details, see:
 
 Can be found here: https://github.com/someweirdhuman/awesome_wotlk?tab=readme-ov-file#installation
 
+### Stormforge ⚠️
+Stormforge already ships a client with awesome_wotlk functionality injected by default.<br>
+➜ Do NOT install or use awesome_wotlk manually on Stormforge, as this can lead to conflicts or duplicate hooks.<br>
+➜ Text-to-Speech (TTS) is currently not supported in Stormforge’s client implementation.<br>
+
+### Warmane ❌
+Warmane does not permit modified or extended game executables.<br>
+➜ awesome_wotlk must NOT be used on Warmane.<br>
+It will be detected and disconnect you.<br>
+
+### Project Epoch ❌
+Project Epoch does not allow client-side executable patching.<br>
+➜ awesome_wotlk must NOT be used on Project Epoch.<br>
+Using a modified client may lead to account action, but can be appealed.<br>
+
 ## Important Notes / Troubleshooting
 
 * The WoW executable must be named one of the following (not case insensitive):
