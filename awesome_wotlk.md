@@ -62,11 +62,11 @@ When this patch is enabled, **WeakAuras** adds the improved nameplate system and
 ## That’s not all it can do:
 
 For more details, see:
-[awesome\_wotlk Details](https://github.com/someweirdhuman/awesome_wotlk?tab=readme-ov-file#details)
+[awesome\_wotlk Details](https://github.com/noname08662/awesome_wotlk#details)
 
 ## Download & Installation
 
-Can be found here: https://github.com/someweirdhuman/awesome_wotlk?tab=readme-ov-file#installation
+Can be found here: https://github.com/noname08662/awesome_wotlk#installation
 
 ### Stormforge ⚠️
 Stormforge already ships a client with awesome_wotlk functionality injected by default.<br>
@@ -74,9 +74,9 @@ Stormforge already ships a client with awesome_wotlk functionality injected by d
 ➜ Text-to-Speech (TTS) is currently not supported in Stormforge’s client implementation.<br>
 
 ### Warmane ❌
-Warmane does not permit modified or extended game executables.<br>
+Warmane does not allow client-side executable patching.<br>
 ➜ awesome_wotlk must NOT be used on Warmane.<br>
-It will be detected and disconnect you.<br>
+It will be detected and disconnect you, shortly after it detected it.<br>
 
 ### Project Epoch ❌
 Project Epoch does not allow client-side executable patching.<br>
@@ -85,9 +85,10 @@ Using a modified client may lead to account action, but can be appealed.<br>
 
 ## Important Notes / Troubleshooting
 
-* The WoW executable must be named one of the following (not case insensitive):
+- Some private servers block executable modifications, which prevents the patch from working. This is a server limitation.
 
-  * `wow.exe`
-  * `WowCircle.exe`
-  * `run.exe`
-* Some private servers block executable modifications, which prevents the patch from working. This is a server limitation.
+- The WoW executable must be named one of the following (not case insensitive):
+
+  - `wow.exe`
+  - `WowCircle.exe`
+  - `run.exe`
