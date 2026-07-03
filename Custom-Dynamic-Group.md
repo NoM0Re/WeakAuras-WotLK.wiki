@@ -60,7 +60,7 @@ The code of compositional sorting relies on a few concepts:
     3. If nil, repeat step 2 with next comparator from variadic list.
     4. If not nil, return result.
 - WeakAuras.SortRegionData(path, valueComparator)
-  - takes as first argument a **path** to retrieve values with from the region data, and as second argument a **comparator** to sort said values with, and returns a **comparator** suitable for use as a custom sort function. This helper helps you abstracts away the tedium of accessing necessary information from the regionData, which is a common pain point with traditional sort functions. 
+  - takes as first argument a **path** to retrieve values with from the region data, and as second argument a **comparator** to sort said values with, and returns a **comparator** suitable for use as a custom sort function. This helper helps you abstracts away the tedium of accessing necessary information from the regionData, which is a common pain point with traditional sort functions.
 - WeakAuras.InvertSort(comparator)
   - takes as argument a single **comparator**, and returns a new comparator which has precisely the opposite behavior. Specifically, the new **comparator** is true exactly when the old one is false, false when it is true, and nil when it is nil.
 - WeakAuras.SortNilFirst
@@ -68,7 +68,7 @@ The code of compositional sorting relies on a few concepts:
 - WeakAuras.SortNilLast
   - Inverted version of WeakAuras.SortNilFirst.
 - WeakAuras.SortGreaterLast
-  - A builtin **comparator** which is effectively the "<" operator. 
+  - A builtin **comparator** which is effectively the "<" operator.
 - WeakAuras.SortGreaterFirst
   - Inverted Version of WeakAuras.SortGreaterLast
 - WeakAuras.SortAscending(path)
@@ -172,7 +172,7 @@ end
 ## Lazy Evaluation
 With WeakAuras 5.3.6 as a measure to improve performance, dynamic groups are now required to declare which parts of state they depend on to function correctly. You will see this as a new input box above a custom grow/sort codebox, labeled "Run On...". Write into this box a comma-separated list of every state key your custom layout consumes.
 
-For example, if you have a custom sort like this: 
+For example, if you have a custom sort like this:
 ```lua
 WeakAuras.SortAscending{"region", "state", "myKey"}
 ```
@@ -181,8 +181,8 @@ then you should add `myKey` to the "Run On..." box in order to guarantee your so
 ## Group by Frame
 
 The Group by Frame option use pre-built growers functions to group and anchor regions to frames.
-`Nameplates` to nameplates found from `state.unit`. 
-`Unit Frames` to unit frames found from `state.unit`. 
+`Nameplates` to nameplates found from `state.unit`.
+`Unit Frames` to unit frames found from `state.unit`.
 `Custom Frames` give you control over which frame each region should be anchored to.
 
 ```lua

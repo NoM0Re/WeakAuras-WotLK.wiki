@@ -5,7 +5,7 @@ To use `aura_env` for your own variables, simply assign it as a prefix to your v
 ```Lua
 --Custom Trigger Function
 function()
-    -- Select the icon for either Moonkin form or Bear form.   
+    -- Select the icon for either Moonkin form or Bear form.
     aura_env.icon = select(2, WA_GetUnitBuff("player", "Moonkin Form")) or select(2, WA_GetUnitBuff("player", "Bear form"))
     return aura_env.icon -- If an icon is present, this will return true.
 end
@@ -18,7 +18,7 @@ end
 ```
 
 ### Within `aura_env`
-`aura_env` currently has 5 values `id`, `cloneId`, `region`, `state` and `states`. 
+`aura_env` currently has 5 values `id`, `cloneId`, `region`, `state` and `states`.
 * `id` simply outputs the name of the current aura.
 * `cloneId` is used with "Trigger State Updater" where it will return unique ID for each state.
 * `region` is the region of the aura. See [here](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Editing-Aura-Regions) for more.
@@ -30,7 +30,6 @@ end
 ### Within `aura_env.state` and `aura_env.states`
 The values contained within the state depend on the type of trigger being used.
 Some potentially useful ones are:
-* `aura_env.state.show` - a simple and quite useful boolean for whether the trigger is active or not
 * `aura_env.state.stacks`
 * `aura_env.state.duration`
 * `aura_env.state.expirationTime`

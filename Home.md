@@ -22,7 +22,7 @@ First, you must name your new Aura. The name doesn't affect the operation of the
 
 The sidebar will now contain a new button which represents your Aura. It will have a thumbnail of the Aura, the name of the Aura, and under that, a row of small icons. The farthest left icon (a power symbol) indicates whether your Aura is currently loaded or not (more on what that means later) - yellow means loaded, grey means not loaded. The remaining icons are buttons that aid in configuration. From left to right, they are:
 * **Group** (a large arrow pointing the right) - Allows you to choose a parent Group or Dynamic Group for the Aura. More information about Groups and Dynamic Groups can be found in [[Aura Types]].
-* **View** (a green eyeball with a black lid) - Allows you to change the visibility of the Aura during configuration. Auras have three visibility levels during configuration: hidden, shown, and force shown. "Hidden" Auras are indicated by a fully closed eye and are not shown. "Shown" Auras are indicated by a half-open eye, and are shown, but will be automatically hidden if you select another Aura. "Force shown" Auras are indicated by a fully open eye, and will be shown until you deliberately hide them, or close the configuration. Clicking the View button will toggle between "Hidden" and "Force Shown"; "Shown" is automatically applied to the currently selected Aura. 
+* **View** (a green eyeball with a black lid) - Allows you to change the visibility of the Aura during configuration. Auras have three visibility levels during configuration: hidden, shown, and force shown. "Hidden" Auras are indicated by a fully closed eye and are not shown. "Shown" Auras are indicated by a half-open eye, and are shown, but will be automatically hidden if you select another Aura. "Force shown" Auras are indicated by a fully open eye, and will be shown until you deliberately hide them, or close the configuration. Clicking the View button will toggle between "Hidden" and "Force Shown"; "Shown" is automatically applied to the currently selected Aura.
 * **More actions** for example "Delete" and "Rename" are found in a context menu.
 
 ### Options Pane
@@ -41,16 +41,16 @@ The "Trigger" tab controls what auras (buff/debuff), events, statuses, etc. will
 The "Conditions" tab allows you to change the appearance of an Aura based on its trigger states. These Conditions can evaluate global states (e.g., are you in combat) or states specific to one or more of your triggers (e.g., is the spell in Trigger 1 on cooldown or what is the remaining duration of the buff from Trigger 2.) If the condition is met you may update the Aura’s icon, appearance or position, as well as fire a sound or run some custom code. Conditions are evaluated separately from top to bottom and multiple conditions may be active at one time. If two conditions are triggered that set the same property to different values, only the later (lower in the list) change will prevail.
 
 #### Actions
-The "Actions" tab allows you to carry out some actions based on key events for the Aura.    
-**On Show** actions are executed whenever an Aura goes from being inactive to active.    
-**On Hide** actions are executed whenever an Aura goes from being active to inactive.     
-**On Init** actions are executed before any other custom code is run. 
+The "Actions" tab allows you to carry out some actions based on key events for the Aura.
+**On Show** actions are executed whenever an Aura goes from being inactive to active.
+**On Hide** actions are executed whenever an Aura goes from being active to inactive.
+**On Init** actions are executed before any other custom code is run.
 
 Examples of Actions provided are:
 * Playing a sound
 * Sending a chat message
 * Highlighting a frame
-* Running custom Lua code (the only option available On Init).     
+* Running custom Lua code (the only option available On Init).
 See [[Custom Actions]] for more info.
 
 #### Animations
@@ -109,9 +109,9 @@ When you select a Group, it will have an extra tab called "Group", which control
 
 ## Nesting
 
-Groups can be nested to allow for some organisation of Auras. You can have multiple Dynamic Groups inside a regular Group, but cannot put Groups or Dynamic Groups inside a Dynamic Group. This basically means that group nesting provides options for organisation but not layout. 
+Groups can be nested to allow for some organisation of Auras. You can have multiple Dynamic Groups inside a regular Group, but cannot put Groups or Dynamic Groups inside a Dynamic Group. This basically means that group nesting provides options for organisation but not layout.
 
-There is no forced limit on how deep nesting goes, nor how many total Auras can be inside a group. So bear in mind that if you nest many large groups (totalling hundreds or even thousands of Auras) then when you select the base group WeakAuras will try to make the config apply to all children in all the different sub-groups. This may mean that changing settings will apply to many more Auras than you intended, but in extreme cases could lead to "Script ran too long" errors. 
+There is no forced limit on how deep nesting goes, nor how many total Auras can be inside a group. So bear in mind that if you nest many large groups (totalling hundreds or even thousands of Auras) then when you select the base group WeakAuras will try to make the config apply to all children in all the different sub-groups. This may mean that changing settings will apply to many more Auras than you intended, but in extreme cases could lead to "Script ran too long" errors.
 
 ## Other Considerations
 * Aura types and triggers were designed to be modular and separate from one another. This means that occasionally, they will share information in unexpected ways. See [[Dynamic Information]] for more information.

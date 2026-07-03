@@ -243,7 +243,7 @@ If you ever need to get dynamic info from a trigger and `aura_env.states` isn't 
 ```LUA
 local states = WeakAuras.GetTriggerStateForTrigger(AuraId, triggernum)
 ```
-This will provide a table containing all the clone states carried by the specified trigger. For a regular non-cloning trigger the single state will have an empty string for its key. 
+This will provide a table containing all the clone states carried by the specified trigger. For a regular non-cloning trigger the single state will have an empty string for its key.
 
 ## Useful reference info on the Global table
 

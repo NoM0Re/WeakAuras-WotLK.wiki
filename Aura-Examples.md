@@ -7,7 +7,7 @@ To import any of these examples:
 * Paste the text in the box
 * Click "Import" on the resulting tooltip
 
-Feel free to tweak the settings of these auras to see how they change! 
+Feel free to tweak the settings of these auras to see how they change!
 
 ## General Displays
 #### Group Consumables
@@ -98,4 +98,3 @@ d0ZBiaGErsVuLuSlvk9AvsMjvvyUIuZMq3wbUPirNMsFJQCzHDQkSxPDt0(fLFccdtjnok6VkXqbrmyr
 ```
 dWtjdaGEOGDbvSnLWmHQAUquMTcNgvFcIOhRsDBvLdt0orP2R0Ujz)Q4NqPggv8BrEofdLuPbRudNuoiuPxtPCmvY5GQSquILcfAXuQwoHhcr1trwgkADqKAIQstvjnzfnDHlsQYvHi5YGRtvBujACOK2mK2UQQpcryAq4ZuPVtQQrcf5zuIrlknEkPtcf1TGsUMO48IQ)IcFtvCtsf3RUw6R0S0SRLSInkQbIYglMzkfG1WlGsRG1WladYinymW9o4)YGNuy)dIHm3GmYpNGIXBk9vkhBuudeD5JJLfS(K5IjE4HNJLNffflezkjv8pzWtQUw6tYvDTuKRbL0eGbIsAcWarjn)WanAukeCxxq01srUguc(bvuY4Td)Gkipkk3AjgV4QdUiHELMEHm4jvjhCEkb)GkkH80NDzC24NClnb7Eu01CnOeMWfJ6SePWVK3ammAWyWw(bLLsk5hy6AzFv6vkSD20WpDHgLmE7WpOcDfak3Ajsx9WhFg6QhgXm2Vyg5L8gGXemHxXJYsjVc(bvuk4FWS0emHxXJsAdzoikz0GXGT8dk9kf2oBA4NUqJstWCxAzsC2ycej(9zRJCKeCPnK(SF5gTHm3C2YZEifUWzlhGioB9Zck4heNDEYJKc4SnHun5k3ZMRoB5zRLsJZoHE2VsHTZMg(PlGtj95ZiBxUW5I5IRhMSI4AXZ1dIIIfclLePqg8KQSzfrPj3ClGayisHm4jvzZ8XPeFw6vkSD20WpDHszbUB2OlZW0XXccNhhNm4D5KbrrXcbIsIuidO2lnsYzxln5OO8B)iYlLfej(DjVbyGHKcklLWqsbLyziVTPpx5E2VG5gurjVbym5OO8B)iYR9gLeGlpPwZ1Gsbyn8cOrjtPlCSGdZs)L9LfhMnAb
 ```
-

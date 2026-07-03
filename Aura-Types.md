@@ -116,7 +116,7 @@ Texts cannot be scaled or rotated.
 * [Default Position Options](#default-position-options)
 
 ----
-<!-- 
+<!--
 ## Timer
 
 The Timer type shows the remaining time of its trigger. Some triggers do not provide remaining time, in which case the timer will read "Inf". See [[Dynamic Information]] for more information.

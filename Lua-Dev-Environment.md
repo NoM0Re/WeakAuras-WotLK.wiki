@@ -2,16 +2,16 @@
 
 ## Clone the Repository
 
-Clone the WeakAuras repository anywhere, using your favorite Git Repository app with the URL `https://github.com/WeakAuras/WeakAuras2.git`, or use this command in your favorite CLI: 
+Clone the WeakAuras repository anywhere, using your favorite Git Repository app with the URL `https://github.com/NoM0Re/WeakAuras-WotLK.git`, or use this command in your favorite CLI:
 ```
-git clone https://github.com/WeakAuras/WeakAuras2.git
+git clone https://github.com/NoM0Re/WeakAuras-WotLK.git
 ```
 
 *Note: we don't recommend cloning the repository anywhere in the World of Warcraft folder directly. See [below](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Lua-Dev-Environment#create-symlinks) for directions on how to load your dev environment in World of Warcraft.*
 
 ## Setup Libraries
 
-WeakAuras source code (with one exception) does not have any external libraries checked directly into the repository. Thus you will need to get these libraries and drop them into `./WeakAuras/Libs/` manually. The simplest way to do this is to download a packaged release (e.g. from one of [these links](https://github.com/WeakAuras/WeakAuras2/releases)), and copy the libraries from there into your repository.
+WeakAuras source code (with one exception) does not have any external libraries checked directly into the repository. Thus you will need to get these libraries and drop them into `./WeakAuras/Libs/` manually. The simplest way to do this is to download a packaged release (e.g. from one of [these links](https://github.com/NoM0Re/WeakAuras-WotLK/releases)), and copy the libraries from there into your repository.
 
 ## Create Symlinks
 
@@ -60,7 +60,7 @@ You can download a statically linked binary with all deps included from [here](h
 
 #### Atom
  - [Base Linter](https://atom.io/packages/linter)
- - Plugins:   
+ - Plugins:
  	- [Linter Luacheck](https://atom.io/packages/linter-luacheck)
 
 #### Visual Studio Code

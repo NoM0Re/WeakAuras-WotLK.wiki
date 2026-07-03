@@ -54,7 +54,7 @@ Action Usable triggers provide **Duration Info**, **Icon Info**, and **Name Info
 ### Power
 
 The Power trigger tracks the Power of a unit (not necessarily the player). There are many types of Power: Mana, Rage, Focus, Energy, Happiness, or Runic Power, Stagger, Combo points, Holy Power, etc.
-"Alternate Power", usually used in boss fights with an extra UI element to show it, is on a separate Status Trigger from the Power one. 
+"Alternate Power", usually used in boss fights with an extra UI element to show it, is on a separate Status Trigger from the Power one.
 
 Power triggers provide **Duration Info**, but not icon, name, or stack info.
 
