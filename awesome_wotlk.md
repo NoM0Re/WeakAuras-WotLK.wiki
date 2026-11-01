@@ -68,20 +68,15 @@ For more details, see:
 
 Can be found here: https://github.com/noname08662/awesome_wotlk#installation
 
-### Stormforge ⚠️
-Stormforge already ships a client with awesome_wotlk functionality injected by default.<br>
-➜ Do NOT install or use awesome_wotlk manually on Stormforge, as this can lead to conflicts or duplicate hooks.<br>
-➜ Text-to-Speech (TTS) is currently not supported in Stormforge’s client implementation.<br>
+### Whitemane ⚠️
+Whitemane already ships a client with awesome_wotlk functionality injected by default.<br>
+➜ Do NOT install or use awesome_wotlk manually on Whitemane, as this can lead to conflicts or duplicate hooks.<br>
+➜ Text-to-Speech (TTS) is currently not supported in Whitemane’s client implementation.<br>
 
 ### Warmane ❌
 Warmane does not allow client-side executable patching.<br>
 ➜ awesome_wotlk must NOT be used on Warmane.<br>
 It will be detected and disconnect you, shortly after it detected it.<br>
-
-### Project Epoch ❌
-Project Epoch does not allow client-side executable patching.<br>
-➜ awesome_wotlk must NOT be used on Project Epoch.<br>
-Using a modified client may lead to account action, but can be appealed.<br>
 
 ## Important Notes / Troubleshooting
 
